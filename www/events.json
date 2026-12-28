@@ -1,0 +1,1628 @@
+[
+ {
+  "i": "e1",
+  "n": "PBKC Sports Card & Memorabilia Show",
+  "c": "Cards",
+  "a": "Palm Beach Kennel Club, 1111 N Congress Ave, West Palm Beach",
+  "ll": [
+   26.7197,
+   -80.099
+  ],
+  "ts": "10:00",
+  "te": "15:00",
+  "f": 1,
+  "p": "Free",
+  "w": [
+   [
+    "2026-12-20"
+   ],
+   [
+    "2027-01-31"
+   ],
+   [
+    "2027-02-28"
+   ],
+   [
+    "2027-04-18"
+   ],
+   [
+    "2027-06-13"
+   ],
+   [
+    "2027-08-22"
+   ],
+   [
+    "2027-10-17"
+   ],
+   [
+    "2027-12-19"
+   ]
+  ],
+  "o": "Free admission and parking. Food and a bar on site."
+ },
+ {
+  "i": "e29",
+  "n": "Lake Worth Sports Cards & Collectibles Show",
+  "c": "Cards",
+  "a": "American Polish Club, Greenacres",
+  "ll": [
+   26.624,
+   -80.125
+  ],
+  "ts": "09:00",
+  "te": "15:00",
+  "w": [
+   [
+    "2026-12-20",
+    null
+   ]
+  ],
+  "o": "Listed for Dec 20 at 9am. End time is approximate, so confirm."
+ },
+ {
+  "i": "e30",
+  "n": "Delray Card Social",
+  "c": "Cards",
+  "a": "Elks Lodge, Delray Beach",
+  "ll": [
+   26.457,
+   -80.1
+  ],
+  "ts": "10:00",
+  "te": "15:00",
+  "w": [
+   [
+    "2026-12-26",
+    null
+   ]
+  ],
+  "o": "Sports card meetup listed for Dec 26 at 10am. End time is approximate."
+ },
+ {
+  "i": "e2",
+  "n": "Grail-Con",
+  "c": "Cards",
+  "a": "Palm Beach County Convention Center, West Palm Beach",
+  "ll": [
+   26.711,
+   -80.0577
+  ],
+  "ts": "09:00",
+  "te": "18:00",
+  "w": [
+   [
+    "2027-01-09"
+   ],
+   [
+    "2027-01-16"
+   ]
+  ],
+  "o": "Sports cards. Listings show both Jan 9 and Jan 16, so confirm with the organizer."
+ },
+ {
+  "i": "e31",
+  "n": "The Hobby Card Show ’27",
+  "c": "Cards",
+  "a": "Broward County Convention Center, Fort Lauderdale",
+  "ll": [
+   26.0993,
+   -80.117
+  ],
+  "ts": "09:00",
+  "w": [
+   [
+    "2027-01-09",
+    null
+   ]
+  ],
+  "o": "Big regional hobby show about an hour south."
+ },
+ {
+  "i": "e3",
+  "n": "Cardichu West Palm Beach",
+  "c": "Cards",
+  "a": "Hilton Palm Beach Airport, West Palm Beach",
+  "ll": [
+   26.688,
+   -80.087
+  ],
+  "ts": "11:00",
+  "te": "17:00",
+  "f": 1,
+  "p": "Free",
+  "w": [
+   [
+    "2027-01-23",
+    null
+   ]
+  ],
+  "o": "Free entry, 100+ tables. Early bird entry 10–11am."
+ },
+ {
+  "i": "e4",
+  "n": "Charlie’s TCG Con",
+  "c": "Cards",
+  "a": "Amara Shrine, West Palm Beach",
+  "ll": [
+   26.7,
+   -80.09
+  ],
+  "ts": "10:00",
+  "te": "16:00",
+  "f": 1,
+  "p": "Free",
+  "w": [
+   [
+    "2027-01-23",
+    null
+   ]
+  ],
+  "o": "55+ tables of sports cards, memorabilia and trading card games."
+ },
+ {
+  "i": "e32",
+  "n": "Coral Springs Card Show",
+  "c": "Cards",
+  "a": "Reign Volleyball Club, Deerfield Beach",
+  "ll": [
+   26.31,
+   -80.12
+  ],
+  "ts": "10:00",
+  "te": "16:00",
+  "w": [
+   [
+    "2027-03-14",
+    null
+   ]
+  ],
+  "o": "Sports cards, Pokémon and other collectibles."
+ },
+ {
+  "i": "e5",
+  "n": "Palm Beach Card Show",
+  "c": "Cards",
+  "a": "Palm Beach County Convention Center, West Palm Beach",
+  "ll": [
+   26.711,
+   -80.0577
+  ],
+  "p": "$10/day or $25 weekend",
+  "w": [
+   [
+    "2027-04-23",
+    "2027-04-25"
+   ]
+  ],
+  "o": "850+ tables. Another listing has public hours Apr 24–25, 11am–7pm."
+ },
+ {
+  "i": "s11",
+  "n": "Boca Raton Sports Cards & Collectibles Show",
+  "c": "Cards",
+  "a": "Renaissance Boca Raton Hotel, 2000 NW 19th St",
+  "ll": [
+   26.381,
+   -80.113
+  ],
+  "t": "Monthly, usually Sundays 9am–3pm",
+  "o": "Monthly show with free admission listed for past dates. Check the next date."
+ },
+ {
+  "i": "e10",
+  "n": "The Gardens GreenMarket",
+  "c": "Food",
+  "a": "City Hall, 10500 N Military Trail, Palm Beach Gardens",
+  "ll": [
+   26.839,
+   -80.093
+  ],
+  "ts": "08:00",
+  "te": "13:00",
+  "f": 1,
+  "p": "Free entry",
+  "k": {
+   "d": 0,
+   "u": "2027-05-30"
+  },
+  "o": "Sundays. Organic produce, fresh seafood, baked goods, food trucks and live music."
+ },
+ {
+  "i": "e11",
+  "n": "West Palm Beach GreenMarket",
+  "c": "Food",
+  "a": "Centennial Square, 100 N Clematis St, West Palm Beach",
+  "ll": [
+   26.7136,
+   -80.0516
+  ],
+  "ts": "08:30",
+  "te": "13:30",
+  "f": 1,
+  "p": "Free entry",
+  "k": {
+   "d": 6,
+   "u": "2027-05-22",
+   "x": [
+    "2027-02-06",
+    "2027-03-20"
+   ]
+  },
+  "o": "Saturdays. Nearly 150 vendors with a global flavors theme. Closed Feb 6 and Mar 20."
+ },
+ {
+  "i": "e35",
+  "n": "Delray Beach GreenMarket",
+  "c": "Food",
+  "a": "Old School Square Park, 51 N Swinton Ave, Delray Beach",
+  "ll": [
+   26.4609,
+   -80.0735
+  ],
+  "ts": "09:00",
+  "te": "14:00",
+  "f": 1,
+  "p": "Free entry",
+  "k": {
+   "d": 6,
+   "u": "2027-05-29"
+  },
+  "o": "Saturdays through May. Produce, flowers, prepared food and live entertainment."
+ },
+ {
+  "i": "e36",
+  "n": "Swank Farmers Market",
+  "c": "Food",
+  "a": "Swank Specialty Produce, 14311 North Rd, Loxahatchee Groves",
+  "ll": [
+   26.745,
+   -80.27
+  ],
+  "ts": "10:00",
+  "te": "13:00",
+  "f": 1,
+  "p": "Free entry",
+  "k": {
+   "d": 6,
+   "u": "2027-05-29"
+  },
+  "o": "Saturdays, October through May. Farm produce, bakers and specialty food vendors."
+ },
+ {
+  "i": "e37",
+  "n": "The Market at Harbourside Place",
+  "c": "Food",
+  "a": "200 N US-1, Jupiter",
+  "ll": [
+   26.9293,
+   -80.0731
+  ],
+  "ts": "10:00",
+  "te": "15:00",
+  "f": 1,
+  "p": "Free entry",
+  "k": {
+   "d": 0,
+   "n": [
+    2,
+    4
+   ],
+   "u": "2027-12-26"
+  },
+  "o": "2nd and 4th Sundays. Produce, baked goods and crafts with water views."
+ },
+ {
+  "i": "e38",
+  "n": "Lake Worth Beach Waterside Farmers Market",
+  "c": "Food",
+  "a": "1 S Ocean Blvd, Lake Worth Beach",
+  "ll": [
+   26.6137,
+   -80.0344
+  ],
+  "ts": "09:00",
+  "te": "13:00",
+  "f": 1,
+  "p": "Free entry",
+  "k": {
+   "d": 6,
+   "u": "2027-04-24"
+  },
+  "o": "Saturdays, October through April. Intracoastal views, produce, plants and live music."
+ },
+ {
+  "i": "e39",
+  "n": "Royal Palm Beach Green Market & Bazaar",
+  "c": "Food",
+  "a": "Village Hall Campus, 1050 Royal Palm Beach Blvd",
+  "ll": [
+   26.7068,
+   -80.2295
+  ],
+  "ts": "09:00",
+  "te": "13:00",
+  "f": 1,
+  "p": "Free entry",
+  "k": {
+   "d": 6,
+   "u": "2027-04-24"
+  },
+  "o": "Saturdays through Apr 24. Lakeside market, pet friendly, free parking."
+ },
+ {
+  "i": "e40",
+  "n": "Tequesta Farmers Market",
+  "c": "Food",
+  "a": "Gallery Square North, 361 Tequesta Dr, Tequesta",
+  "ll": [
+   26.967,
+   -80.1
+  ],
+  "ts": "08:00",
+  "te": "12:00",
+  "f": 1,
+  "p": "Free entry",
+  "k": {
+   "d": 6,
+   "n": [
+    3
+   ],
+   "u": "2027-12-31"
+  },
+  "o": "Third Saturday of each month. Produce, baked goods, plants and crafts."
+ },
+ {
+  "i": "e41",
+  "n": "TikiMarket at the Marina",
+  "c": "Food",
+  "a": "Marina Village, 190 E 13th St, Riviera Beach",
+  "ll": [
+   26.777,
+   -80.0495
+  ],
+  "ts": "10:00",
+  "te": "15:00",
+  "f": 1,
+  "p": "Free entry",
+  "k": {
+   "d": 0,
+   "u": "2027-04-25"
+  },
+  "o": "Sundays, seasonal. Caribbean food, island crafts and live music on the water."
+ },
+ {
+  "i": "e42",
+  "n": "Lakeside Market at Wellington Town Center",
+  "c": "Food",
+  "a": "Wellington Amphitheater, 12100 Forest Hill Blvd",
+  "ll": [
+   26.6537,
+   -80.268
+  ],
+  "ts": "17:00",
+  "te": "21:00",
+  "f": 1,
+  "p": "Free entry",
+  "k": {
+   "d": 4,
+   "u": "2027-04-29"
+  },
+  "o": "Thursday nights. 40+ vendors, food trucks and tribute bands. Season end date is approximate."
+ },
+ {
+  "i": "e6",
+  "n": "Wellington Bacon & Bourbon Fest",
+  "c": "Food",
+  "a": "Wellington Town Center, 12100 Forest Hill Blvd",
+  "ll": [
+   26.6537,
+   -80.268
+  ],
+  "f": 1,
+  "p": "Free",
+  "w": [
+   [
+    "2027-01-16",
+    "2027-01-17"
+   ]
+  ],
+  "t": "Sat–Sun",
+  "o": "30+ bourbons, bacon dishes, bar and food vendors."
+ },
+ {
+  "i": "e7",
+  "n": "Artisans of Wine & Food",
+  "c": "Food",
+  "a": "The Boca Raton, Boca Raton",
+  "ll": [
+   26.3395,
+   -80.0759
+  ],
+  "t": "4 days",
+  "w": [
+   [
+    "2027-01-14",
+    "2027-01-17"
+   ]
+  ],
+  "o": "Upscale wine and chef events, 30+ in all. Ticket prices vary."
+ },
+ {
+  "i": "e34",
+  "n": "Delray Beach Open Food & Wine Series",
+  "c": "Food",
+  "a": "Delray Beach Stadium & Tennis Center, 30 NW 1st Ave",
+  "ll": [
+   26.4609,
+   -80.0735
+  ],
+  "ts": "18:00",
+  "te": "20:00",
+  "w": [
+   [
+    "2027-02-17"
+   ],
+   [
+    "2027-02-18"
+   ],
+   [
+    "2027-02-19"
+   ]
+  ],
+  "o": "Burgers, Bourbon & Brew (Feb 17), Tacos, Tequila & Tennis (Feb 18), Game, Set, Pour (Feb 19), 6–8pm. Mostly 21+. Tennis & Tiles mahjong lounge Feb 15–16 days."
+ },
+ {
+  "i": "e23",
+  "n": "Jupiter Seafood Festival",
+  "c": "Food",
+  "a": "Carlin Park, 400 Florida A1A, Jupiter",
+  "ll": [
+   26.925,
+   -80.07
+  ],
+  "te": "19:00",
+  "p": "About $10",
+  "w": [
+   [
+    "2027-02-19",
+    "2027-02-21"
+   ]
+  ],
+  "o": "Seafood, live music and rides. Fri from 4pm, Sat 10am–10pm, Sun 11am–7pm."
+ },
+ {
+  "i": "e33",
+  "n": "Delray Beach Garlic Fest",
+  "c": "Food",
+  "a": "Old School Square, 51 N Swinton Ave, Delray Beach",
+  "ll": [
+   26.4609,
+   -80.0735
+  ],
+  "t": "Weekend",
+  "w": [
+   [
+    "2027-03-20",
+    "2027-03-21"
+   ]
+  ],
+  "o": "“The Best Stinkin’ Party in South Florida.” Dates from one listing, so confirm."
+ },
+ {
+  "i": "e12",
+  "n": "TGL Indoor Golf",
+  "c": "Sports",
+  "a": "SoFi Center, 3160 PGA Blvd, Palm Beach Gardens",
+  "ll": [
+   26.8335,
+   -80.128
+  ],
+  "t": "Times vary",
+  "p": "Resale tickets ~$200+",
+  "w": [
+   [
+    "2026-12-27"
+   ],
+   [
+    "2027-01-03"
+   ],
+   [
+    "2027-01-05"
+   ],
+   [
+    "2027-01-09"
+   ],
+   [
+    "2027-01-10"
+   ],
+   [
+    "2027-01-12"
+   ],
+   [
+    "2027-01-17"
+   ],
+   [
+    "2027-01-31"
+   ],
+   [
+    "2027-02-09"
+   ],
+   [
+    "2027-02-22"
+   ],
+   [
+    "2027-02-23"
+   ]
+  ],
+  "o": "Tech-driven indoor golf, including Jupiter Links GC home matches. Times vary by match."
+ },
+ {
+  "i": "e48",
+  "n": "Cognizant Classic in the Palm Beaches",
+  "c": "Sports",
+  "a": "PGA National Resort, 400 Ave of the Champions, Palm Beach Gardens",
+  "ll": [
+   26.84,
+   -80.156
+  ],
+  "ts": "07:00",
+  "p": "From ~$48 (resale)",
+  "w": [
+   [
+    "2027-02-24",
+    "2027-02-28"
+   ]
+  ],
+  "o": "PGA Tour event close to home. Tournament rounds run Feb 25–28, with practice earlier in the week."
+ },
+ {
+  "i": "e49",
+  "n": "Delray Beach Open (ATP tennis)",
+  "c": "Sports",
+  "a": "Delray Beach Stadium & Tennis Center, 30 NW 1st Ave",
+  "ll": [
+   26.4609,
+   -80.0735
+  ],
+  "w": [
+   [
+    "2027-02-12",
+    "2027-02-21"
+   ]
+  ],
+  "o": "Legends event Feb 12–14, qualifying Feb 13–14, main draw Feb 15–21."
+ },
+ {
+  "i": "e46",
+  "n": "Winter Equestrian Festival",
+  "c": "Sports",
+  "a": "Wellington International, 3400 Equestrian Club Dr",
+  "ll": [
+   26.65,
+   -80.245
+  ],
+  "f": 1,
+  "p": "Free admission and parking (valet extra)",
+  "w": [
+   [
+    "2027-01-06",
+    "2027-04-04"
+   ]
+  ],
+  "o": "World’s largest horse show. Daytime events are free to watch."
+ },
+ {
+  "i": "e47",
+  "n": "Saturday Night Lights Show Jumping",
+  "c": "Sports",
+  "a": "Wellington International, 3400 Equestrian Club Dr",
+  "ll": [
+   26.65,
+   -80.245
+  ],
+  "ts": "18:00",
+  "te": "22:00",
+  "f": 1,
+  "p": "Free entry, parking ~$22–25",
+  "k": {
+   "d": 6,
+   "f": "2027-01-02",
+   "u": "2027-04-03"
+  },
+  "o": "Saturday night Grand Prix show jumping. Gates 6pm, jumping 7pm. Free shuttle from Equestrian Village."
+ },
+ {
+  "i": "e13",
+  "n": "Marlins Spring Training Home Games",
+  "c": "Sports",
+  "a": "Roger Dean Chevrolet Stadium, Jupiter",
+  "ll": [
+   26.8918,
+   -80.1161
+  ],
+  "t": "Times TBA",
+  "w": [
+   [
+    "2027-02-19"
+   ],
+   [
+    "2027-02-21"
+   ],
+   [
+    "2027-02-22"
+   ],
+   [
+    "2027-02-24"
+   ],
+   [
+    "2027-02-27"
+   ],
+   [
+    "2027-03-01"
+   ],
+   [
+    "2027-03-07"
+   ],
+   [
+    "2027-03-10"
+   ],
+   [
+    "2027-03-11"
+   ]
+  ],
+  "o": "First game Feb 19 vs Cardinals. More home dates follow. A possible MLB lockout could change the schedule."
+ },
+ {
+  "i": "e43",
+  "n": "Cardinals Spring Training Home Games",
+  "c": "Sports",
+  "a": "Roger Dean Chevrolet Stadium, Jupiter",
+  "ll": [
+   26.8918,
+   -80.1161
+  ],
+  "t": "Times TBA",
+  "w": [
+   [
+    "2027-02-20"
+   ],
+   [
+    "2027-02-28"
+   ],
+   [
+    "2027-03-02"
+   ],
+   [
+    "2027-03-04"
+   ],
+   [
+    "2027-03-06"
+   ],
+   [
+    "2027-03-14"
+   ],
+   [
+    "2027-03-20"
+   ]
+  ],
+  "o": "Red Sox visit Mar 2 and Braves Mar 4. Times TBA, and a possible MLB lockout could change the schedule."
+ },
+ {
+  "i": "e14",
+  "n": "Palm Beach Polo Season",
+  "c": "Sports",
+  "a": "National Polo Center, Wellington",
+  "ll": [
+   26.633,
+   -80.279
+  ],
+  "t": "Jan–Apr",
+  "w": [
+   [
+    "2027-01-01",
+    "2027-04-30"
+   ]
+  ],
+  "o": "Season dates are approximate. Check the match calendar."
+ },
+ {
+  "i": "e8",
+  "n": "ArtiGras Fine Arts Festival",
+  "c": "Fests",
+  "a": "Gardens North County District Park, 5101 117th Ct N, Palm Beach Gardens",
+  "ll": [
+   26.846,
+   -80.17
+  ],
+  "ts": "10:00",
+  "te": "17:00",
+  "w": [
+   [
+    "2027-02-06",
+    "2027-02-07"
+   ]
+  ],
+  "o": "Big juried fine arts festival close to home, with a chef showcase."
+ },
+ {
+  "i": "e22",
+  "n": "Lake Worth Beach Street Painting Festival",
+  "c": "Fests",
+  "a": "Lake & Lucerne Aves, Downtown Lake Worth Beach",
+  "ll": [
+   26.6155,
+   -80.0558
+  ],
+  "ts": "10:00",
+  "te": "18:00",
+  "f": 1,
+  "p": "Free",
+  "w": [
+   [
+    "2027-02-27",
+    "2027-02-28"
+   ]
+  ],
+  "o": "Chalk artists turn the streets into art, with live music and food trucks."
+ },
+ {
+  "i": "e52",
+  "n": "Palm Beach International Boat Show",
+  "c": "Fests",
+  "a": "Flagler Drive, downtown West Palm Beach",
+  "ll": [
+   26.7128,
+   -80.0505
+  ],
+  "p": "Tickets online only",
+  "w": [
+   [
+    "2027-03-17",
+    "2027-03-21"
+   ]
+  ],
+  "o": "800+ boats and superyachts along the waterfront. Tickets must be bought online in advance."
+ },
+ {
+  "i": "e18",
+  "n": "Harbourside Ski Lodge",
+  "c": "Fests",
+  "a": "Wyndham Grand, Harbourside Place, Jupiter",
+  "ll": [
+   26.9293,
+   -80.0731
+  ],
+  "w": [
+   [
+    "2026-11-20",
+    "2027-01-02"
+   ]
+  ],
+  "o": "Holiday pop-up bar in Jupiter."
+ },
+ {
+  "i": "e19",
+  "n": "Fiesta de Pueblo",
+  "c": "Fests",
+  "a": "John Prince Park, Lake Worth Beach",
+  "ll": [
+   26.637,
+   -80.088
+  ],
+  "w": [
+   [
+    "2027-01-09",
+    null
+   ]
+  ],
+  "o": "Town fest and business expo for Three Kings Day."
+ },
+ {
+  "i": "e54",
+  "n": "Sandi’s New Year’s Eve with Ferris & Fireworks",
+  "c": "Fests",
+  "a": "Centennial Square & Great Lawn, 100 N Clematis St, West Palm Beach",
+  "ll": [
+   26.7136,
+   -80.0516
+  ],
+  "ts": "20:00",
+  "te": "23:59",
+  "w": [
+   [
+    "2026-12-31",
+    null
+   ]
+  ],
+  "o": "New Year’s Eve party on the waterfront with a DJ, live music and fireworks."
+ },
+ {
+  "i": "e55",
+  "n": "Clematis by Night",
+  "c": "Music",
+  "a": "Great Lawn, 100 N Clematis St, West Palm Beach",
+  "ll": [
+   26.7136,
+   -80.0516
+  ],
+  "ts": "18:00",
+  "te": "21:00",
+  "f": 1,
+  "p": "Free",
+  "k": {
+   "d": 4,
+   "u": "2027-04-29"
+  },
+  "o": "Weekly Thursday concerts on the waterfront. Rock, reggae, R&B, country, soul and more."
+ },
+ {
+  "i": "e51",
+  "n": "Palm Tree Music Festival",
+  "c": "Music",
+  "a": "WPB Waterfront Landing, West Palm Beach",
+  "ll": [
+   26.7136,
+   -80.0516
+  ],
+  "p": "Ticketed",
+  "w": [
+   [
+    "2027-02-06",
+    "2027-02-07"
+   ]
+  ],
+  "o": "Two-day festival with The Chainsmokers, FISHER, Zedd and more."
+ },
+ {
+  "i": "e20",
+  "n": "Eissey Campus Theatre Concerts",
+  "c": "Music",
+  "a": "Eissey Campus Theatre, 11051 Campus Dr, Palm Beach Gardens",
+  "ll": [
+   26.8335,
+   -80.128
+  ],
+  "ts": "19:00",
+  "p": "From ~$67 (resale)",
+  "w": [
+   [
+    "2027-01-06"
+   ],
+   [
+    "2027-01-14"
+   ],
+   [
+    "2027-01-15"
+   ],
+   [
+    "2027-01-20"
+   ],
+   [
+    "2027-01-28"
+   ],
+   [
+    "2027-02-04"
+   ],
+   [
+    "2027-02-11"
+   ],
+   [
+    "2027-02-17"
+   ],
+   [
+    "2027-02-18"
+   ],
+   [
+    "2027-02-24"
+   ]
+  ],
+  "o": "Voices of Rock (Jan 6), Bee Gees NOW (14), Mike Dawes (15), From Brooklyn to Broadway (20), Neil Diamond (28), Elton John (Feb 4), Rolling Stones (11), Earth Wind & Fire (17), Eagles (18), PBG Concert Band (24) tributes."
+ },
+ {
+  "i": "e58",
+  "n": "Maltz Jupiter Theatre Concerts & Tributes",
+  "c": "Music",
+  "a": "Maltz Jupiter Theatre, 1001 E Indiantown Rd, Jupiter",
+  "ll": [
+   26.93,
+   -80.09
+  ],
+  "p": "Great Balls of Fire is $59",
+  "w": [
+   [
+    "2027-01-02"
+   ],
+   [
+    "2027-01-27"
+   ],
+   [
+    "2027-01-30"
+   ],
+   [
+    "2027-02-04"
+   ],
+   [
+    "2027-02-05"
+   ],
+   [
+    "2027-02-24"
+   ],
+   [
+    "2027-03-04"
+   ],
+   [
+    "2027-03-05"
+   ],
+   [
+    "2027-03-06"
+   ]
+  ],
+  "o": "Elvis tribute (Jan 2), The Drifters (27), Earth Wind & Fire tribute (30), Billy Joel tribute (Feb 4), Great Balls of Fire (5), Forever Motown (24), Michael Bublé & Beyond (Mar 4), James Taylor tribute (5), Lloyd Webber tribute (6)."
+ },
+ {
+  "i": "e25",
+  "n": "Sunset on the Avenue",
+  "c": "Music",
+  "a": "Cultural Plaza, Lake Worth Beach",
+  "ll": [
+   26.6155,
+   -80.0558
+  ],
+  "ts": "19:00",
+  "w": [
+   [
+    "2027-01-16"
+   ],
+   [
+    "2027-03-05"
+   ],
+   [
+    "2027-04-17"
+   ],
+   [
+    "2027-05-07"
+   ],
+   [
+    "2027-06-05"
+   ],
+   [
+    "2027-08-20"
+   ]
+  ],
+  "o": "Music, sunsets and community at 7pm."
+ },
+ {
+  "i": "e26",
+  "n": "Carlin Park After Dark: Melina Almodóvar",
+  "c": "Music",
+  "a": "Seabreeze Amphitheater, Carlin Park, Jupiter",
+  "ll": [
+   26.925,
+   -80.07
+  ],
+  "f": 1,
+  "p": "Free",
+  "w": [
+   [
+    "2027-02-14",
+    null
+   ]
+  ],
+  "o": "Free concert series at the amphitheater. Check the start time."
+ },
+ {
+  "i": "e27",
+  "n": "Carlin Park After Dark: Start Me Up!",
+  "c": "Music",
+  "a": "Seabreeze Amphitheater, Carlin Park, Jupiter",
+  "ll": [
+   26.925,
+   -80.07
+  ],
+  "ts": "19:00",
+  "te": "21:00",
+  "f": 1,
+  "p": "Free",
+  "w": [
+   [
+    "2027-04-10",
+    null
+   ]
+  ],
+  "o": "Free Rolling Stones tribute concert."
+ },
+ {
+  "i": "e55a",
+  "n": "La Cage aux Folles",
+  "c": "Culture",
+  "a": "Maltz Jupiter Theatre, 1001 E Indiantown Rd, Jupiter",
+  "ll": [
+   26.93,
+   -80.09
+  ],
+  "w": [
+   [
+    "2027-01-05",
+    "2027-01-24"
+   ]
+  ],
+  "o": "Maltz Jupiter Theatre MainStage musical."
+ },
+ {
+  "i": "e56",
+  "n": "Wait Until Dark",
+  "c": "Culture",
+  "a": "Maltz Jupiter Theatre, 1001 E Indiantown Rd, Jupiter",
+  "ll": [
+   26.93,
+   -80.09
+  ],
+  "w": [
+   [
+    "2027-02-09",
+    "2027-02-21"
+   ]
+  ],
+  "o": "Thriller on the Island Theatre stage."
+ },
+ {
+  "i": "e57",
+  "n": "Jesus Christ Superstar",
+  "c": "Culture",
+  "a": "Maltz Jupiter Theatre, 1001 E Indiantown Rd, Jupiter",
+  "ll": [
+   26.93,
+   -80.09
+  ],
+  "w": [
+   [
+    "2027-03-09",
+    "2027-03-28"
+   ]
+  ],
+  "o": "Maltz Jupiter Theatre MainStage production."
+ },
+ {
+  "i": "e9",
+  "n": "The Palm Beach Show",
+  "c": "Culture",
+  "a": "Palm Beach County Convention Center, West Palm Beach",
+  "ll": [
+   26.711,
+   -80.0577
+  ],
+  "ts": "11:00",
+  "te": "18:00",
+  "p": "From about $36",
+  "w": [
+   [
+    "2027-02-11",
+    "2027-02-16"
+   ]
+  ],
+  "o": "Art, antiques and jewelry."
+ },
+ {
+  "i": "e21",
+  "n": "SASIFF Film Festival",
+  "c": "Culture",
+  "a": "Kravis Center and theaters countywide",
+  "ll": [
+   26.712,
+   -80.06
+  ],
+  "w": [
+   [
+    "2027-01-28",
+    "2027-02-10"
+   ]
+  ],
+  "o": "Opening night gala at the Kravis Center on Jan 28."
+ },
+ {
+  "i": "e50",
+  "n": "South Florida Fair",
+  "c": "Family",
+  "a": "South Florida Fairgrounds, 9067 Southern Blvd, West Palm Beach",
+  "ll": [
+   26.692,
+   -80.165
+  ],
+  "p": "$2–$20 admission",
+  "w": [
+   [
+    "2027-01-15",
+    "2027-01-31"
+   ]
+  ],
+  "o": "Rides, shows and four stages. Mayors’ Parade Jan 17 at 1pm, Bike Nite parades Jan 20 and 27 at 6:30pm."
+ },
+ {
+  "i": "e15",
+  "n": "Winter Wonderland at The Ben",
+  "c": "Family",
+  "a": "251 N Narcissus Ave, West Palm Beach",
+  "ll": [
+   26.7157,
+   -80.0541
+  ],
+  "w": [
+   [
+    "2026-12-16",
+    "2027-01-03"
+   ]
+  ],
+  "o": "Holiday lights and festivities downtown."
+ },
+ {
+  "i": "e16",
+  "n": "Zoo Lights",
+  "c": "Family",
+  "a": "Palm Beach Zoo, West Palm Beach",
+  "ll": [
+   26.704,
+   -80.103
+  ],
+  "w": [
+   [
+    "2026-12-16",
+    "2027-01-03"
+   ]
+  ],
+  "o": "Holiday lights at the zoo."
+ },
+ {
+  "i": "e17",
+  "n": "Nightly Snowfall at CityPlace",
+  "c": "Family",
+  "a": "CityPlace, West Palm Beach",
+  "ll": [
+   26.705,
+   -80.056
+  ],
+  "w": [
+   [
+    "2026-11-14",
+    "2026-12-31"
+   ]
+  ],
+  "o": "Snowfall every night downtown, through Dec 31."
+ },
+ {
+  "i": "e45",
+  "n": "Sandi’s Ice Cream Social",
+  "c": "Family",
+  "a": "Lake Pavilion & Great Lawn, 100 N Clematis St, West Palm Beach",
+  "ll": [
+   26.7136,
+   -80.0516
+  ],
+  "ts": "18:00",
+  "te": "22:00",
+  "w": [
+   [
+    "2026-12-27",
+    null
+   ]
+  ],
+  "o": "Ice cream served until 9pm at the waterfront holiday sand tree."
+ },
+ {
+  "i": "e24",
+  "n": "Lake Worth Beach Bonfires",
+  "c": "Family",
+  "a": "Casino & Beach Complex, Lake Worth Beach",
+  "ll": [
+   26.6135,
+   -80.0345
+  ],
+  "ts": "18:00",
+  "w": [
+   [
+    "2027-01-08"
+   ],
+   [
+    "2027-01-22"
+   ],
+   [
+    "2027-02-05"
+   ],
+   [
+    "2027-02-19"
+   ]
+  ],
+  "o": "Evening beach bonfires starting at 6pm."
+ },
+ {
+  "i": "e28",
+  "n": "Lake Worth Beach Easter Egg Hunt",
+  "c": "Family",
+  "a": "Bryant Park, Lake Worth Beach",
+  "ll": [
+   26.6125,
+   -80.0475
+  ],
+  "ts": "10:00",
+  "w": [
+   [
+    "2027-03-27",
+    null
+   ]
+  ],
+  "o": "Saturday morning egg hunt."
+ },
+ {
+  "i": "f1",
+  "n": "Palm Beach Zoo",
+  "c": "Family",
+  "a": "1301 Summit Blvd, West Palm Beach",
+  "ll": [
+   26.704,
+   -80.103
+  ],
+  "o": "Zoo and conservation center. Check hours."
+ },
+ {
+  "i": "f2",
+  "n": "Lion Country Safari",
+  "c": "Family",
+  "a": "Loxahatchee Groves",
+  "ll": [
+   26.7,
+   -80.31
+  ],
+  "o": "Drive-through safari park. Check hours."
+ },
+ {
+  "i": "s1",
+  "n": "World Market",
+  "c": "Shops",
+  "a": "2420 PGA Blvd, Palm Beach Gardens",
+  "ll": [
+   26.8335,
+   -80.0805
+  ],
+  "o": "Imported snacks, drinks and home goods. Opened Sept 2026. Mon–Sat 9–8, Sun 10–7."
+ },
+ {
+  "i": "s2",
+  "n": "Doris Italian Market & Bakery",
+  "c": "Shops",
+  "a": "North Palm Beach",
+  "ll": [
+   26.814,
+   -80.06
+  ],
+  "o": "Gourmet Italian and international groceries, bakery and prepared dishes."
+ },
+ {
+  "i": "s12",
+  "n": "Mediterranean Market & Deli",
+  "c": "Shops",
+  "a": "327 Fifth St, West Palm Beach",
+  "ll": [
+   26.7035,
+   -80.0662
+  ],
+  "o": "Middle Eastern market and deli since 1972, with lunch lines and big batches of olives."
+ },
+ {
+  "i": "s13",
+  "n": "International Market",
+  "c": "Shops",
+  "a": "7306 Lake Worth Rd, Greenacres",
+  "ll": [
+   26.619,
+   -80.127
+  ],
+  "o": "Asian market with roasted duck, instant noodles, live lobsters and boba."
+ },
+ {
+  "i": "s14",
+  "n": "Vinh Hung Oriental Market",
+  "c": "Shops",
+  "a": "2845 N Military Trail, West Palm Beach",
+  "ll": [
+   26.744,
+   -80.113
+  ],
+  "o": "Asian grocery on Military Trail."
+ },
+ {
+  "i": "s15",
+  "n": "India Bazaar",
+  "c": "Shops",
+  "a": "West Palm Beach",
+  "ll": [
+   26.72,
+   -80.1
+  ],
+  "o": "Indian grocery known for friendly owners and hot samosas at the register."
+ },
+ {
+  "i": "s16",
+  "n": "Deshi Bazar",
+  "c": "Shops",
+  "a": "2166 W Atlantic Ave, Delray Beach",
+  "ll": [
+   26.461,
+   -80.11
+  ],
+  "o": "South Asian grocery in Delray Beach."
+ },
+ {
+  "i": "s10",
+  "n": "British Depot",
+  "c": "Shops",
+  "a": "2402 N Dixie Hwy, Lake Worth Beach",
+  "ll": [
+   26.637,
+   -80.058
+  ],
+  "o": "British imports and groceries. Confirm hours."
+ },
+ {
+  "i": "s3",
+  "n": "Trashé Vintage",
+  "c": "Shops",
+  "a": "Lake Worth Beach",
+  "ll": [
+   26.6155,
+   -80.0558
+  ],
+  "o": "Bubblegum-pink two-story vintage shop with alternative fashion."
+ },
+ {
+  "i": "s4",
+  "n": "The Dancing Elephant",
+  "c": "Shops",
+  "a": "801 Lake Ave, Lake Worth Beach",
+  "ll": [
+   26.6155,
+   -80.0558
+  ],
+  "o": "Metaphysical bookstore with crystals and classics. Closed Mondays."
+ },
+ {
+  "i": "s5",
+  "n": "The Tacky Tourist",
+  "c": "Shops",
+  "a": "Downtown Lake Worth Beach",
+  "ll": [
+   26.6155,
+   -80.0558
+  ],
+  "o": "Novelty gifts and costumes."
+ },
+ {
+  "i": "s6",
+  "n": "Trinkets and Treasures",
+  "c": "Shops",
+  "a": "Downtown Lake Worth Beach",
+  "ll": [
+   26.6155,
+   -80.0558
+  ],
+  "o": "Global decor and collectibles."
+ },
+ {
+  "i": "s7",
+  "n": "Antique Row",
+  "c": "Shops",
+  "a": "Dixie Hwy, Belvedere to Southern, West Palm Beach",
+  "ll": [
+   26.7,
+   -80.0545
+  ],
+  "o": "40+ antique galleries and shops in a row."
+ },
+ {
+  "i": "s8",
+  "n": "Ragtops Vintage Car Museum",
+  "c": "Shops",
+  "a": "Lake Worth Beach",
+  "ll": [
+   26.625,
+   -80.064
+  ],
+  "o": "Antique car dealership and museum."
+ },
+ {
+  "i": "s9",
+  "n": "Top Five Records",
+  "c": "Shops",
+  "a": "10 South J St, Lake Worth Beach",
+  "ll": [
+   26.6155,
+   -80.0558
+  ],
+  "o": "Cash-only vinyl shop. Listing is from 2020, so confirm it’s open."
+ },
+ {
+  "i": "t1",
+  "n": "Loxahatchee Slough Natural Area",
+  "c": "Outdoors",
+  "a": "Palm Beach Gardens",
+  "ll": [
+   26.82,
+   -80.19
+  ],
+  "o": "Wetland preserve with boardwalk and long flat loops. Go early."
+ },
+ {
+  "i": "t2",
+  "n": "Frenchman’s Forest Natural Area",
+  "c": "Outdoors",
+  "a": "Palm Beach Gardens",
+  "ll": [
+   26.853,
+   -80.083
+  ],
+  "o": "Shaded scrub and hammock trails. Quick and close."
+ },
+ {
+  "i": "t3",
+  "n": "Juno Dunes Natural Area",
+  "c": "Outdoors",
+  "a": "Juno Beach",
+  "ll": [
+   26.886,
+   -80.054
+  ],
+  "o": "Coastal dune and mangrove trails by the Intracoastal."
+ },
+ {
+  "i": "t4",
+  "n": "MacArthur Beach State Park",
+  "c": "Outdoors",
+  "a": "North Palm Beach",
+  "ll": [
+   26.8015,
+   -80.042
+  ],
+  "o": "Boardwalk over the lagoon to the beach, with a nature center."
+ },
+ {
+  "i": "t5",
+  "n": "Jonathan Dickinson State Park",
+  "c": "Outdoors",
+  "a": "Hobe Sound",
+  "ll": [
+   26.9985,
+   -80.11
+  ],
+  "o": "Scrub trails, river paddling and a lookout tower."
+ },
+ {
+  "i": "t6",
+  "n": "Riverbend Park",
+  "c": "Outdoors",
+  "a": "Jupiter",
+  "ll": [
+   26.913,
+   -80.222
+  ],
+  "o": "Loxahatchee River paddling and flat trails. Bring bug spray."
+ },
+ {
+  "i": "t7",
+  "n": "Grassy Waters Preserve",
+  "c": "Outdoors",
+  "a": "West Palm Beach",
+  "ll": [
+   26.79,
+   -80.15
+  ],
+  "o": "Boardwalk through a freshwater marsh. Check hours."
+ },
+ {
+  "i": "o1",
+  "n": "Juno Beach Pier",
+  "c": "Outdoors",
+  "a": "Juno Beach",
+  "ll": [
+   26.89,
+   -80.051
+  ],
+  "o": "Walk out over the ocean, fish or watch the sunrise."
+ },
+ {
+  "i": "o2",
+  "n": "Carlin Park Beach",
+  "c": "Outdoors",
+  "a": "Jupiter",
+  "ll": [
+   26.925,
+   -80.07
+  ],
+  "o": "Beach and park with a pond and amphitheater."
+ },
+ {
+  "i": "o3",
+  "n": "DuBois Park",
+  "c": "Outdoors",
+  "a": "Jupiter",
+  "ll": [
+   26.951,
+   -80.083
+  ],
+  "o": "Calm beach by the Jupiter Inlet."
+ },
+ {
+  "i": "o4",
+  "n": "Peanut Island",
+  "c": "Outdoors",
+  "a": "Riviera Beach",
+  "ll": [
+   26.779,
+   -80.036
+  ],
+  "o": "Park island reached by boat, popular for snorkeling and camping."
+ },
+ {
+  "i": "o5",
+  "n": "Phil Foster Park",
+  "c": "Outdoors",
+  "a": "Singer Island",
+  "ll": [
+   26.784,
+   -80.043
+  ],
+  "o": "Snorkeling spot and waterfront park."
+ },
+ {
+  "i": "c1",
+  "n": "Loggerhead Marinelife Center",
+  "c": "Culture",
+  "a": "Juno Beach",
+  "ll": [
+   26.88,
+   -80.0535
+  ],
+  "o": "Sea turtle hospital and education center on the beach. Check hours."
+ },
+ {
+  "i": "c2",
+  "n": "Jupiter Inlet Lighthouse & Museum",
+  "c": "Culture",
+  "a": "Jupiter",
+  "ll": [
+   26.9487,
+   -80.0864
+  ],
+  "o": "Climb a historic lighthouse. Check hours."
+ },
+ {
+  "i": "c3",
+  "n": "Manatee Lagoon",
+  "c": "Culture",
+  "a": "Riviera Beach",
+  "ll": [
+   26.7795,
+   -80.046
+  ],
+  "o": "Free viewing area for manatees, best in cooler months. Check hours."
+ },
+ {
+  "i": "c4",
+  "n": "Norton Museum of Art",
+  "c": "Culture",
+  "a": "West Palm Beach",
+  "ll": [
+   26.7045,
+   -80.063
+  ],
+  "o": "Major art museum with gardens. Check hours."
+ },
+ {
+  "i": "c5",
+  "n": "Flagler Museum",
+  "c": "Culture",
+  "a": "Palm Beach",
+  "ll": [
+   26.7135,
+   -80.0415
+  ],
+  "o": "Gilded Age mansion on the lake. Check hours."
+ }
+]

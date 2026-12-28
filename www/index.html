@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ventr</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F3E8">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script>window.VENTR_FEED="";/* Optional: set to the web address of your hosted events.json. See docs/FEATURE_REVIEW.md */</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ventr">
+<style>
+:root{color-scheme:light;--bg:#F6F3E8;--card:#FFFFFF;--ink:#213E4A;--mut:#51656E;--line:#E2DCC6;--acc:#1F5FBF;--ai:#FFFFFF;--lime:#DDF28A;--sh:0 2px 10px rgba(33,62,74,.09);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:104px;overscroll-behavior:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:14px 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:46px;height:46px;border-radius:12px;flex:none}
+h1{margin:0;font-size:26px;letter-spacing:-.5px;line-height:1.05}
+h1 small{display:block;font-size:13px;font-weight:600;color:var(--mut);letter-spacing:0;margin-top:3px}
+.sb{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;box-shadow:var(--sh);margin-bottom:12px}
+.sb:focus-within{outline:3px solid var(--acc);outline-offset:1px}
+#q{flex:1;min-width:0;font:inherit;font-size:16px;padding:13px 0;border:0;outline:0;background:none;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;align-items:center}
+.chip,.btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.chip.on{background:var(--lime);border-color:#B7D24F;color:var(--ink)}
+.btn.pri{background:var(--acc);color:var(--ai);border-color:var(--acc)}
+.rl{font-size:13px;color:var(--mut);white-space:nowrap;padding-right:4px}
+.sum{font-size:13px;color:var(--mut);margin:0 2px 8px}
+.lk{background:none;border:0;color:var(--acc);font:inherit;font-weight:700;cursor:pointer;padding:0 0 0 6px;text-decoration:underline}
+.warn{background:#FFF1C9;color:#5E4300;border:1px solid #EAD28A;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.hd{font-size:20px;font-weight:800;margin:20px 2px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.hd small{font-size:13px;font-weight:600;color:var(--mut)}
+.cats{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.cat{background:none;border:0;font:inherit;font-size:13px;font-weight:600;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:62px}
+.cat span{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;border:1px solid rgba(33,62,74,.08)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fc{border:1px solid rgba(33,62,74,.08);border-radius:18px;padding:14px;min-height:112px;color:var(--g2);text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;background:var(--g1);box-shadow:var(--sh)}
+.fc b{font-size:16px;line-height:1.2;color:var(--ink)}.fc span{font-size:28px}.fc i{font-style:normal;font-size:13px;font-weight:600}
+.fc.new{background:var(--card);color:var(--acc);border:2px dashed #C9C2A6;align-items:center;justify-content:center;gap:6px;box-shadow:none;font-weight:700}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--sh);margin-bottom:10px}
+.rc.hero{background:var(--lime);border-color:#B7D24F}
+.stack{position:relative;height:min(56vh,470px);margin:4px 0 16px}
+.sc{position:absolute;inset:0;border-radius:22px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 28px rgba(33,62,74,.16);display:flex;flex-direction:column;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;backface-visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.sc>:not(.ic):not(.stamp){margin-left:18px;margin-right:18px}
+.sc .ic{position:relative;flex:none;height:36%;min-height:110px;display:flex;align-items:center;justify-content:center;font-size:62px;background:var(--g1) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 140' preserveAspectRatio='none'><path d='M0 95 Q50 70 100 95 T200 95 T300 95 T400 95 V140 H0Z' fill='rgb(33,62,74)' fill-opacity='.07'/><path d='M0 118 Q50 100 100 118 T200 118 T300 118 T400 118 V140 H0Z' fill='rgb(33,62,74)' fill-opacity='.07'/></svg>") center bottom/100% 100% no-repeat}
+.p0{z-index:3;cursor:grab}
+.p1{z-index:2;transform:translate3d(0,14px,0) scale(.95)}
+.p2{z-index:1;transform:translate3d(0,28px,0) scale(.9)}
+.enter{animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.wh{font-size:13px;font-weight:700;background:var(--g1);color:var(--g2);align-self:flex-start;padding:4px 10px;border-radius:999px;margin-top:14px;margin-bottom:8px;display:inline-block}
+.sc h2{margin-top:0;margin-bottom:4px;font-size:23px;line-height:1.15}
+.wr{color:var(--mut);font-size:15px;margin-bottom:6px}
+.sc p{margin-top:0;margin-bottom:0;font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.why{font-size:14px;font-weight:700;color:var(--g2);margin-top:8px}
+.dist{font-size:13px;color:var(--mut);margin-top:6px}
+.dm{height:6px;border-radius:6px;background:#E8E2CD;overflow:hidden;margin-top:6px}
+.dm i{display:block;height:100%;background:var(--g2,var(--acc));border-radius:6px}
+.rc .dm i,.sh .dm i{background:var(--acc)}
+.stamp{position:absolute;top:14px;font-weight:800;font-size:22px;border:3px solid;border-radius:10px;padding:2px 10px;opacity:0;letter-spacing:1px;background:rgba(255,255,255,.92);z-index:2}
+.like{left:14px;color:#17703A;transform:rotate(-10deg)}.nope{right:14px;color:#B3261E;transform:rotate(10deg)}
+.act{display:flex;justify-content:center;align-items:center;gap:16px}
+.rb2{width:60px;height:60px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:23px;cursor:pointer;color:var(--ink);padding:0;box-shadow:var(--sh)}
+.rb2.big{width:72px;height:72px;background:var(--acc);color:var(--ai);border-color:var(--acc)}
+.cnt{text-align:center;color:var(--mut);font-size:13px;margin-top:10px}
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;color:var(--mut);padding:20px}
+.empty.s{position:static;padding:40px 0}
+.gh{font-size:13px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:18px 2px 8px}
+.row{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:var(--sh)}
+.tile{width:64px;height:64px;border-radius:14px;background:var(--g1);display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.ri{font-size:26px;width:34px;text-align:center}
+.rb{min-width:0;flex:1}
+.rb h3{margin:2px 0;font-size:17px;line-height:1.25;cursor:pointer}
+.mut{color:var(--mut);font-size:14px;margin-top:2px}
+.wh2{font-size:13px;font-weight:800;color:var(--g2,var(--acc))}
+.ra{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.bt{display:inline-block;background:var(--g1,#EEE);color:var(--g2,var(--ink));padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;margin:6px 6px 0 0}
+a{color:var(--acc);font-weight:600}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin:12px 0 4px}
+input[type=text],input[type=date],input[type=time],select,textarea{width:100%;font:inherit;padding:11px;border-radius:12px;border:1px solid #CFC8AE;background:var(--card);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:10}
+.nb{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:12px;font-weight:600;padding:6px 0;min-height:48px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nb span{font-size:22px;line-height:1}.nb.on{color:var(--acc);font-weight:800}
+.ov{position:fixed;inset:0;background:rgba(33,62,74,.45);z-index:30;display:flex;align-items:flex-end}
+.sh{background:var(--card);width:100%;max-width:520px;margin:0 auto;border-radius:24px 24px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:86vh;overflow:auto;animation:up .25s}
+.sh h3{margin:0 0 10px}
+.dh{position:relative;overflow:hidden;border-radius:18px;padding:16px;color:var(--g2);display:flex;gap:12px;align-items:flex-end;min-height:110px;background:var(--g1);margin-bottom:10px}
+.dh span{font-size:44px}.dh h3{margin:0;font-size:22px;line-height:1.15;color:var(--ink)}
+.dh .wh{background:#fff;margin:0 0 6px}
+.li{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.foot{color:var(--mut);font-size:12px;margin-top:16px}
+.ex .exh{display:flex;justify-content:space-between;font-size:17px;margin-bottom:6px}
+.xpb{height:8px;margin:2px 0 6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<style id="ventr-refined-design">
+:root{--bg:#f5f6f4;--card:#fff;--ink:#182e36;--mut:#52666d;--line:#dce3e1;--acc:#176c67;--ai:#fff;--lime:#dcebe4;--sh:0 2px 8px rgba(24,46,54,.045)}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.012em;background:var(--bg)}
+.wrap{max-width:760px;padding:22px 22px 36px}.top{margin-bottom:18px;gap:14px}.brand{gap:12px}.brand img{width:42px;height:42px;border-radius:9px}h1{font-size:25px;letter-spacing:-1.2px;font-weight:760}h1 small{font-size:12px;font-weight:500;letter-spacing:.015em;margin-top:2px}
+.sb{border-radius:10px;box-shadow:none;margin-bottom:20px;gap:12px}.sb span{font-size:0}.sb span:after{content:"";display:block;width:19px;height:19px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") center/contain no-repeat;color:var(--mut)}
+.line-icon{width:22px;height:22px;display:block;flex:none}.nb .line-icon{width:23px;height:23px}.nb span{display:flex;align-items:center;justify-content:center;height:26px}.nb{font-size:11px;font-weight:600;gap:3px}.nb.on{color:var(--acc)}nav{justify-content:center;box-shadow:0 -2px 12px rgba(24,46,54,.035)}nav .nb{max-width:135px}
+.rc,.row,.fc,.sc,.sh{border-radius:13px;box-shadow:var(--sh)}.row{gap:14px;padding:15px}.rc{padding:17px}.chip,.btn{border-radius:8px;box-shadow:none}.chip.on{background:#e0eee9;border-color:#accdc2}.btn.pri{background:var(--acc);border-color:var(--acc)}
+.hd{font-size:21px;letter-spacing:-.045em;font-weight:720;margin:26px 0 11px}.hd small{font-weight:500;letter-spacing:0}.cats{gap:8px;padding:3px 0 9px}.cat{min-width:65px;gap:5px;font-size:12px;font-weight:600}.cat span,.tile{background:#e8efed!important;color:var(--acc)!important;border:1px solid #d6e3df;border-radius:11px}.cat span{width:48px;height:44px}.tile{width:52px;height:52px}.cat .line-icon,.tile .line-icon{width:25px;height:25px}
+.rc.hero{background:#e2eee8;border:1px solid #c4d9cf;position:relative;overflow:hidden;padding:23px 22px;min-height:150px}.rc.hero:after{content:"";position:absolute;right:-12px;top:-35px;width:160px;height:180px;opacity:.38;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 180' fill='none' stroke='%237aa395' stroke-width='1.2'%3E%3Cpath d='M160 8C90 18 127 65 69 67S15 119 45 180M160 20C106 30 137 77 77 79S29 127 57 180M160 32C120 42 145 89 85 91S41 135 69 180M160 44C133 55 153 101 93 103S54 143 81 180M160 56C144 68 160 112 101 115S67 151 93 180M160 68C153 83 166 124 109 127S80 160 105 180'/%3E%3C/svg%3E") center/contain no-repeat}
+.rc.hero>*{position:relative;z-index:1}.hero-kicker{font-size:10px;font-weight:750;letter-spacing:.14em;color:#37675a;margin-bottom:6px}.hero-title{font-size:25px;letter-spacing:-.055em;line-height:1.12;font-weight:740}.rc.hero .mut{max-width:75%;margin-top:7px}.rc.hero .ra{margin-top:15px}
+.sc{overflow:hidden}.sc .ic{min-height:100px;height:32%;background:#e2eee8!important;color:var(--acc);font-size:38px}.sc .ic .line-icon{width:42px;height:42px}.wh,.bt{border-radius:5px;background:#e8efed!important;color:#34584e!important}.why{color:var(--acc)}.row h3{font-size:17px;letter-spacing:-.035em}.fc{background:#fff!important;color:var(--ink);border:1px solid var(--line);min-height:84px}.fc span{font-size:18px;color:var(--acc)}.fc.new{border:1px dashed #a8bdb5}.sh{border-radius:18px 18px 0 0}.dh{background:#e2eee8!important;color:var(--acc);border-radius:12px}.dh .line-icon{width:32px;height:32px}
+.map-frame{width:100%;height:320px;border:1px solid var(--line);border-radius:12px;background:#e2eee8}.map-place{width:100%;text-align:left}.rating{font-weight:700;color:var(--acc)}.review-field{margin-top:12px}.map-note{font-size:13px;color:var(--mut)}
+@media(min-width:800px){.wrap{padding-top:30px}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:420px){.wrap{padding:16px 14px 30px}.rc.hero{padding:18px}.rc.hero:after{opacity:.22}.hero-title{font-size:23px}.row{padding:12px;gap:10px}.tile{width:43px;height:43px}}
+</style>
+
+<style id="color-and-photography">
+:root{--bg:#f7f6f2;--card:#fff;--ink:#20343a;--mut:#53666c;--line:#dce3df;--acc:#176e68;--lime:#e0eee6;--sh:0 2px 8px rgba(32,52,58,.045)}
+.rc.hero{background:linear-gradient(110deg,#e0eee5 0%,#edf0df 60%,#f8dfc8 100%);border-color:#cadbcf}
+.rc.hero:after{opacity:.26}.hero-kicker{color:#47685d}.cat span,.tile{background:var(--g1,#e8efed)!important;color:var(--g2,var(--acc))!important}
+.cat span{background:revert-layer!important}.cat:nth-child(4n+1) span{background:#f8e3cf!important;color:#9b5029!important}.cat:nth-child(4n+2) span{background:#e8e1f5!important;color:#675099!important}.cat:nth-child(4n+3) span{background:#dfeaf5!important;color:#3b648d!important}.cat:nth-child(4n) span{background:#dcece2!important;color:#42715b!important}
+.wh2{color:var(--g2,var(--acc))}.chip.on{background:#dcece2}.nb.on{color:#176e68}
+.place-photo{position:relative;overflow:hidden;margin:0;background:#e4ece7;border-radius:10px;flex:none}
+.place-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.place-photo figcaption{position:absolute;bottom:0;left:0;background:rgba(24,42,46,.76);color:white;font-size:10px;line-height:1.4;padding:3px 6px;border-radius:0 6px 0 0;letter-spacing:0}
+.place-photo.thumb{width:112px;height:94px}
+.place-row{align-items:flex-start}.title-button{display:block;text-align:left;background:none;border:0;padding:0;color:var(--ink);font:700 17px/1.25 system-ui,sans-serif;letter-spacing:-.035em;cursor:pointer}
+.hours-line{font-size:13px;color:#435e55;margin:5px 0;line-height:1.4}.clock-mark{font-size:16px;vertical-align:-1px;color:var(--acc)}
+.place-photo.deck-photo{height:34%;min-height:105px;border-radius:0;margin:0!important}.sc .place-photo.deck-photo img{object-position:center 52%}.sc>.hours-line{margin-top:1px}
+.detail-photo .place-photo{width:100%;height:180px;margin-bottom:12px}.detail-head h3{font-size:24px;letter-spacing:-.045em;margin:3px 0}.detail-head{margin-bottom:10px}
+.credit{border-top:1px solid var(--line);padding:12px 0;font-size:14px}.app-foot{padding:18px 2px}.app-foot .lk{font-size:12px;color:var(--mut)}
+.friend-panel{background:#e1eee7;border:1px solid #c7dcd0;border-radius:14px;padding:18px;margin-bottom:12px}.friend-icon{color:var(--acc);background:#cde3d7;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;margin-bottom:9px}
+.friend-panel h3{font-size:23px;letter-spacing:-.045em;margin:0}.friend-panel p{font-size:14px;color:var(--mut);margin:4px 0 8px}
+.friend-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px;margin-bottom:8px}
+.avatar,.rank-num{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#e7e0f3;color:#655289;font-weight:700;flex:none}.rank-num{background:#f5e5d3;color:#85562f}
+@media(max-width:420px){.place-photo.thumb{width:84px;height:82px}.place-photo figcaption{font-size:9px}.detail-photo .place-photo{height:150px}}
+</style>
+<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="onboarding.css">
+<link rel="stylesheet" href="focus.css">
+</head>
+<body class="setup-lock">
+<div class="wrap">
+<div class="top"><div class="brand"><img src="data:image/png;base64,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" alt="" width="46" height="46"><h1>Ventr</h1></div><button class="chip" id="locb" onclick="openLoc()"> …</button></div>
+<div class="sb" id="sbox"><span></span><input id="q" type="search" placeholder="Search events, food, places" oninput="onQ(this.value)"></div>
+<div id="main"></div>
+</div>
+<nav>
+<button class="nb" data-v="home" onclick="go('home')"><span><i data-icon="home"></i></span>Home</button>
+<button class="nb" data-v="swipe" onclick="go('swipe')"><span><i data-icon="compass"></i></span>Discover</button>
+<button class="nb" data-v="explore" onclick="go('explore')"><span><i data-icon="explore"></i></span>Explore</button>
+<button class="nb" data-v="friends" onclick="go('friends')"><span><i data-icon="people"></i></span>Friends</button>
+<button class="nb" data-v="map" onclick="go('map')"><span><i data-icon="map"></i></span>Map</button>
+</nav>
+<div id="ovl"></div>
+<script>
+const glyph=(name)=>{const paths={
+home:'<path d="m3 10 9-7 9 7v10H6V10"/><path d="M10 20v-7h4v7"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-3 6-5 2 3-6z"/>',
+explore:'<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/>',
+map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>',
+plus:'<path d="M12 4v16M4 12h16"/>',
+food:'<path d="M4 12h16a8 8 0 0 1-16 0ZM8 3v6m4-6v6m4-6v6"/>',
+cards:'<rect x="7" y="4" width="12" height="16" rx="2"/><path d="M5 7H4v13a2 2 0 0 0 2 2h9M13 9l3 3-3 3-3-3z"/>',
+sports:'<circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-2 5h-4l-2-5zM12 3v5m9 3-5 0M3 11h5m2 5-3 4m7-4 3 4"/>',
+trails:'<path d="m2 19 7-12 4 6 3-5 6 11zM6 13l3 2 3-2"/>',
+fests:'<path d="M4 20V9l8-6 8 6v11M3 9h18M9 20v-7h6v7"/>',
+shops:'<path d="M4 9h16l-2-5H6zM5 10v10h14V10M9 20v-6h6v6"/>',
+music:'<path d="M9 17V6l11-3v11M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="15" rx="3" ry="2"/>',
+family:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2 20a6 6 0 0 1 12 0m1-5a5 5 0 0 1 7 5"/>',
+culture:'<path d="m3 8 9-5 9 5zM5 10v8m5-8v8m4-8v8m5-8v8M3 21h18"/>',
+outdoors:'<path d="M12 2 5 12h4l-4 6h14l-4-6h4zM12 18v4"/>',
+pin:'<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/>'};
+return `<svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.compass}</svg>`};
+const CATS=Object.fromEntries(Object.entries({Food:'food',Cards:'cards',Sports:'sports',Fests:'fests',Shops:'shops',Music:'music',Family:'family',Culture:'culture',Outdoors:'outdoors'}).map(([k,v])=>[k,glyph(v)]));
+
+const COL={Food:["#FFE9D6","#A84300"],Cards:["#EAE4FF","#5632B8"],Sports:["#DDEBFF","#1A58A8"],Trails:["#DFF3E3","#23703A"],Fests:["#FFE3EC","#A3204F"],Shops:["#FFF1C9","#7A5200"],Music:["#E3E8FF","#3140A5"],Family:["#D9F4EA","#0B6B50"],Culture:["#FFE1DE","#A82424"],Outdoors:["#D8F1F6","#0A6272"]};
+const PAL=Object.values(COL);
+const HOME=[26.8234,-80.1387];
+const L={wpbcc:[26.711,-80.0577],pbkc:[26.7197,-80.099],hilton:[26.688,-80.087],amara:[26.70,-80.09],well:[26.6537,-80.268],wef:[26.65,-80.245],boca:[26.3395,-80.0759],gncp:[26.846,-80.17],gm:[26.839,-80.093],wpbgm:[26.7136,-80.0516],sofi:[26.8335,-80.128],pga:[26.84,-80.156],rd:[26.8918,-80.1161],polo:[26.633,-80.279],ben:[26.7157,-80.0541],zoo:[26.704,-80.103],cp:[26.705,-80.056],hp:[26.9293,-80.0731],jp:[26.637,-80.088],kravis:[26.712,-80.06],carlin:[26.925,-80.07],lwb:[26.6155,-80.0558],fair:[26.692,-80.165],delray:[26.4609,-80.0735],maltz:[26.93,-80.09]};
+const W=(a,b)=>[[a,b]];
+const D=[
+/* CARDS */
+{i:"e1",n:"PBKC Sports Card & Memorabilia Show",c:"Cards",a:"Palm Beach Kennel Club, 1111 N Congress Ave, West Palm Beach",ll:L.pbkc,ts:"10:00",te:"15:00",f:1,p:"Free",w:[["2026-12-20"],["2027-01-31"],["2027-02-28"],["2027-04-18"],["2027-06-13"],["2027-08-22"],["2027-10-17"],["2027-12-19"]],o:"Free admission and parking. Food and a bar on site."},
+{i:"e29",n:"Lake Worth Sports Cards & Collectibles Show",c:"Cards",a:"American Polish Club, Greenacres",ll:[26.624,-80.125],ts:"09:00",te:"15:00",w:W("2026-12-20"),o:"Listed for Dec 20 at 9am. End time is approximate, so confirm."},
+{i:"e30",n:"Delray Card Social",c:"Cards",a:"Elks Lodge, Delray Beach",ll:[26.457,-80.1],ts:"10:00",te:"15:00",w:W("2026-12-26"),o:"Sports card meetup listed for Dec 26 at 10am. End time is approximate."},
+{i:"e2",n:"Grail-Con",c:"Cards",a:"Palm Beach County Convention Center, West Palm Beach",ll:L.wpbcc,ts:"09:00",te:"18:00",w:[["2027-01-09"],["2027-01-16"]],o:"Sports cards. Listings show both Jan 9 and Jan 16, so confirm with the organizer."},
+{i:"e31",n:"The Hobby Card Show ’27",c:"Cards",a:"Broward County Convention Center, Fort Lauderdale",ll:[26.0993,-80.117],ts:"09:00",w:W("2027-01-09"),o:"Big regional hobby show about an hour south."},
+{i:"e3",n:"Cardichu West Palm Beach",c:"Cards",a:"Hilton Palm Beach Airport, West Palm Beach",ll:L.hilton,ts:"11:00",te:"17:00",f:1,p:"Free",w:W("2027-01-23"),o:"Free entry, 100+ tables. Early bird entry 10–11am."},
+{i:"e4",n:"Charlie’s TCG Con",c:"Cards",a:"Amara Shrine, West Palm Beach",ll:L.amara,ts:"10:00",te:"16:00",f:1,p:"Free",w:W("2027-01-23"),o:"55+ tables of sports cards, memorabilia and trading card games."},
+{i:"e32",n:"Coral Springs Card Show",c:"Cards",a:"Reign Volleyball Club, Deerfield Beach",ll:[26.31,-80.12],ts:"10:00",te:"16:00",w:W("2027-03-14"),o:"Sports cards, Pokémon and other collectibles."},
+{i:"e5",n:"Palm Beach Card Show",c:"Cards",a:"Palm Beach County Convention Center, West Palm Beach",ll:L.wpbcc,p:"$10/day or $25 weekend",w:W("2027-04-23","2027-04-25"),o:"850+ tables. Another listing has public hours Apr 24–25, 11am–7pm."},
+{i:"s11",n:"Boca Raton Sports Cards & Collectibles Show",c:"Cards",a:"Renaissance Boca Raton Hotel, 2000 NW 19th St",ll:[26.381,-80.113],t:"Monthly, usually Sundays 9am–3pm",o:"Monthly show with free admission listed for past dates. Check the next date."},
+/* FOOD & MARKETS */
+{i:"e10",n:"The Gardens GreenMarket",c:"Food",a:"City Hall, 10500 N Military Trail, Palm Beach Gardens",ll:L.gm,ts:"08:00",te:"13:00",f:1,p:"Free entry",k:{d:0,u:"2027-05-30"},o:"Sundays. Organic produce, fresh seafood, baked goods, food trucks and live music."},
+{i:"e11",n:"West Palm Beach GreenMarket",c:"Food",a:"Centennial Square, 100 N Clematis St, West Palm Beach",ll:L.wpbgm,ts:"08:30",te:"13:30",f:1,p:"Free entry",k:{d:6,u:"2027-05-22",x:["2027-02-06","2027-03-20"]},o:"Saturdays. Nearly 150 vendors with a global flavors theme. Closed Feb 6 and Mar 20."},
+{i:"e35",n:"Delray Beach GreenMarket",c:"Food",a:"Old School Square Park, 51 N Swinton Ave, Delray Beach",ll:L.delray,ts:"09:00",te:"14:00",f:1,p:"Free entry",k:{d:6,u:"2027-05-29"},o:"Saturdays through May. Produce, flowers, prepared food and live entertainment."},
+{i:"e36",n:"Swank Farmers Market",c:"Food",a:"Swank Specialty Produce, 14311 North Rd, Loxahatchee Groves",ll:[26.745,-80.27],ts:"10:00",te:"13:00",f:1,p:"Free entry",k:{d:6,u:"2027-05-29"},o:"Saturdays, October through May. Farm produce, bakers and specialty food vendors."},
+{i:"e37",n:"The Market at Harbourside Place",c:"Food",a:"200 N US-1, Jupiter",ll:L.hp,ts:"10:00",te:"15:00",f:1,p:"Free entry",k:{d:0,n:[2,4],u:"2027-12-26"},o:"2nd and 4th Sundays. Produce, baked goods and crafts with water views."},
+{i:"e38",n:"Lake Worth Beach Waterside Farmers Market",c:"Food",a:"1 S Ocean Blvd, Lake Worth Beach",ll:[26.6137,-80.0344],ts:"09:00",te:"13:00",f:1,p:"Free entry",k:{d:6,u:"2027-04-24"},o:"Saturdays, October through April. Intracoastal views, produce, plants and live music."},
+{i:"e39",n:"Royal Palm Beach Green Market & Bazaar",c:"Food",a:"Village Hall Campus, 1050 Royal Palm Beach Blvd",ll:[26.7068,-80.2295],ts:"09:00",te:"13:00",f:1,p:"Free entry",k:{d:6,u:"2027-04-24"},o:"Saturdays through Apr 24. Lakeside market, pet friendly, free parking."},
+{i:"e40",n:"Tequesta Farmers Market",c:"Food",a:"Gallery Square North, 361 Tequesta Dr, Tequesta",ll:[26.967,-80.1],ts:"08:00",te:"12:00",f:1,p:"Free entry",k:{d:6,n:[3],u:"2027-12-31"},o:"Third Saturday of each month. Produce, baked goods, plants and crafts."},
+{i:"e41",n:"TikiMarket at the Marina",c:"Food",a:"Marina Village, 190 E 13th St, Riviera Beach",ll:[26.777,-80.0495],ts:"10:00",te:"15:00",f:1,p:"Free entry",k:{d:0,u:"2027-04-25"},o:"Sundays, seasonal. Caribbean food, island crafts and live music on the water."},
+{i:"e42",n:"Lakeside Market at Wellington Town Center",c:"Food",a:"Wellington Amphitheater, 12100 Forest Hill Blvd",ll:L.well,ts:"17:00",te:"21:00",f:1,p:"Free entry",k:{d:4,u:"2027-04-29"},o:"Thursday nights. 40+ vendors, food trucks and tribute bands. Season end date is approximate."},
+{i:"e6",n:"Wellington Bacon & Bourbon Fest",c:"Food",a:"Wellington Town Center, 12100 Forest Hill Blvd",ll:L.well,f:1,p:"Free",w:W("2027-01-16","2027-01-17"),t:"Sat–Sun",o:"30+ bourbons, bacon dishes, bar and food vendors."},
+{i:"e7",n:"Artisans of Wine & Food",c:"Food",a:"The Boca Raton, Boca Raton",ll:L.boca,t:"4 days",w:W("2027-01-14","2027-01-17"),o:"Upscale wine and chef events, 30+ in all. Ticket prices vary."},
+{i:"e34",n:"Delray Beach Open Food & Wine Series",c:"Food",a:"Delray Beach Stadium & Tennis Center, 30 NW 1st Ave",ll:L.delray,ts:"18:00",te:"20:00",w:[["2027-02-17"],["2027-02-18"],["2027-02-19"]],o:"Burgers, Bourbon & Brew (Feb 17), Tacos, Tequila & Tennis (Feb 18), Game, Set, Pour (Feb 19), 6–8pm. Mostly 21+. Tennis & Tiles mahjong lounge Feb 15–16 days."},
+{i:"e23",n:"Jupiter Seafood Festival",c:"Food",a:"Carlin Park, 400 Florida A1A, Jupiter",ll:L.carlin,te:"19:00",p:"About $10",w:W("2027-02-19","2027-02-21"),o:"Seafood, live music and rides. Fri from 4pm, Sat 10am–10pm, Sun 11am–7pm."},
+{i:"e33",n:"Delray Beach Garlic Fest",c:"Food",a:"Old School Square, 51 N Swinton Ave, Delray Beach",ll:L.delray,t:"Weekend",w:W("2027-03-20","2027-03-21"),o:"“The Best Stinkin’ Party in South Florida.” Dates from one listing, so confirm."},
+/* SPORTS */
+{i:"e12",n:"TGL Indoor Golf",c:"Sports",a:"SoFi Center, 3160 PGA Blvd, Palm Beach Gardens",ll:L.sofi,t:"Times vary",p:"Resale tickets ~$200+",w:[["2026-12-27"],["2027-01-03"],["2027-01-05"],["2027-01-09"],["2027-01-10"],["2027-01-12"],["2027-01-17"],["2027-01-31"],["2027-02-09"],["2027-02-22"],["2027-02-23"]],o:"Tech-driven indoor golf, including Jupiter Links GC home matches. Times vary by match."},
+{i:"e48",n:"Cognizant Classic in the Palm Beaches",c:"Sports",a:"PGA National Resort, 400 Ave of the Champions, Palm Beach Gardens",ll:L.pga,ts:"07:00",p:"From ~$48 (resale)",w:W("2027-02-24","2027-02-28"),o:"PGA Tour event close to home. Tournament rounds run Feb 25–28, with practice earlier in the week."},
+{i:"e49",n:"Delray Beach Open (ATP tennis)",c:"Sports",a:"Delray Beach Stadium & Tennis Center, 30 NW 1st Ave",ll:L.delray,w:W("2027-02-12","2027-02-21"),o:"Legends event Feb 12–14, qualifying Feb 13–14, main draw Feb 15–21."},
+{i:"e46",n:"Winter Equestrian Festival",c:"Sports",a:"Wellington International, 3400 Equestrian Club Dr",ll:L.wef,f:1,p:"Free admission and parking (valet extra)",w:W("2027-01-06","2027-04-04"),o:"World’s largest horse show. Daytime events are free to watch."},
+{i:"e47",n:"Saturday Night Lights Show Jumping",c:"Sports",a:"Wellington International, 3400 Equestrian Club Dr",ll:L.wef,ts:"18:00",te:"22:00",f:1,p:"Free entry, parking ~$22–25",k:{d:6,f:"2027-01-02",u:"2027-04-03"},o:"Saturday night Grand Prix show jumping. Gates 6pm, jumping 7pm. Free shuttle from Equestrian Village."},
+{i:"e13",n:"Marlins Spring Training Home Games",c:"Sports",a:"Roger Dean Chevrolet Stadium, Jupiter",ll:L.rd,t:"Times TBA",w:[["2027-02-19"],["2027-02-21"],["2027-02-22"],["2027-02-24"],["2027-02-27"],["2027-03-01"],["2027-03-07"],["2027-03-10"],["2027-03-11"]],o:"First game Feb 19 vs Cardinals. More home dates follow. A possible MLB lockout could change the schedule."},
+{i:"e43",n:"Cardinals Spring Training Home Games",c:"Sports",a:"Roger Dean Chevrolet Stadium, Jupiter",ll:L.rd,t:"Times TBA",w:[["2027-02-20"],["2027-02-28"],["2027-03-02"],["2027-03-04"],["2027-03-06"],["2027-03-14"],["2027-03-20"]],o:"Red Sox visit Mar 2 and Braves Mar 4. Times TBA, and a possible MLB lockout could change the schedule."},
+{i:"e14",n:"Palm Beach Polo Season",c:"Sports",a:"National Polo Center, Wellington",ll:L.polo,t:"Jan–Apr",w:W("2027-01-01","2027-04-30"),o:"Season dates are approximate. Check the match calendar."},
+/* FESTS */
+{i:"e8",n:"ArtiGras Fine Arts Festival",c:"Fests",a:"Gardens North County District Park, 5101 117th Ct N, Palm Beach Gardens",ll:L.gncp,ts:"10:00",te:"17:00",w:W("2027-02-06","2027-02-07"),o:"Big juried fine arts festival close to home, with a chef showcase."},
+{i:"e22",n:"Lake Worth Beach Street Painting Festival",c:"Fests",a:"Lake & Lucerne Aves, Downtown Lake Worth Beach",ll:L.lwb,ts:"10:00",te:"18:00",f:1,p:"Free",w:W("2027-02-27","2027-02-28"),o:"Chalk artists turn the streets into art, with live music and food trucks."},
+{i:"e52",n:"Palm Beach International Boat Show",c:"Fests",a:"Flagler Drive, downtown West Palm Beach",ll:[26.7128,-80.0505],p:"Tickets online only",w:W("2027-03-17","2027-03-21"),o:"800+ boats and superyachts along the waterfront. Tickets must be bought online in advance."},
+{i:"e18",n:"Harbourside Ski Lodge",c:"Fests",a:"Wyndham Grand, Harbourside Place, Jupiter",ll:L.hp,w:W("2026-11-20","2027-01-02"),o:"Holiday pop-up bar in Jupiter."},
+{i:"e19",n:"Fiesta de Pueblo",c:"Fests",a:"John Prince Park, Lake Worth Beach",ll:L.jp,w:W("2027-01-09"),o:"Town fest and business expo for Three Kings Day."},
+{i:"e54",n:"Sandi’s New Year’s Eve with Ferris & Fireworks",c:"Fests",a:"Centennial Square & Great Lawn, 100 N Clematis St, West Palm Beach",ll:L.wpbgm,ts:"20:00",te:"23:59",w:W("2026-12-31"),o:"New Year’s Eve party on the waterfront with a DJ, live music and fireworks."},
+/* MUSIC */
+{i:"e55",n:"Clematis by Night",c:"Music",a:"Great Lawn, 100 N Clematis St, West Palm Beach",ll:L.wpbgm,ts:"18:00",te:"21:00",f:1,p:"Free",k:{d:4,u:"2027-04-29"},o:"Weekly Thursday concerts on the waterfront. Rock, reggae, R&B, country, soul and more."},
+{i:"e51",n:"Palm Tree Music Festival",c:"Music",a:"WPB Waterfront Landing, West Palm Beach",ll:L.wpbgm,p:"Ticketed",w:W("2027-02-06","2027-02-07"),o:"Two-day festival with The Chainsmokers, FISHER, Zedd and more."},
+{i:"e20",n:"Eissey Campus Theatre Concerts",c:"Music",a:"Eissey Campus Theatre, 11051 Campus Dr, Palm Beach Gardens",ll:L.sofi,ts:"19:00",p:"From ~$67 (resale)",w:[["2027-01-06"],["2027-01-14"],["2027-01-15"],["2027-01-20"],["2027-01-28"],["2027-02-04"],["2027-02-11"],["2027-02-17"],["2027-02-18"],["2027-02-24"]],o:"Voices of Rock (Jan 6), Bee Gees NOW (14), Mike Dawes (15), From Brooklyn to Broadway (20), Neil Diamond (28), Elton John (Feb 4), Rolling Stones (11), Earth Wind & Fire (17), Eagles (18), PBG Concert Band (24) tributes."},
+{i:"e58",n:"Maltz Jupiter Theatre Concerts & Tributes",c:"Music",a:"Maltz Jupiter Theatre, 1001 E Indiantown Rd, Jupiter",ll:L.maltz,p:"Great Balls of Fire is $59",w:[["2027-01-02"],["2027-01-27"],["2027-01-30"],["2027-02-04"],["2027-02-05"],["2027-02-24"],["2027-03-04"],["2027-03-05"],["2027-03-06"]],o:"Elvis tribute (Jan 2), The Drifters (27), Earth Wind & Fire tribute (30), Billy Joel tribute (Feb 4), Great Balls of Fire (5), Forever Motown (24), Michael Bublé & Beyond (Mar 4), James Taylor tribute (5), Lloyd Webber tribute (6)."},
+{i:"e25",n:"Sunset on the Avenue",c:"Music",a:"Cultural Plaza, Lake Worth Beach",ll:L.lwb,ts:"19:00",w:[["2027-01-16"],["2027-03-05"],["2027-04-17"],["2027-05-07"],["2027-06-05"],["2027-08-20"]],o:"Music, sunsets and community at 7pm."},
+{i:"e26",n:"Carlin Park After Dark: Melina Almodóvar",c:"Music",a:"Seabreeze Amphitheater, Carlin Park, Jupiter",ll:L.carlin,f:1,p:"Free",w:W("2027-02-14"),o:"Free concert series at the amphitheater. Check the start time."},
+{i:"e27",n:"Carlin Park After Dark: Start Me Up!",c:"Music",a:"Seabreeze Amphitheater, Carlin Park, Jupiter",ll:L.carlin,ts:"19:00",te:"21:00",f:1,p:"Free",w:W("2027-04-10"),o:"Free Rolling Stones tribute concert."},
+/* CULTURE */
+{i:"e55a",n:"La Cage aux Folles",c:"Culture",a:"Maltz Jupiter Theatre, 1001 E Indiantown Rd, Jupiter",ll:L.maltz,w:W("2027-01-05","2027-01-24"),o:"Maltz Jupiter Theatre MainStage musical."},
+{i:"e56",n:"Wait Until Dark",c:"Culture",a:"Maltz Jupiter Theatre, 1001 E Indiantown Rd, Jupiter",ll:L.maltz,w:W("2027-02-09","2027-02-21"),o:"Thriller on the Island Theatre stage."},
+{i:"e57",n:"Jesus Christ Superstar",c:"Culture",a:"Maltz Jupiter Theatre, 1001 E Indiantown Rd, Jupiter",ll:L.maltz,w:W("2027-03-09","2027-03-28"),o:"Maltz Jupiter Theatre MainStage production."},
+{i:"e9",n:"The Palm Beach Show",c:"Culture",a:"Palm Beach County Convention Center, West Palm Beach",ll:L.wpbcc,ts:"11:00",te:"18:00",p:"From about $36",w:W("2027-02-11","2027-02-16"),o:"Art, antiques and jewelry."},
+{i:"e21",n:"SASIFF Film Festival",c:"Culture",a:"Kravis Center and theaters countywide",ll:L.kravis,w:W("2027-01-28","2027-02-10"),o:"Opening night gala at the Kravis Center on Jan 28."},
+/* FAMILY */
+{i:"e50",n:"South Florida Fair",c:"Family",a:"South Florida Fairgrounds, 9067 Southern Blvd, West Palm Beach",ll:L.fair,p:"$2–$20 admission",w:W("2027-01-15","2027-01-31"),o:"Rides, shows and four stages. Mayors’ Parade Jan 17 at 1pm, Bike Nite parades Jan 20 and 27 at 6:30pm."},
+{i:"e15",n:"Winter Wonderland at The Ben",c:"Family",a:"251 N Narcissus Ave, West Palm Beach",ll:L.ben,w:W("2026-12-16","2027-01-03"),o:"Holiday lights and festivities downtown."},
+{i:"e16",n:"Zoo Lights",c:"Family",a:"Palm Beach Zoo, West Palm Beach",ll:L.zoo,w:W("2026-12-16","2027-01-03"),o:"Holiday lights at the zoo."},
+{i:"e17",n:"Nightly Snowfall at CityPlace",c:"Family",a:"CityPlace, West Palm Beach",ll:L.cp,w:W("2026-11-14","2026-12-31"),o:"Snowfall every night downtown, through Dec 31."},
+{i:"e45",n:"Sandi’s Ice Cream Social",c:"Family",a:"Lake Pavilion & Great Lawn, 100 N Clematis St, West Palm Beach",ll:L.wpbgm,ts:"18:00",te:"22:00",w:W("2026-12-27"),o:"Ice cream served until 9pm at the waterfront holiday sand tree."},
+{i:"e24",n:"Lake Worth Beach Bonfires",c:"Family",a:"Casino & Beach Complex, Lake Worth Beach",ll:[26.6135,-80.0345],ts:"18:00",w:[["2027-01-08"],["2027-01-22"],["2027-02-05"],["2027-02-19"]],o:"Evening beach bonfires starting at 6pm."},
+{i:"e28",n:"Lake Worth Beach Easter Egg Hunt",c:"Family",a:"Bryant Park, Lake Worth Beach",ll:[26.6125,-80.0475],ts:"10:00",w:W("2027-03-27"),o:"Saturday morning egg hunt."},
+{i:"f1",n:"Palm Beach Zoo",c:"Family",a:"1301 Summit Blvd, West Palm Beach",ll:L.zoo,o:"Zoo and conservation center. Check hours."},
+{i:"f2",n:"Lion Country Safari",c:"Family",a:"Loxahatchee Groves",ll:[26.70,-80.31],o:"Drive-through safari park. Check hours."},
+/* SHOPS (static) */
+{i:"s1",n:"World Market",c:"Shops",a:"2420 PGA Blvd, Palm Beach Gardens",ll:[26.8335,-80.0805],o:"Imported snacks, drinks and home goods. Opened Sept 2026. Mon–Sat 9–8, Sun 10–7."},
+{i:"s2",n:"Doris Italian Market & Bakery",c:"Shops",a:"North Palm Beach",ll:[26.814,-80.06],o:"Gourmet Italian and international groceries, bakery and prepared dishes."},
+{i:"s12",n:"Mediterranean Market & Deli",c:"Shops",a:"327 Fifth St, West Palm Beach",ll:[26.7035,-80.0662],o:"Middle Eastern market and deli since 1972, with lunch lines and big batches of olives."},
+{i:"s13",n:"International Market",c:"Shops",a:"7306 Lake Worth Rd, Greenacres",ll:[26.619,-80.127],o:"Asian market with roasted duck, instant noodles, live lobsters and boba."},
+{i:"s14",n:"Vinh Hung Oriental Market",c:"Shops",a:"2845 N Military Trail, West Palm Beach",ll:[26.744,-80.113],o:"Asian grocery on Military Trail."},
+{i:"s15",n:"India Bazaar",c:"Shops",a:"West Palm Beach",ll:[26.72,-80.1],o:"Indian grocery known for friendly owners and hot samosas at the register."},
+{i:"s16",n:"Deshi Bazar",c:"Shops",a:"2166 W Atlantic Ave, Delray Beach",ll:[26.461,-80.11],o:"South Asian grocery in Delray Beach."},
+{i:"s10",n:"British Depot",c:"Shops",a:"2402 N Dixie Hwy, Lake Worth Beach",ll:[26.637,-80.058],o:"British imports and groceries. Confirm hours."},
+{i:"s3",n:"Trashé Vintage",c:"Shops",a:"Lake Worth Beach",ll:L.lwb,o:"Bubblegum-pink two-story vintage shop with alternative fashion."},
+{i:"s4",n:"The Dancing Elephant",c:"Shops",a:"801 Lake Ave, Lake Worth Beach",ll:L.lwb,o:"Metaphysical bookstore with crystals and classics. Closed Mondays."},
+{i:"s5",n:"The Tacky Tourist",c:"Shops",a:"Downtown Lake Worth Beach",ll:L.lwb,o:"Novelty gifts and costumes."},
+{i:"s6",n:"Trinkets and Treasures",c:"Shops",a:"Downtown Lake Worth Beach",ll:L.lwb,o:"Global decor and collectibles."},
+{i:"s7",n:"Antique Row",c:"Shops",a:"Dixie Hwy, Belvedere to Southern, West Palm Beach",ll:[26.70,-80.0545],o:"40+ antique galleries and shops in a row."},
+{i:"s8",n:"Ragtops Vintage Car Museum",c:"Shops",a:"Lake Worth Beach",ll:[26.625,-80.064],o:"Antique car dealership and museum."},
+{i:"s9",n:"Top Five Records",c:"Shops",a:"10 South J St, Lake Worth Beach",ll:L.lwb,o:"Cash-only vinyl shop. Listing is from 2020, so confirm it’s open."},
+/* TRAILS */
+{i:"t1",n:"Loxahatchee Slough Natural Area",c:"Outdoors",a:"Palm Beach Gardens",ll:[26.82,-80.19],o:"Wetland preserve with boardwalk and long flat loops. Go early."},
+{i:"t2",n:"Frenchman’s Forest Natural Area",c:"Outdoors",a:"Palm Beach Gardens",ll:[26.853,-80.083],o:"Shaded scrub and hammock trails. Quick and close."},
+{i:"t3",n:"Juno Dunes Natural Area",c:"Outdoors",a:"Juno Beach",ll:[26.886,-80.054],o:"Coastal dune and mangrove trails by the Intracoastal."},
+{i:"t4",n:"MacArthur Beach State Park",c:"Outdoors",a:"North Palm Beach",ll:[26.8015,-80.042],o:"Boardwalk over the lagoon to the beach, with a nature center."},
+{i:"t5",n:"Jonathan Dickinson State Park",c:"Outdoors",a:"Hobe Sound",ll:[26.9985,-80.11],o:"Scrub trails, river paddling and a lookout tower."},
+{i:"t6",n:"Riverbend Park",c:"Outdoors",a:"Jupiter",ll:[26.913,-80.222],o:"Loxahatchee River paddling and flat trails. Bring bug spray."},
+{i:"t7",n:"Grassy Waters Preserve",c:"Outdoors",a:"West Palm Beach",ll:[26.79,-80.15],o:"Boardwalk through a freshwater marsh. Check hours."},
+/* OUTDOORS */
+{i:"o1",n:"Juno Beach Pier",c:"Outdoors",a:"Juno Beach",ll:[26.89,-80.051],o:"Walk out over the ocean, fish or watch the sunrise."},
+{i:"o2",n:"Carlin Park Beach",c:"Outdoors",a:"Jupiter",ll:L.carlin,o:"Beach and park with a pond and amphitheater."},
+{i:"o3",n:"DuBois Park",c:"Outdoors",a:"Jupiter",ll:[26.951,-80.083],o:"Calm beach by the Jupiter Inlet."},
+{i:"o4",n:"Peanut Island",c:"Outdoors",a:"Riviera Beach",ll:[26.779,-80.036],o:"Park island reached by boat, popular for snorkeling and camping."},
+{i:"o5",n:"Phil Foster Park",c:"Outdoors",a:"Singer Island",ll:[26.784,-80.043],o:"Snorkeling spot and waterfront park."},
+/* CULTURE (static) */
+{i:"c1",n:"Loggerhead Marinelife Center",c:"Culture",a:"Juno Beach",ll:[26.88,-80.0535],o:"Sea turtle hospital and education center on the beach. Check hours."},
+{i:"c2",n:"Jupiter Inlet Lighthouse & Museum",c:"Culture",a:"Jupiter",ll:[26.9487,-80.0864],o:"Climb a historic lighthouse. Check hours."},
+{i:"c3",n:"Manatee Lagoon",c:"Culture",a:"Riviera Beach",ll:[26.7795,-80.046],o:"Free viewing area for manatees, best in cooler months. Check hours."},
+{i:"c4",n:"Norton Museum of Art",c:"Culture",a:"West Palm Beach",ll:[26.7045,-80.063],o:"Major art museum with gardens. Check hours."},
+{i:"c5",n:"Flagler Museum",c:"Culture",a:"Palm Beach",ll:[26.7135,-80.0415],o:"Gilded Age mansion on the lake. Check hours."}
+];
+const $=id=>document.getElementById(id);
+const now=()=>window.__now?new Date(window.__now):new Date();
+const sod=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const iso=s=>{const p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])};
+const hm=(d,s)=>{const p=(s||"23:59").split(":");const x=new Date(d);x.setHours(+p[0],+p[1],0,0);return x};
+const p2=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+const cdt=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"T"+p2(d.getHours())+p2(d.getMinutes())+"00";
+const cd=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate());
+const fd=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+const fw=d=>d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+const ft=s=>{const p=s.split(":").map(Number),h=p[0]%12||12;return h+(p[1]?":"+p2(p[1]):"")+(p[0]<12?"am":"pm")};
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let custom=load("ventr.custom",[]),colls=load("ventr.colls",null)||[{id:"k0",n:"Saved",e:"",ids:[]}],active=load("ventr.active","k0"),done=load("ventr.done",[]);
+const S=Object.assign({mode:"time",maxMin:95,maxMi:65,unit:"mi",free:false,hideDone:false,track:false,auto:true,scanKm:15,tm:"",rem:false,lead:60,welcomed:false},load("ventr.set",{}));
+if(!colls.some(c=>c.id===active))active=colls[0].id;
+let lastLocationFix=0;
+let skipped=[],hist=[],view="home",openId=null,cat="All",wh="all",sortBy="you",Q="",busy=false,undone=null,base=HOME,locMsg="Using Palm Beach Gardens",tracking=false,live=false,acc=null,watchId=null,lastR=0,newLL=null;
+const FEED_URL=window.VENTR_FEED||"";let feed=FEED_URL?load("ventr.feed",[]):[],feedDate=FEED_URL?load("ventr.feedDate",""):"";
+function all(){const m=new Map();D.concat(feed,pins,scan.items).forEach(e=>m.set(e.i,e));return Array.from(m.values()).filter(e=>!e.gone).concat(custom)}
+const hap=s=>{try{const H=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(H)H.impact({style:s||"LIGHT"})}catch(e){}};
+const saveC=()=>{store("ventr.colls",colls);store("ventr.active",active);if(S.rem)resched()};
+const saveS=()=>store("ventr.set",S);
+let me=load("ventr.me",null)||{id:Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-5),name:"You"},checks=load("ventr.checks",[]),friends=load("ventr.friends",[]),pins=load("ventr.pins",[]),scan=load("ventr.scan",{c:null,t:0,items:[]}),scanSt={busy:false,msg:""},placeName="",lastAuto=0,remMsg="",ciMsg="",fMsg="",lbM=null;
+store("ventr.me",me);
+let taste=load("ventr.taste",null)||{c:{},a:{},f:0,s:0,n:0,seen:{}},eng=load("ventr.eng",null)||{xp:0,streak:0,last:"",best:0},lock=[];
+function nextOcc(e,n){
+if(e.utcStart&&e.zone){const sd=new Date(e.utcStart),ed=new Date(e.utcEnd||e.utcStart);
+ if(Number.isFinite(sd.getTime())&&Number.isFinite(ed.getTime())){if(ed<n)return null;const d=iso(e.w[0][0]);return{s:d,e:d,sd,ed}}}
+const T=sod(n);
+if(e.k){const k=e.k,u=iso(k.u),f=k.f?iso(k.f):T;
+for(let i=0;i<400;i++){const d=addD(T,i);if(d>u)return null;if(d<f||d.getDay()!==k.d)continue;if(k.n&&k.n.indexOf(Math.ceil(d.getDate()/7))<0)continue;if(k.x&&k.x.indexOf(ymd(d))>=0)continue;const ed=hm(d,e.te);if(ed<n)continue;return{s:d,e:d,sd:hm(d,e.ts||"00:00"),ed}}
+return null}
+if(!e.w)return{any:1};
+for(const r of e.w){const s=iso(r[0]),en=iso(r[1]||r[0]),ed=hm(en,e.te);if(ed>=n)return{s:s<T?T:s,e:en,sd:hm(s,e.ts||"00:00"),ed}}
+return null}
+function hav(a,b){const R=3958.8,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r;const h=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function enr(){const n=now();return all().map(e=>{const x=Object.assign({},e,{occ:nextOcc(e,n)});const ll=e.ll||e.cl;if(ll){x.mi=hav(base,ll);x.min=Math.round(x.mi*1.7+3)}return x}).filter(x=>x.occ)}
+function savedRows(){return all().map(e=>({...e,occ:nextOcc(e,now())||{any:1},t:nextOcc(e,now())?e.t:"Past event"}))}
+function whenTxt(x){const o=x.occ,n=now(),T=sod(n);
+if(x.zone&&x.utcStart&&!o.any){try{
+ const day=new Intl.DateTimeFormat("en-CA",{timeZone:x.zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(n);
+ const part=k=>day.find(v=>v.type===k).value, today=part("year")+"-"+part("month")+"-"+part("day");
+ const label=x.w[0][0]===today?(n>=o.sd?(x.hasEnd?"Happening now":"Started today"):"Today"):fw(o.s);
+ const time=new Intl.DateTimeFormat("en-US",{timeZone:x.zone,hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(o.sd);
+ return label+" · "+time;
+}catch(e){}}if(o.any)return x.t||"Place";
+const one=o.s.getTime()===o.e.getTime(),td=o.s.getTime()===T.getTime();
+if(one){if(td){if(x.ts&&n>=o.sd)return"Happening now"+(x.te?" · until "+ft(x.te):"");return"Today"+(x.ts?" · "+ft(x.ts):"")}return fw(o.s)+(x.ts?" · "+ft(x.ts):"")}
+return td?"On now · until "+fd(o.e):fd(o.s)+" – "+fd(o.e)}
+function wTxt(x){let l=whenTxt(x);if(x.t&&!x.occ.any&&!/^(Today|Happening)/.test(l)&&!x.ts)l+=" · "+x.t;return esc(l)}
+const mkm=mi=>S.unit==="km"?Math.round(mi*1.609)+" km":Math.round(mi)+" mi";
+const dTxt=x=>x.mi==null?"":mkm(x.mi)+" · ~"+x.min+" min";
+const done_=id=>done.indexOf(id)>=0;
+function wkRange(T){const d=T.getDay();let s,e;if(d===0){s=addD(T,-2);e=T}else if(d>=5){s=addD(T,-(d-5));e=addD(T,7-d)}else{s=addD(T,5-d);e=addD(T,7-d)}return[s,e]}
+function inRange(x){if(x.mi!=null&&x.mi>100)return false;if(S.mode==="time"){return S.maxMin>=95||x.min==null||x.min<=S.maxMin}return S.maxMi>=65||x.mi==null||x.mi<=S.maxMi}
+function pass(x){const q=Q.toLowerCase(),o=x.occ,T=sod(now());
+if(cat!=="All"&&x.c!==cat)return false;
+if(q&&!(x.n+" "+x.a+" "+x.o+" "+x.c+(x.c==="Outdoors"?" trails hiking nature ":"")).toLowerCase().includes(q))return false;
+if(wh!=="all"){if(o.any)return false;if(wh==="weekend"){const r=wkRange(T);if(o.e<r[0]||o.s>r[1])return false}else if(o.s>(wh==="today"?T:addD(T,wh==="week"?7:31)))return false}
+if(S.free&&!x.f)return false;
+if(S.hideDone&&done_(x.i))return false;
+return inRange(x)}
+const soon=(a,b)=>(a.occ.any?9e15:a.occ.sd.getTime())-(b.occ.any?9e15:b.occ.sd.getTime());
+function list(){const l=enr().filter(pass);if(sortBy==="you")return forYou(l);return l.sort(sortBy==="near"?(a,b)=>(a.mi==null?1e9:a.mi)-(b.mi==null?1e9:b.mi):soon)}
+const inAny=id=>colls.some(c=>c.ids.includes(id));
+const sty=c=>`--g1:${COL[c][0]};--g2:${COL[c][1]}`;
+const gmU=x=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(x.n+" "+x.a);
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent||"");
+const mapU=x=>isIOS()?"https://maps.apple.com/?dirflg=d&daddr="+encodeURIComponent(x.n+" "+x.a):gmU(x);
+const phU=x=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(x.n+" "+x.a);
+const wbU=x=>x.u||"https://www.google.com/search?q="+encodeURIComponent(x.n+" "+x.a);
+function calU(x){const o=x.occ;if(o.any)return null;const single=o.s.getTime()===o.e.getTime();let dt;
+if(x.utcStart&&x.zone){dt=cdt(o.sd)+"/"+cdt(o.ed)}else if(single&&x.ts){const s=hm(o.s,x.ts),e=x.te?hm(o.s,x.te):new Date(s.getTime()+72e5);dt=cdt(s)+"/"+cdt(e)}else dt=cd(o.s)+"/"+cd(addD(o.e,1));
+return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(x.n)+"&dates="+dt+"&location="+encodeURIComponent(x.a)+"&details="+encodeURIComponent(x.o)}
+function bucket(x){const o=x.occ,T=sod(now());if(o.any)return"Places";if(o.s<=T)return"Today & on now";if(o.s<=addD(T,7))return"This week";if(o.s<=addD(T,31))return"Next 30 days";return"Later"}
+/* ---- taste model, ranking, engagement ---- */
+const CITIES=["Palm Beach Gardens","West Palm Beach","North Palm Beach","Palm Beach","Jupiter","Lake Worth Beach","Wellington","Delray Beach","Boca Raton","Riviera Beach","Juno Beach","Greenacres","Tequesta","Loxahatchee","Royal Palm Beach","Hobe Sound","Fort Lauderdale","Deerfield Beach","Singer Island"];
+const city=x=>{const a=x.a||"";let b="Other",bl=0;for(const c of CITIES)if(a.indexOf(c)>=0&&c.length>bl){b=c;bl=c.length}return b!=="Other"?b:(a.split(",").pop().trim()||"Other")};
+const isSt=x=>x.occ&&x.occ.any?1:0;
+function predict(x){const z=-.2+(taste.c[x.c]||0)+.6*(taste.a[city(x)]||0)+(taste.f||0)*(x.f?1:0)+(taste.s||0)*isSt(x);return 1/(1+Math.exp(-z))}
+function learn(x,y,lr){lr*=1+1.2/(1+taste.n/6);const e=y-predict(x),cl=v=>Math.max(-3,Math.min(3,v));taste.c[x.c]=cl((taste.c[x.c]||0)+lr*e);const ct=city(x);taste.a[ct]=cl((taste.a[ct]||0)+lr*.6*e);if(x.f)taste.f=cl((taste.f||0)+lr*.5*e);if(isSt(x))taste.s=cl((taste.s||0)+lr*.5*e);taste.n++;taste.seen[x.c]=(taste.seen[x.c]||0)+1;store("ventr.taste",taste)}
+function score(x){const n=now(),o=x.occ;let u=0;x._l=0;
+if(!o.any){const h=(o.sd-n)/36e5;u=h<=0?.35:h<=24?.3:h<=72?.2:h<=168?.1:0;if(o.s<=sod(n)&&o.e>o.s&&(o.e-sod(n))/864e5<=3){u=Math.max(u,.25);x._l=1}}
+const ex=.25/Math.sqrt(1+(taste.seen[x.c]||0)),pr=x.mi==null?0:.25*Math.exp(-x.mi/20);
+x._p=predict(x);x._u=u;x._x=ex;x._d=pr;return x._p+ex+u+pr-(o.any?.05:0)}
+function forYou(l){l.forEach(x=>{x._s=score(x)});const pool=l.slice(),res=[];while(pool.length){let bi=0,bs=-1e9;const last=res.slice(-2);for(let i=0;i<pool.length;i++){const sc=pool[i]._s-.18*last.filter(r=>r.c===pool[i].c).length;if(sc>bs){bs=sc;bi=i}}res.push(pool.splice(bi,1)[0])}return res}
+function why(x){if(x._s===undefined)x._s=score(x);const r=[];
+if(x._l)r.push("Last chance");else if(x._u>=.3)r.push(/^Happening/.test(whenTxt(x))?"Happening now":"Coming up fast");
+if(taste.n>=6&&(taste.c[x.c]||0)>.4)r.push("You like "+x.c);else if(taste.n>=6&&(taste.seen[x.c]||0)<3)r.push("Something new");
+if(x.mi!=null&&x.mi<8)r.push("Close by");else if(x.f)r.push("Free");
+if(!r.length)r.push(x.c==="Outdoors"?"Good for a day outside":"Local pick");return r.slice(0,2).join(" · ")}
+const lvl=xp=>Math.floor(Math.sqrt(xp/20))+1,LVT=["Newcomer","Local","Explorer","Trailblazer","Insider","Legend"];
+const weekStart=d=>addD(sod(d),-((d.getDay()+6)%7));
+const placeKey=x=>x&&x.ll&&x.ll.length===2?`geo:${Number(x.ll[0]).toFixed(3)},${Number(x.ll[1]).toFixed(3)}`:`name:${String(x?.n||x?.i||"").toLowerCase().trim()}|${String(x?.a||"").toLowerCase().trim()}`;
+const reviewStore=load("ventr.reviews",[]);
+function scoreLedger(){
+ const seen=new Set(), days=new Map(), weeks=new Set(), reviewed=new Set(), events=[];
+ const visits=checks.filter(k=>k.v).slice().sort((a,b)=>a.d.localeCompare(b.d)||(a.at||0)-(b.at||0));
+ const places=new Map(all().map(x=>[x.i,x]));
+ for(const k of visits){const x=places.get(k.i),key=k.place||placeKey(x||{i:k.i});
+  const day=days.get(k.d)||new Set(); if(day.has(key))continue;
+  const pts=seen.has(key)?3:10; events.push({d:k.d,p:pts,kind:"visit",i:k.i});seen.add(key);
+  if(day.size===1)events.push({d:k.d,p:3,kind:"two places"});day.add(key);days.set(k.d,day);
+  const w=ymd(weekStart(iso(k.d))),prev=ymd(addD(iso(w),-7));
+  if(!weeks.has(w)&&weeks.has(prev))events.push({d:k.d,p:5,kind:"weekly streak"});weeks.add(w);
+ }
+ for(const r of reviewStore.slice().sort((a,b)=>a.at-b.at)){if(seen.has(r.place)&&!reviewed.has(r.place)){events.push({d:r.d,p:1,kind:"review",i:r.i});reviewed.add(r.place)}}
+ return {events,weeks};
+}
+function streakNow(){const w=weekStart(now()),ws=scoreLedger().weeks;let d=w,n=0;if(!ws.has(ymd(d)))d=addD(d,-7);while(ws.has(ymd(d))){n++;d=addD(d,-7)}return n}
+function syncEng(){const l=scoreLedger();eng.xp=l.events.reduce((a,e)=>a+e.p,0);eng.streak=streakNow();eng.best=Math.max(eng.best||0,eng.streak);store("ventr.eng",eng)}
+function bump(){syncEng()}
+
+function badges(){const sv={};colls.forEach(c=>c.ids.forEach(id=>{sv[id]=1}));const A=all(),cnt=k=>A.filter(e=>sv[e.i]&&e.c===k).length,dn=k=>A.filter(e=>done_(e.i)&&e.c===k).length;
+return[["","Card explorer",cnt("Cards")>=3],["","Food explorer",cnt("Food")>=3],["","Outdoor explorer",dn("Outdoors")>=2],["","Weekly regular",(eng.best||0)>=3],["","Taste profile",taste.n>=15],["","Local guide",Object.keys(sv).length>=10],["","Planner",colls.length>=2],["","Monthly leader",champ()]]}
+
+function exHTML(){const L0=lvl(eng.xp),lo=20*(L0-1)**2,hi=20*L0**2,pc=Math.round((eng.xp-lo)/(hi-lo)*100),T=sod(now());
+const st=streakNow();
+const top=Object.keys(taste.c).filter(k=>taste.c[k]>.3).sort((a,b)=>taste.c[b]-taste.c[a]).slice(0,2);
+return`<div class="rc ex"><div class="exh"><b>${LVT[Math.min(L0-1,5)]} · Lv ${L0}</b><span>${st} week${st===1?"":"s"} streak</span></div><div class="dm xpb"><i style="width:${pc}%"></i></div><div class="mut">${eng.xp} XP · ${hi-eng.xp} to next level</div><div class="mut">${taste.n<15?"Swipe "+(15-taste.n)+" more so I can learn your taste.":top.length?"You lean toward "+top.join(" and ")+".":"Keep swiping to sharpen your picks."}</div>${rankLine()}<div class="chips" style="margin-top:6px">${badges().map(b=>`<span class="chip ${b[2]?"on":""}" style="opacity:${b[2]?1:.5}">${b[0]} ${b[1]}</span>`).join("")}</div></div>`}
+function pickX(){const l=forYou(enr().filter(x=>inRange(x)&&!inAny(x.i)&&!done_(x.i)));return l.find(x=>!x.occ.any&&x.occ.s<=addD(sod(now()),3))||l[0]||null}
+function pickHTML(){const x=pickX();if(!x)return"";return`<div class="hd">Today’s pick<small>${esc(why(x))}</small></div><div class="row" style="${sty(x.c)}">${photoHtml(x)}<div class="rb"><div class="wh2">${wTxt(x)}</div><h3 onclick="openDetail('${x.i}')">${esc(x.n)}${priceBadge(x)}</h3><div class="mut">${esc(x.a)}${x.mi!=null?" · "+dTxt(x):""}</div><div class="ra"><button class="btn pri" onclick="openSave('${x.i}')">Save</button><button class="btn" onclick="openDetail('${x.i}')">Details</button><button class="btn" onclick="openPlan()"> Plan my weekend</button></div></div></div>`}
+function occursOn(e,d,n){if(e.k){const k=e.k;if(d>iso(k.u)||(k.f&&d<iso(k.f))||d.getDay()!==k.d)return false;if(k.n&&k.n.indexOf(Math.ceil(d.getDate()/7))<0)return false;if(k.x&&k.x.indexOf(ymd(d))>=0)return false;return hm(d,e.te)>=n}
+if(!e.w)return false;return e.w.some(r=>iso(r[0])<=d&&d<=iso(r[1]||r[0])&&hm(iso(r[1]||r[0]),e.te)>=n)}
+function weekendPlan(){const n=now(),T=sod(n),r=wkRange(T),days=[];for(let d=r[0];d<=r[1];d=addD(d,1))if(d>=T)days.push(d);
+const pool=forYou(enr().filter(x=>inRange(x)&&!done_(x.i))),used={},A=all(),plan=[];
+const mins=t=>+t.slice(0,2)*60+ +t.slice(3),iv=x=>x.ts?[mins(x.ts),x.te?mins(x.te):mins(x.ts)+180]:null;
+days.forEach(d=>{const items=[],slots=[];
+pool.forEach(x=>{if(items.length>=3||used[x.i]||x.occ.any)return;const e=A.find(z=>z.i===x.i);if(!e||!occursOn(e,d,n))return;const t=iv(x);if(t){if(slots.some(s=>t[0]<s[1]&&s[0]<t[1]))return;slots.push(t)}else if(items.some(i=>!i.ts))return;items.push(x);used[x.i]=1});
+const an=items[0];pool.filter(x=>x.occ.any&&!used[x.i]&&["Food","Outdoors","Outdoors","Shops","Culture","Family"].indexOf(x.c)>=0).sort((a,b)=>(an&&an.ll&&a.ll&&b.ll?hav(an.ll,a.ll)-hav(an.ll,b.ll):b._s-a._s)).forEach(x=>{if(items.length>=3||used[x.i])return;items.push(x);used[x.i]=1});
+items.sort((a,b)=>(a.ts||"99")<(b.ts||"99")?-1:1);plan.push({d:d,items:items})});return plan}
+function openPlan(){const p=weekendPlan();sheet(`<h3>Your weekend plan</h3>`+(p.length?p.map(d=>`<div class="gh">${fw(d.d)}</div>`+(d.items.length?d.items.map(x=>`<div class="li"><span style="font-size:24px">${CATS[x.c]}</span><div style="flex:1"><b>${esc(x.n)}</b><div class="mut">${x.ts?ft(x.ts):"Anytime"} · ${esc(city(x))}${x.mi!=null?" · "+dTxt(x):""}</div></div></div>`).join(""):`<div class="mut">Nothing in range. Widen your range.</div>`)).join("")+`<div class="ra" style="margin-top:14px"><button class="btn pri" onclick="savePlan()">Save plan</button><button class="btn" onclick="closeS()">Close</button></div>`:`<div class="mut">This weekend has passed. Check back later.</div>`))}
+function savePlan(){const p=weekendPlan(),ids=[];p.forEach(d=>d.items.forEach(x=>ids.push(x.i)));let c=colls.find(k=>k.n==="Weekend plan");if(!c){c={id:"k"+Date.now(),n:"Weekend plan",e:"",ids:[]};colls.push(c)}c.ids=ids;saveC();closeS();go("coll",c.id)}
+function loadFeed(){if(!FEED_URL||typeof fetch!=="function")return;fetch(FEED_URL,{cache:"no-store"}).then(r=>r.json()).then(j=>{const arr=Array.isArray(j)?j:(j&&Array.isArray(j.items)?j.items:null);if(arr){feed=arr;store("ventr.feed",arr);if(j&&j.updated&&/^\d{4}-\d{2}-\d{2}$/.test(j.updated)){feedDate=j.updated;store("ventr.feedDate",j.updated)}if(view!=="add"&&view!=="friends"&&!$("ovl").firstChild)render()}}).catch(()=>{})}
+/* ---- nearby scan (OpenStreetMap + optional Ticketmaster) ---- */
+const SCAN_MS=window.__scanMs||30000,withT=(p,ms)=>Promise.race([p,new Promise((_,rj)=>setTimeout(()=>rj(new Error("timeout")),ms))]);
+const slug=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]/g,""),rc2=v=>Math.round(v*100)/100;
+let OSMQ=(R,la,lo)=>`[out:json][timeout:25];(nwr["tourism"~"museum|gallery|zoo|aquarium|theme_park|viewpoint"]["name"](around:${R},${la},${lo});nwr["leisure"="nature_reserve"]["name"](around:${R},${la},${lo});nwr["natural"="beach"]["name"](around:${R},${la},${lo});nwr["amenity"="marketplace"]["name"](around:${R},${la},${lo});nwr["shop"~"antiques|second_hand|records|games|comic"]["name"](around:${R},${la},${lo}););out center 200;`;
+function osmItem(el){const t=el.tags||{},nm=t.name;if(!nm)return null;const lat=el.lat!=null?el.lat:el.center&&el.center.lat,lon=el.lon!=null?el.lon:el.center&&el.center.lon;if(lat==null||lon==null)return null;let c,l;
+if(t.tourism==="museum"||t.tourism==="gallery"){c="Culture";l=t.tourism==="museum"?"Museum":"Art gallery"}
+else if(t.tourism==="zoo"||t.tourism==="aquarium"||t.tourism==="theme_park"){c="Family";l={zoo:"Zoo",aquarium:"Aquarium",theme_park:"Theme park"}[t.tourism]}
+else if(t.tourism==="viewpoint"){c="Outdoors";l="Viewpoint"}
+else if(t.leisure==="nature_reserve"){c="Outdoors";l="Nature reserve"}
+else if(t.natural==="beach"){c="Outdoors";l="Beach"}
+else if(t.amenity==="marketplace"){c="Food";l="Marketplace"}
+else if(t.shop){c="Shops";l={antiques:"Antique shop",second_hand:"Thrift and vintage shop",records:"Record shop",games:"Games shop",comic:"Comic shop"}[t.shop]||"Shop"}
+else return null;
+const ad=[t["addr:street"],t["addr:city"]].filter(Boolean).join(", ");
+const e={i:"osm"+el.type[0]+el.id,n:nm,c:c,a:ad||t["addr:city"]||"Nearby",ll:[lat,lon],o:l+(t.opening_hours?". Hours: "+t.opening_hours:". Check hours before you go.")+(t.description?" "+t.description:""),oh:t.opening_hours||"",src:"osm"};if(t.website)e.u=t.website;return e}
+function venueDayEnd(date,zone){
+ const d=iso(date);d.setDate(d.getDate()+1);
+ const target=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());
+ const fmt=new Intl.DateTimeFormat("en-GB",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+ let guess=target;
+ for(let i=0;i<4;i++){const parts=fmt.formatToParts(new Date(guess)),v=k=>Number(parts.find(p=>p.type===k).value);
+ const wall=Date.UTC(v("year"),v("month")-1,v("day"),v("hour"),v("minute"),v("second"));
+ const delta=target-wall;if(!delta)break;guess+=delta}
+ return new Date(guess-1).toISOString();
+}
+function tmItem(ev){const v=ev._embedded&&ev._embedded.venues&&ev._embedded.venues[0],lo=v&&v.location,st=ev.dates&&ev.dates.start;if(!ev.name||!st||!st.localDate||!lo||lo.latitude==null)return null;
+const cl=ev.classifications&&ev.classifications[0]||{},seg=cl.segment&&cl.segment.name||"",gn=cl.genre&&cl.genre.name||"";
+const c=seg==="Music"?"Music":seg==="Sports"?"Sports":(seg==="Arts & Theatre"||seg==="Film")?"Culture":/family/i.test(gn)?"Family":"Fests";
+const pr=ev.priceRanges&&ev.priceRanges[0];
+ const detail=String(ev.info||ev.description||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+ const e={i:"tm"+ev.id,n:ev.name,c:c,a:[v.name,v.city&&v.city.name].filter(Boolean).join(", ")||"Nearby",ll:[+lo.latitude,+lo.longitude],w:[[st.localDate]],o:detail?detail.slice(0,700):(gn&&gn!=="Undefined"?gn+". ":"")+"Event at "+(v.name||"the listed venue")+". Check the ticket listing for more details.",src:"tm"};
+const zone=ev.dates.timezone||v.timezone, end=ev.dates.end;
+if(zone&&st.dateTime&&!st.timeTBA){try{new Intl.DateTimeFormat("en-US",{timeZone:zone}).format(new Date(st.dateTime));
+ e.zone=zone;e.utcStart=st.dateTime;e.utcEnd=end&&end.dateTime?end.dateTime:st.dateTime;
+ if(!end||!end.dateTime)e.utcEnd=venueDayEnd(st.localDate,zone);else e.hasEnd=true;
+}catch(e){}}
+if(ev.url)e.u=ev.url;if(st.localTime)e.ts=st.localTime.slice(0,5);if(pr&&pr.min!=null)e.p="From $"+Math.round(pr.min);return e}
+let scanQueued=false;
+async function scanNearby(manual){if(scanSt.busy){if(manual)scanQueued=true;return;}
+if(typeof fetch!=="function"){scanSt.msg="Scanning needs the installed app or a hosted copy.";refreshScanUI();return}
+if(!manual){if(scan.c&&hav(scan.c,base)<5&&Date.now()-scan.t<216e5)return;if(Date.now()-lastAuto<6e5)return;lastAuto=Date.now()}
+scanSt.busy=true;scanSt.msg="Scanning near you…";refreshScanUI();
+const c=[rc2(base[0]),rc2(base[1])],R=S.scanKm*1000;let items=[],tried=0,errs=0;
+tried++;try{const r=await withT(fetch("https://overpass-api.de/api/interpreter",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"data="+encodeURIComponent(OSMQ(R,c[0],c[1]))}),SCAN_MS);if(!r.ok)throw new Error("osm "+r.status);const j=await withT(r.json(),SCAN_MS);items=items.concat((j.elements||[]).map(osmItem).filter(Boolean))}catch(e){errs++}
+tried++;try{const r=await withT(fetch("https://overpass-api.de/api/interpreter",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"data="+encodeURIComponent(OSMQ(R,c[0],c[1],false))}),SCAN_MS);if(!r.ok)throw new Error("osm "+r.status);const j=await withT(r.json(),SCAN_MS);items=items.concat((j.elements||[]).map(osmItem).filter(Boolean))}catch(e){errs++}
+ if(S.tm){tried++;try{const r=await withT(fetch("https://app.ticketmaster.com/discovery/v2/events.json?apikey="+encodeURIComponent(S.tm)+"&latlong="+c[0]+","+c[1]+"&radius="+Math.round(S.scanKm*.621)+"&unit=miles&size=60&sort=date,asc"),SCAN_MS);if(!r.ok)throw new Error("tm "+r.status);const j=await withT(r.json(),SCAN_MS);items=items.concat(((j._embedded&&j._embedded.events)||[]).map(tmItem).filter(Boolean))}catch(e){errs++}}
+scanSt.busy=false;
+if(scanQueued||hav(c,base)>.5){scanQueued=false;scanSt.msg="Searching the selected area…";scanNearby(true);return}
+if(errs>=tried){scanSt.msg="Couldn’t scan right now. Check your connection and try again.";refreshScanUI();return}
+const have=all().filter(e=>e.src!=="osm"&&e.src!=="tm"),seen={},per={},out=[];
+items.sort((a,b)=>hav(c,a.ll)-hav(c,b.ll));
+items.forEach(x=>{if(seen[x.i])return;seen[x.i]=1;const sl=slug(x.n);if(have.some(h=>h.ll&&slug(h.n)===sl&&hav(h.ll,x.ll)<.2))return;if(x.src==="osm"){per[x.c]=(per[x.c]||0)+1;if(per[x.c]>100)return}out.push(x)});
+scan={c:c,t:Date.now(),items:out.slice(0,600)};store("ventr.scan",scan);
+scanSt.msg="Found "+scan.items.length+" places and events near you"+(errs?" (one source failed)":"");reverse(c);
+if(!$("ovl").firstChild&&!drag&&!busy){if(view==="swipe")sync();else if(view!=="add"&&view!=="friends")render()}refreshScanUI()}
+function refreshScanUI(){const m=$("scm");if(m)m.textContent=scanSt.msg;const b=$("scb");if(b)b.textContent=scanSt.busy?"Scanning…":"Scan here"}
+function reverse(c){if(typeof fetch!=="function")return;try{fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat="+c[0]+"&lon="+c[1]).then(r=>r.json()).then(j=>{if(hav(c,base)>.5)return;const a=j&&j.address||{};placeName=a.city||a.town||a.village||a.county||"";updLoc()}).catch(()=>{})}catch(e){}}
+function scanHTML(){return`<div class="rc hero"><div class="hero-kicker">LOCAL DISCOVERY</div><div class="hero-title">Find your next stop</div><div class="mut" id="scm">${esc(scanSt.msg||(scan.items.length?scan.items.length+" places and events from your last search":"Explore parks, markets, museums and events near "+(live?"you":"this area")+"."))}</div><div class="ra"><button class="btn pri" id="scb" onclick="scanNearby(true)">Search nearby</button><button class="btn" onclick="openSettings()">Settings</button></div></div>`}
+
+function pin(x){if(!x||!/^(osm|tm)/.test(x.i)||pins.some(p=>p.i===x.i))return;const e={};["i","n","c","a","ll","ts","te","w","p","o","u","src","f","oh","zone","utcStart","utcEnd","hasEnd"].forEach(k=>{if(x[k]!==undefined)e[k]=x[k]});pins.push(e);store("ventr.pins",pins)}
+/* ---- reminders (installed app) ---- */
+const RN=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
+const nid=t=>{let h=7;for(const ch of t)h=(h*31+ch.charCodeAt(0))>>>0;return h%2147483000};
+function remList(){const n=now(),sv={};colls.forEach(c=>c.ids.forEach(id=>{sv[id]=1}));return enr().filter(x=>sv[x.i]&&!x.occ.any&&x.ts&&x.occ.sd>n).map(x=>({x:x,at:new Date(x.occ.sd.getTime()-S.lead*6e4)})).filter(r=>r.at>n).sort((a,b)=>a.at-b.at).slice(0,40)}
+async function clearRem(N){const pend=await N.getPending();if(pend&&pend.notifications&&pend.notifications.length)await N.cancel({notifications:pend.notifications.map(p=>({id:p.id}))})}
+async function resched(){const N=RN();if(!N||!S.rem)return;try{await clearRem(N);const L=remList();if(L.length)await N.schedule({notifications:L.map(r=>({id:nid(r.x.i),title:r.x.n,body:"Starts "+ft(r.x.ts)+(r.x.mi!=null?" · "+dTxt(r.x):""),schedule:{at:r.at}}))})}catch(e){}}
+async function toggleRem(){if(S.rem){S.rem=false;saveS();try{const N=RN();if(N)await clearRem(N)}catch(e){}remMsg="Reminders off";openSettings();return}
+const N=RN();if(!N){remMsg="Reminders work in the installed app.";openSettings();return}
+try{const p=await N.requestPermissions();if(p&&p.display==="granted"){S.rem=true;saveS();remMsg="Reminders on for saved events";await resched()}else remMsg="Notifications are off for Ventr. Turn them on in your phone’s Settings."}catch(e){remMsg="Couldn’t turn on reminders."}openSettings()}
+/* ---- check-ins, points, friends ---- */
+const mk=d=>ymd(d).slice(0,7),curM=()=>mk(sod(now())),PT={v:10,u:3,b:5};
+const MN=m=>{const q=m.split("-");return new Date(+q[0],+q[1]-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"})};
+function myPts(m){const e=scoreLedger().events.filter(x=>x.d.slice(0,7)===m);return {p:e.reduce((a,x)=>a+x.p,0),n:e.filter(x=>x.kind==="visit").length,u:0}}
+async function checkIn(id){const x=enr().find(e=>e.i===id)||all().find(e=>e.i===id);if(!x)return;
+if(!lastLocationFix||Date.now()-lastLocationFix>120000||acc==null||acc>500){
+ if(!navigator.geolocation){ciMsg="Location is unavailable on this device.";openDetail(id);return}
+ try{const p=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,maximumAge:0,timeout:20000}));
+ if(!tracking){base=[p.coords.latitude,p.coords.longitude];acc=Math.round(p.coords.accuracy||0);lastLocationFix=Date.now();locMsg="Using your location (one time)";afterLoc(true)}
+ }catch(e){ciMsg="Couldn’t get your location. Check location permission and try again.";openDetail(id);return}
+}
+const t=ymd(sod(now())),key=placeKey(x);
+ if(!lastLocationFix||Date.now()-lastLocationFix>120000||!x.ll||acc==null||acc>500||hav(base,x.ll)>.6){ciMsg="Use your current location and check in within 0.6 miles of the place.";openDetail(id);return}
+ if(checks.some(k=>k.v&&k.d===t&&(k.place||placeKey(all().find(e=>e.i===k.i)||{i:k.i}))===key)){ciMsg="You already checked in here today.";openDetail(id);return}
+ const before=eng.xp||0;pin(x);checks.push({i:id,d:t,v:1,c:x.c,place:key,at:Date.now()});store("ventr.checks",checks);
+ if(!done_(id)){done=done.concat(id);store("ventr.done",done)}learn(x,1,.4);syncEng();hap("MEDIUM");
+ ciMsg="Visit recorded. +"+(eng.xp-before)+" XP."+(lvl(eng.xp)>lvl(before)?" Level up! You reached level "+lvl(eng.xp)+".":"");render();openDetail(id);
+}
+function saveReview(id){const x=all().find(e=>e.i===id);if(!x)return;const key=placeKey(x),seen=checks.some(k=>k.v&&(k.place||placeKey(all().find(e=>e.i===k.i)||{i:k.i}))===key),msg=$("reviewmsg");
+ if(!seen){if(msg)msg.textContent="Visit this place before reviewing it.";return}
+ const stars=Number($("reviewstars").value),text=$("reviewtext").value.trim();if(!text){if(msg)msg.textContent="Add a short written review to save.";return}if(!stars){if(msg)msg.textContent="Choose a rating first.";return}
+ const old=reviewStore.find(r=>r.place===key);if(old){old.stars=stars;old.text=text}else reviewStore.push({i:id,place:key,n:x.n,a:x.a,ll:x.ll,stars,text,d:ymd(sod(now())),at:Date.now()});
+ store("ventr.reviews",reviewStore);syncEng();render();openDetail(id);ciMsg="";
+}
+function reviewUI(x){const key=placeKey(x),visited=checks.some(k=>k.v&&(k.place||placeKey(all().find(e=>e.i===k.i)||{i:k.i}))===key);if(!visited)return "";
+ const r=reviewStore.find(v=>v.place===key);return `<div class="review-field"><label>Your rating</label><select id="reviewstars"><option value="0">Choose a rating</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${r?.stars===n?"selected":""}>${n} / 5</option>`).join("")}</select><label>Your review</label><textarea id="reviewtext" maxlength="300" rows="3">${esc(r?.text||"")}</textarea><div class="ra"><button class="btn pri" onclick="saveReview('${x.i}')">${r?"Update review":"Save review"}</button></div><div class="mut" id="reviewmsg"></div><div class="map-note">1 XP for your first review of this place.</div></div>`;
+}
+
+const ago=t=>{if(!t)return"";const d=Math.floor((now().getTime()-t)/864e5);return d<=0?"today":d===1?"yesterday":d+" days ago"};
+function board(m){const mine=myPts(m),rows=[{u:me.id,n:me.name,p:mine.p,c:mine.n,t:0,me:1}];friends.forEach(f=>{if(f.ms[m])rows.push({u:f.u,n:f.n,p:f.ms[m].p,c:f.ms[m].c,t:f.ms[m].t})});return rows.sort((a,b)=>b.p-a.p||b.c-a.c||a.n.localeCompare(b.n))}
+function champ(){const cur=curM(),ms=new Set();friends.forEach(f=>Object.keys(f.ms).forEach(m=>ms.add(m)));return Array.from(ms).some(m=>{if(m>=cur)return false;const b=board(m);return b.length>1&&b[0].me&&b[0].p>0})}
+function rankLine(){if(!friends.length)return"";const b=board(curM());return`<div class="mut"> #${b.findIndex(r=>r.me)+1} of ${b.length} on this month’s leaderboard</div>`}
+function fnv(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(16)}
+const b64=t=>btoa(unescape(encodeURIComponent(t))),ub64=t=>decodeURIComponent(escape(atob(t)));
+function makeCode(m,includeReviews=true){const r=myPts(m),b=b64(JSON.stringify({u:me.id,n:me.name.slice(0,30),m:m,p:r.p,c:r.n,t:now().getTime(),history:scoreShareHistory(),rv:(includeReviews?reviewStore.slice(-25):[]).map(v=>({n:v.n,a:v.a,ll:v.ll,stars:v.stars,text:v.text}))}));return"VENTR1."+b+"."+fnv(b)}
+function parseCode(t){try{t=String(t).trim().split(/\s+/).find(q=>q.indexOf("VENTR1.")===0)||"";const a=t.split(".");if(a.length!==3||fnv(a[1])!==a[2])return null;const j=JSON.parse(ub64(a[1]));
+if(!j||typeof j.u!=="string"||!/^[a-z0-9]{4,24}$/i.test(j.u)||typeof j.n!=="string"||!/^\d{4}-\d{2}$/.test(j.m)||!Number.isInteger(j.p)||j.p<0||j.p>20000||!Number.isInteger(j.c)||j.c<0||j.c>5000)return null;
+return{u:j.u,n:j.n.slice(0,30)||"Friend",m:j.m,p:j.p,c:j.c,t:+j.t||0,history:readScoreHistory(j.history),rv:Array.isArray(j.rv)?j.rv.slice(0,25).filter(v=>v&&typeof v.n==="string"&&Array.isArray(v.ll)&&v.ll.length===2&&v.ll.every(Number.isFinite)&&v.ll[0]>=-90&&v.ll[0]<=90&&v.ll[1]>=-180&&v.ll[1]<=180&&Number.isInteger(v.stars)&&v.stars>=1&&v.stars<=5):[] }}catch(e){return null}}
+function addFriend(){const r=parseCode($("fcode").value);const msg=t=>{$("fmsg").textContent=t};
+if(!r){msg("That code doesn’t look right. Ask your friend to share it again.");return}
+if(r.u===me.id){msg("That’s your own code.");return}
+let f=friends.find(x=>x.u===r.u);if(!f){f={u:r.u,n:r.n,ms:{}};friends.push(f)}f.n=r.n;const old=f.ms[r.m];if((!old||r.t>=old.t)&&(r.rv.length||!f.rv))f.rv=r.rv;if(!old||r.t>=old.t)f.ms[r.m]={p:r.p,c:r.c,t:r.t};if(r.history&&(!f.history||r.t>=f.history.t))f.history={...r.history,t:r.t};
+store("ventr.friends",friends);fMsg=(old?"Updated ":"Added ")+r.n+" for "+MN(r.m)+".";render()}
+function rmFriend(u){friends=friends.filter(f=>f.u!==u);store("ventr.friends",friends);render()}
+function setName(){me.name=($("fname").value.trim()||"You").slice(0,24);store("ventr.me",me);render()}
+function shareMine(){if(!confirm("Share your score and up to 25 rated places, including their coordinates and review text, with the person you choose?"))return;const m=curM(),t="My Ventr score and up to 25 rated places. I have "+myPts(m).p+" XP this month. In the app, open Friends > Add friend and paste:\n"+makeCode(m);if(navigator.share){navigator.share({title:"My Ventr score",text:t}).catch(()=>{})}else shareBox(t)}
+function copyInvite(){const code=makeCode(curM(),false);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(()=>{const m=$("fmsg");if(m)m.textContent="Invite code copied."}).catch(()=>shareBox(code));else shareBox(code)}
+function shareInvite(){
+ const t="Add me on Ventr. Open Friends, choose Add a friend and paste this invite code.\n"+makeCode(curM(),false);
+ if(navigator.share)navigator.share({title:"Ventr friend invite",text:t}).catch(()=>{});else shareBox(t);
+}
+function vFriends(){const b=leaderboardRows(lbPeriod);
+
+ let h=`<div class="hd">Friends</div><div class="friend-panel"><div class="friend-icon">${glyph("people")}</div><div><h3>Add a friend</h3><p>Paste a friend’s invite code to add them to your leaderboard. Codes include monthly XP totals and daily totals for the last week.</p></div>
+ <label for="fcode">Friend invite code</label><textarea id="fcode" rows="3" placeholder="Paste your friend’s code here"></textarea>
+ <div class="ra"><button class="btn pri" onclick="addFriend()">Add friend</button><button class="btn" onclick="shareInvite()">Share invite</button><button class="btn" onclick="copyInvite()">Copy code</button></div><div class="mut" id="fmsg">${esc(fMsg)}</div></div>
+ <div class="rc"><label for="fname">Your display name</label><div class="ra"><input type="text" id="fname" value="${esc(me.name)}" maxlength="24" style="flex:1"><button class="btn" onclick="setName()">Save name</button></div></div>
+ <div class="hd">Your friends<small>${friends.length}</small></div>`;
+ h+=friends.length?friends.map(f=>`<div class="friend-row"><span class="avatar">${esc(f.n.slice(0,1).toUpperCase())}</span><b>${esc(f.n)}</b><button class="btn" onclick="rmFriend('${f.u}')">Remove</button></div>`).join(""):`<div class="rc mut">No friends added yet.</div>`;
+ h+=`<div class="hd">Leaderboard</div><div class="period-tabs" role="group" aria-label="Leaderboard period">${[["week","This week"],["month","This month"],["year","This year"],["all","All time"]].map(([k,label])=>`<button class="chip ${lbPeriod===k?"on":""}" aria-pressed="${lbPeriod===k}" onclick="setLeaderboardPeriod('${k}')">${label}</button>`).join("")}</div>`;
+ h+=b.map((r,i)=>`<div class="friend-row"><span class="rank-num">${i+1}</span><div class="rb"><b>${esc(r.n)}${r.me?" (you)":""}</b><div class="mut">${r.c} visits</div></div><b>${r.p} XP</b></div>`).join("");
+ if(friends.some(f=>!f.history))h+='<div class="mut">Older friend codes may have incomplete history. Ask friends to share a new code for accurate weekly scores.</div>';
+ h+=`<div class="rc"><b>How XP works</b><div class="mut">New place +10 XP · repeat +3 XP · second place in a day +3 XP · continued weekly streak +5 XP · first written review +1 XP. Your lifetime XP raises your level.</div></div>
+ <div class="rc"><b>Share scores and reviews</b><div class="mut">Invite codes include your monthly scores and daily totals for the last week. Sharing ratings also includes up to 25 reviewed places and their review text.</div><div class="ra"><button class="btn" onclick="shareMine()">Share score &amp; ratings</button></div></div>`;
+ fMsg="";return h;
+}
+
+/* ---- settings & welcome ---- */
+function openSettings(){const chip=(on,fn,l)=>`<button class="chip ${on?"on":""}" onclick="${fn}">${l}</button>`;
+sheet(`<h3>Settings</h3><div class="ra"><button class="btn" onclick="openWalkthrough()">Account &amp; walkthrough</button><button class="btn" onclick="openBackup()">Back up or restore progress</button></div><label>Scan nearby</label><div class="chips">${chip(S.auto,"S.auto=!S.auto;saveS();openSettings()","Auto-scan as I move")}${[10,25,40].map(k=>chip(S.scanKm===k,`S.scanKm=${k};saveS();openSettings()`,k+" km")).join("")}</div>
+<label>Ticketmaster API key (optional, adds concerts, sports and theater anywhere)</label><input type="text" id="tmk" value="${esc(S.tm)}" placeholder="Paste key"><div class="ra"><button class="btn" onclick="S.tm=$('tmk').value.trim();saveS();openSettings()">Save key</button></div>
+<label>Reminders for saved events</label><div class="chips">${chip(S.rem,"toggleRem()",S.rem?"Reminders on":"Reminders off")}${[30,60,180,1440].map(m=>chip(S.lead===m,`S.lead=${m};saveS();resched();openSettings()`,m<120?m+" min before":m<1440?m/60+" hr before":"1 day before")).join("")}</div><div class="mut" id="rm">${esc(remMsg)}</div>
+<div class="ra" style="margin-top:14px"><button class="btn pri" onclick="closeS()">Done</button></div>`)}
+function welcome(){if($("ovl").firstChild)return;sheet(`<h3>Find adventures wherever you are</h3><p>Turn on location and Ventr scans for parks, markets, museums and shops around you, and shows how far everything is. Your exact location stays on your device. Scans send only an approximate area (about 1 km) to OpenStreetMap${S.tm?" and Ticketmaster":""}.</p><div class="ra"><button class="btn pri" onclick="S.welcomed=true;saveS();closeS();toggleTrack()">Turn on location</button><button class="btn" onclick="S.welcomed=true;saveS();closeS()">Not now</button></div>`)}
+function go(v,id){view=v;openId=id||null;render();scrollTo(0,0)}
+function onQ(v){Q=v;if(view==="home"||view==="add"||view==="coll")view="explore";render()}
+function rangeLbl(){return S.mode==="time"?(S.maxMin>=95?"Any distance (up to 100 mi)":"Up to "+S.maxMin+" min drive"):(S.maxMi>=65?"Any distance (up to 100 mi)":"Up to "+mkm(S.maxMi))}
+function setRange(v){if(S.mode==="time")S.maxMin=v;else S.maxMi=v;saveS();render();if($("rng")){$("rng").value=v;$("ml").textContent=rangeLbl()}}
+function rbar(inSheet){const o=S.mode==="time"?[15,30,45,60,95]:[5,10,25,50,65],cur=S.mode==="time"?S.maxMin:S.maxMi;
+return`<div class="chips"><span class="rl"> ${rangeLbl()}</span>${o.map(v=>`<button class="chip ${v===cur?"on":""}" onclick="setRange(${v});${inSheet?"openFilters()":""}">${v>=(S.mode==="time"?95:65)?"Any":S.mode==="time"?v+" min":S.unit==="km"?Math.round(v*1.609)+" km":v+" mi"}</button>`).join("")}</div>`}
+function fbtn(){const n=(wh!=="all")+(sortBy!=="you")+S.free+S.hideDone;return`<button class="chip ${n?"on":""}" onclick="openFilters()">︎ Filters${n?" · "+n:""}</button>`}
+function sumLine(){const a=[];if(S.mode==="time"?S.maxMin<95:S.maxMi<65)a.push(rangeLbl());if(wh!=="all")a.push({today:"Today",weekend:"Weekend",week:"This week",month:"Next 30 days"}[wh]);if(S.free)a.push("Free only");if(S.hideDone)a.push("Not visited");return a.length?`<div class="sum">Showing: ${a.join(" · ")}<button class="lk" onclick="clearF()">Clear</button></div>`:""}
+function clearF(){wh="all";S.maxMin=95;S.maxMi=65;S.free=false;S.hideDone=false;saveS();render()}
+function bar(){return`<div class="chips category-chips">${fbtn()}${["All"].concat(Object.keys(CATS)).map(c=>`<button class="chip ${c===cat?"on":""}" onclick="selectCategory('${c}',this)">${c==="All"?"All":CATS[c]+" "+categoryLabel(c)}</button>`).join("")}</div>`+sumLine()}
+function meter(x){return x.mi==null?"":`<div class="dm"><i style="width:${Math.min(100,Math.round(x.mi/60*100))}%"></i></div>`}
+
+function photoFor(x){return null}
+function photoHtml(x,kind="thumb"){return '<div class="tile">'+(CATS[x.c]||glyph("pin"))+'</div>'}
+function clockText(t){const m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return t||"";const h=+m[1];return (h%12||12)+":"+m[2]+(h<12?" AM":" PM")}
+function formatHours(v){return String(v).replace(/^24\/7$/,"Open 24 hours").replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g,m=>({Mo:"Mon",Tu:"Tue",We:"Wed",Th:"Thu",Fr:"Fri",Sa:"Sat",Su:"Sun"}[m])).replace(/\b([01]\d|2[0-3]):([0-5]\d)\b/g,m=>clockText(m));}
+const VENUE_HOURS={
+ "palm beach zoo":{hours:"Daily 9 AM–5 PM · closed Thanksgiving and Christmas",source:"https://www.palmbeachzoo.org/plan-your-visit"},
+ "macarthur beach state park":{hours:"Daily 8 AM–sunset",source:"https://www.floridastateparks.org/parks-and-trails/john-d-macarthur-beach-state-park/hours-fees"},
+ "john d. macarthur beach state park":{hours:"Daily 8 AM–sunset",source:"https://www.floridastateparks.org/parks-and-trails/john-d-macarthur-beach-state-park/hours-fees"}
+};
+function hoursLabel(x){
+ const venue=VENUE_HOURS[String(x.n||"").toLowerCase()];if(venue)return "Listed hours · "+venue.hours;
+ if(x.oh)return "Listed hours · "+formatHours(x.oh);
+ if(x.n==="World Market"&&String(x.o).includes("Mon–Sat 9–8"))return "Listed hours · Mon–Sat 9–8, Sun 10–7";
+ if(x.ts)return "Event time · "+clockText(x.ts)+(x.te?" – "+clockText(x.te):"");
+ if(x.te)return "Event ends · "+clockText(x.te);
+ return "Hours not listed · confirm with venue";
+}
+function hoursLine(x){return `<div class="hours-line"><span class="clock-mark" aria-hidden="true">◷</span> ${esc(hoursLabel(x))}</div>`}
+
+function categoryLabel(c){return c}
+function eventDescription(x){return x.o||""}
+function priceBadge(x){return ""}
+function rowH(x,rm){const saved=inAny(x.i),d=dTxt(x);
+return `<div class="row place-row" style="${sty(x.c)}">${photoHtml(x)}<div class="rb"><div class="wh2">${wTxt(x)}</div><button class="title-button" onclick="openDetail('${x.i}')">${esc(x.n)}${priceBadge(x)}</button><div class="mut">${esc(x.a)}</div>${!x.occ?.any?`<div class="event-summary">${esc(eventDescription(x))}</div>`:""}${hoursLine(x)}${d?`<div class="mut">${esc(d)}</div>`:""}<div class="ra">${rm?`<button class="btn" onclick="rmFrom('${rm}','${x.i}')">Remove</button>`:`<button class="btn ${saved?"pri":""}" onclick="openSave('${x.i}')">${saved?"Saved":"Save"}</button>`}<button class="btn" onclick="openDetail('${x.i}')">Details</button></div></div></div>`;
+}
+
+function vHome(){const e=enr(),map={};e.forEach(x=>{map[x.i]=1});
+const up=e.filter(x=>!x.occ.any&&inRange(x)).sort(soon).slice(0,5),cnt=e.filter(inRange).length;
+let h=scanHTML()+catRow()+staleHTML();
+h+=`<div class="mut" style="margin:0 2px 4px">${cnt} places in range · ${rangeLbl()}<button class="lk" onclick="openFilters()">Change</button></div>`;
+h+=exHTML()+pickHTML()+`<div class="hd">Collections<small>${colls.length}</small></div><div class="grid"><button class="fc new" onclick="openNew()"><span>＋</span>New collection</button>`;
+colls.forEach((c,i)=>{const p=PAL[i%PAL.length],n=c.ids.filter(id=>map[id]).length;h+=`<button class="fc" style="--g1:${p[0]};--g2:${p[1]}" onclick="go('coll','${c.id}')"><span>▤</span><div><b>${esc(c.n)}</b><br><i>${n} item${n===1?"":"s"}</i></div></button>`});
+h+=`</div><div class="hd">Up next in range<small>soonest first</small></div>`;
+h+=up.length?up.map(x=>rowH(x)).join(""):`<div class="empty s">Nothing coming up in range. Widen your range or try Explore.</div>`;
+ return h}
+const DATA_DATE="2026-12-21";
+const dataDate=()=>feedDate&&feedDate>DATA_DATE?feedDate:DATA_DATE;
+function staleHTML(){const d=Math.floor((now()-iso(dataDate()))/864e5);return d>30?`<div class="warn"> The built-in listings were last updated ${fd(iso(dataDate()))}, ${iso(dataDate()).getFullYear()}, so some events may have changed. Tap “Scan here” for fresh places.</div>`:""}
+function catRow(){return`<div class="cats">${Object.keys(CATS).map(c=>`<button class="cat" onclick="selectCategory('${c}',this,true)"><span style="background:${COL[c][0]};color:${COL[c][1]}">${CATS[c]}</span>${categoryLabel(c)}</button>`).join("")}</div>`}
+function vColl(){const c=colls.find(k=>k.id===openId);if(!c)return vHome();const l=savedRows().filter(x=>c.ids.includes(x.i)).sort(soon);
+return`<div class="ra" style="margin:0 0 6px"><button class="btn" onclick="go('home')">‹ Back</button><button class="btn" onclick="share('${c.id}')">Share</button>${colls.length>1?`<button class="btn" onclick="delColl('${c.id}')">Delete</button>`:""}</div><div class="hd">▤ ${esc(c.n)}<small>${l.length}</small></div>`+(l.length?l.map(x=>rowH(x,c.id)).join(""):`<div class="empty s">Nothing here yet. Save things from Discover or Explore.</div>`)}
+function vExplore(){const l=list();let h=`<div class="ra"><button class="btn" onclick="go('add')">Add a place or event</button></div>`+bar()+staleHTML();if(!l.length)return h+`<div class="empty s">Nothing matches. Try loosening filters or widening your range.</div>`;
+h+=`<div class="mut" style="margin:0 2px 4px">${l.length} match${l.length===1?"":"es"}${sortBy==="you"?" · sorted for you":""}</div>`;let g="";l.forEach(x=>{if(sortBy==="soon"){const b=bucket(x);if(b!==g){g=b;h+=`<div class="gh">${b}</div>`}}h+=rowH(x)});return h}
+function vAdd(){return`<div class="row" style="--g2:var(--acc);display:block"><label>Name</label><input type="text" id="fn"><label>Category</label><select id="fc">${Object.keys(CATS).map(c=>`<option value="${c}">${categoryLabel(c)}</option>`).join("")}</select><label>Place</label><input type="text" id="fa" placeholder="e.g. Lake Park"><label>Date (optional)</label><input type="date" id="fd"><label>Start time (optional, needed for reminders)</label><input type="time" id="ft"><label>Opening hours (optional)</label><input type="text" id="fh" placeholder="e.g. Mon–Fri 9 AM–5 PM"><label>Why it’s worth going</label><textarea id="fo" rows="3"></textarea><div class="ra"><button class="btn" onclick="useLL()" id="llb"> Use my location for this spot</button></div><div class="ra"><button class="btn pri" onclick="addS()">Add</button><span id="err" class="mut"></span></div></div>`}
+function useLL(){newLL=base.slice();$("llb").textContent=" Location attached ✓"}
+function addS(){const v=id=>$(id).value.trim();if(!v("fn")){$("err").textContent="Add a name first.";return}
+const e={i:"u"+Date.now(),n:v("fn"),c:v("fc"),a:v("fa")||"Palm Beach County",o:v("fo"),oh:v("fh")};if(v("fd")){e.w=[[v("fd")]];if(v("ft"))e.ts=v("ft")}if(newLL)e.ll=newLL;newLL=null;
+custom.push(e);store("ventr.custom",custom);cat="All";view="explore";render()}
+function del(id){custom=custom.filter(x=>x.i!==id);colls.forEach(c=>{c.ids=c.ids.filter(k=>k!==id)});store("ventr.custom",custom);saveC();render()}
+function cardH(x,cls){return`<div class="sc ${cls}" data-id="${x.i}" style="${sty(x.c)}"><div class="stamp like">SAVE</div><div class="stamp nope">SKIP</div>${photoHtml(x,"deck-photo")}<div class="wh">${wTxt(x)}</div><h2>${esc(x.n)}${priceBadge(x)}</h2><div class="wr">${esc(x.a)}</div>${hoursLine(x)}<p>${esc(eventDescription(x))}</p><div class="why"> ${esc(why(x))}</div><div class="dist">${dTxt(x)}</div>${meter(x)}</div>`}
+function actC(){return colls.find(c=>c.id===active)||colls[0]}
+function vSwipe(){const a=actC();return bar()+`<div class="chips"><button class="chip" onclick="openSave(null)">Saving to ▤ ${esc(a.n)} ▾</button></div><div class="stack" id="stack"></div><div class="act"><button class="rb2" onclick="undo()" aria-label="Undo">↺</button><button class="rb2" onclick="act(-1)" aria-label="Skip">✕</button><button class="rb2 big" onclick="act(1)" aria-label="Save"></button><button class="rb2" onclick="mapTop()" aria-label="Show place map">${glyph("pin")}</button></div><div class="cnt" id="cnt"></div>`}
+function deck(){let d=list().filter(x=>!inAny(x.i)&&!skipped.includes(x.i));if(lock.length){const h=lock.map(id=>d.find(x=>x.i===id)).filter(Boolean);d=h.concat(d.filter(x=>h.indexOf(x)<0))}if(undone){const u=d.find(x=>x.i===undone);if(u)d=[u].concat(d.filter(x=>x!==u))}return d}
+function sync(){const st=$("stack");if(!st)return;const items=deck().slice(0,3),ids=items.map(x=>x.i);
+st.querySelectorAll(".sc").forEach(c=>{if(ids.indexOf(c.dataset.id)<0)c.remove()});
+const em=st.querySelector(".empty");if(em)em.remove();
+for(let i=items.length-1;i>=0;i--){const x=items[i];let c=st.querySelector(`[data-id="${x.i}"]`);
+if(!c)st.insertAdjacentHTML("beforeend",cardH(x,"p"+i+(undone===x.i?" enter":"")));
+else{c.className="sc p"+i;c.style.cssText=sty(x.c);c.querySelector(".wh").innerHTML=wTxt(x);c.querySelector(".dist").textContent=dTxt(x);c.querySelector(".why").textContent=" "+why(x);const m=c.querySelector(".dm");if(m)m.outerHTML=meter(x)}}
+undone=null;lock=[];
+if(!items.length)st.insertAdjacentHTML("beforeend",`<div class="empty"><div style="font-size:44px"></div>You’ve seen everything here.<button class="btn" onclick="skipped=[];sync()">Show skipped again</button></div>`);
+upd()}
+function upd(){const c=$("cnt");if(c)c.textContent=deck().length+" left · swipe right to save, left to skip · tap a card for details"}
+function out(c,dir,dy){if(busy)return;busy=true;const id=c.dataset.id;
+c.style.transition="transform .34s cubic-bezier(.25,.7,.3,1),opacity .34s";
+c.style.transform=`translate3d(${dir*(innerWidth+320)}px,${(dy||0)*.35}px,0) rotate(${dir*26}deg)`;c.style.opacity="0";
+const n=document.querySelector("#stack .p1");if(n){n.style.transition="transform .34s cubic-bezier(.25,.7,.3,1)";n.style.transform="translate3d(0,0,0) scale(1)"}
+const k=actC(),q=[1,2].map(i=>document.querySelector("#stack .p"+i)).filter(Boolean);lock=q.map(e=>e.dataset.id);const it=enr().find(e=>e.i===id);hist.push({id:id,dir:dir,k:k.id,snap:JSON.stringify(taste),es:JSON.stringify(eng)});if(it)learn(it,dir>0?1:0,.35);hap(dir>0?"MEDIUM":"LIGHT");if(dir>0){pin(it);k.ids.push(id);saveC()}else skipped.push(id);
+setTimeout(()=>{busy=false;sync()},320)}
+function act(dir){const c=document.querySelector("#stack .p0");if(c)out(c,dir,0)}
+function undo(){if(busy||!hist.length)return;const h=hist.pop(),k=colls.find(c=>c.id===h.k);if(k)k.ids=k.ids.filter(x=>x!==h.id);skipped=skipped.filter(x=>x!==h.id);if(h.snap){taste=JSON.parse(h.snap);store("ventr.taste",taste)}saveC();undone=h.id;sync()}
+function mapTop(){const c=document.querySelector("#stack .p0");if(!c)return;openDetail(c.dataset.id);showPlaceMap(c.dataset.id)}
+let drag=null;
+function frame(){const d=drag;if(!d)return;d.raf=0;const c=d.c,p=Math.min(Math.abs(d.dx)/140,1);
+c.style.transform=`translate3d(${d.dx}px,${d.dy*.35}px,0) rotate(${d.dx/22}deg)`;
+c.querySelector(".like").style.opacity=d.dx>0?p:0;c.querySelector(".nope").style.opacity=d.dx<0?p:0;
+const n=document.querySelector("#stack .p1");if(n){n.style.transition="none";n.style.transform=`translate3d(0,${14-14*p}px,0) scale(${.95+.05*p})`}}
+function back(c){const t="transform .45s cubic-bezier(.2,1.35,.4,1)";c.style.transition=t;c.style.transform="";c.querySelector(".like").style.opacity=0;c.querySelector(".nope").style.opacity=0;
+const n=document.querySelector("#stack .p1");if(n){n.style.transition=t;n.style.transform=""}}
+function bindSwipe(){const st=$("stack");
+st.onpointerdown=e=>{const c=e.target.closest(".p0");if(!c||busy)return;drag={c:c,x:e.clientX,y:e.clientY,dx:0,dy:0,t:[[performance.now(),e.clientX]],raf:0};c.style.transition="none";if(c.setPointerCapture)c.setPointerCapture(e.pointerId)};
+st.onpointermove=e=>{const d=drag;if(!d)return;d.dx=e.clientX-d.x;d.dy=e.clientY-d.y;d.t.push([performance.now(),e.clientX]);if(d.t.length>5)d.t.shift();if(!d.raf)d.raf=requestAnimationFrame(frame)};
+const up=()=>{const d=drag;if(!d)return;drag=null;cancelAnimationFrame(d.raf);const a=d.t[0],b=d.t[d.t.length-1],v=(b[1]-a[1])/Math.max(1,b[0]-a[0]);
+if(Math.abs(d.dx)<6&&Math.abs(d.dy)<6){back(d.c);openDetail(d.c.dataset.id);return}
+if(Math.abs(d.dx)>110||(Math.abs(v)>.6&&Math.abs(d.dx)>25))out(d.c,(d.dx||v)>0?1:-1,d.dy);else back(d.c)};
+st.onpointerup=up;st.onpointercancel=up}
+/* sheets */
+function sheet(h){$("ovl").innerHTML=`<div class="ov" onclick="if(event.target===this)closeS()"><div class="sh">${h}</div></div>`}
+function closeS(){$("ovl").innerHTML=""}
+function showPlaceMap(id){const x=all().find(v=>v.i===id),box=$("inline-map");if(!x||!x.ll||!box)return;
+ const [lat,lon]=x.ll,b=.012;box.innerHTML=`<iframe class="map-frame" title="Map of ${esc(x.n)}" src="https://www.openstreetmap.org/export/embed.html?bbox=${lon-b}%2C${lat-b}%2C${lon+b}%2C${lat+b}&amp;layer=mapnik&amp;marker=${lat}%2C${lon}"></iframe><div class="map-note">Map provided by OpenStreetMap.</div>`;
+}
+function openDetail(id){const x=enr().find(e=>e.i===id)||all().find(e=>e.i===id);if(!x)return;const ci=checks.some(k=>k.i===id&&k.d===ymd(sod(now()))&&k.v),photo=photoFor(x);
+sheet(`<div class="detail-photo">${photoHtml(x,"detail-image")}</div><div class="detail-head"><div class="wh2">${esc(categoryLabel(x.c))}</div><h3>${esc(x.n)}${priceBadge(x)}</h3><div class="mut">${esc(x.a)}</div></div>
+${hoursLine(x)}${x.occ?`<div class="mut">${wTxt(x)}</div>`:""}${x.p?`<div class="bt">${esc(x.p)}</div>`:""}<p>${esc(eventDescription(x))}</p>
+<div class="ra"><button class="btn pri" onclick="openSave('${id}')">${inAny(id)?"Saved":"Save"}</button><button class="btn" onclick="checkIn('${id}')">${ci?"Checked in":"Check in"}</button>${x.ll?`<button class="btn" onclick="showPlaceMap('${id}')">Show map</button>`:""}</div>
+<div class="mut" id="cim">${esc(ciMsg)}</div><div id="inline-map"></div>
+<div class="ra"><button class="btn" onclick="chooseDirections('${id}')">Directions</button><button class="btn" onclick="photoForm('${id}')">${photo&&!photo.shared?"Replace photo":"Add a photo"}</button>${photo&&!photo.shared?`<button class="btn" onclick="removePhoto('${id}')">Remove photo</button>`:""}<button class="btn" onclick="openMore('${id}')">More actions</button></div>${reviewUI(x)}`);ciMsg="";
+}
+function openMore(id){const x=all().find(v=>v.i===id);if(!x)return;const cu=calU({...x,occ:nextOcc(x,now())||{any:1}});
+ const venue=VENUE_HOURS[String(x.n||"").toLowerCase()];
+ sheet(`<h3>More actions</h3><div class="ra">${venue?`<a class="btn" href="${venue.source}" target="_blank" rel="noopener">Official hours source</a>`:""}<button class="btn" onclick="chooseDirections('${id}')">Directions</button>${x.src==="curated"&&x.u?`<a class="btn" href="${esc(x.u)}" target="_blank" rel="noopener">Listing source</a>`:""}${cu?`<a class="btn" href="${cu}" target="_blank" rel="noopener">Open calendar</a>`:""}<button class="btn" onclick="shareOne('${id}')">Share place</button><button class="btn" onclick="openDetail('${id}')">Back</button></div>`);
+}
+
+function toggleDone(id){const was=done_(id);done=was?done.filter(x=>x!==id):done.concat(id);if(!was){const it=enr().find(e=>e.i===id);if(it)learn(it,1,.4);}store("ventr.done",done);openDetail(id);render()}
+function shareOne(id){const x=enr().find(e=>e.i===id);if(!x)return;const t=x.n+" — "+whenTxt(x)+" — "+x.a;if(navigator.share){navigator.share({title:x.n,text:t}).catch(()=>{})}else shareBox(t)}
+function openSave(id){const pick=id===null;
+sheet(`<h3>${pick?"Save swipes to":"Save to"}</h3>`+colls.map(c=>`<button class="li" onclick="${pick?`setActive('${c.id}')`:`toggleIn('${c.id}','${id}')`}"><span style="font-size:24px">▤</span><b style="flex:1">${esc(c.n)}</b>${pick?(c.id===active?"✓":""):(c.ids.includes(id)?"✓":"")}</button>`).join("")+`<div class="ra"><input type="text" id="nn" placeholder="New collection name" style="flex:1"><button class="btn pri" onclick="mkColl('${id||""}')">Create</button></div>`)}
+function setActive(k){active=k;saveC();closeS();render()}
+function toggleIn(k,id){const c=colls.find(x=>x.id===k),had=c.ids.includes(id);c.ids=had?c.ids.filter(x=>x!==id):c.ids.concat(id);if(!had){const it=enr().find(e=>e.i===id);if(it){learn(it,1,.2);pin(it)}}saveC();openSave(id);render()}
+function openNew(){sheet(`<h3>New collection</h3><div class="ra"><input type="text" id="nn" placeholder="e.g. Date night" style="flex:1"><button class="btn pri" onclick="mkColl('')">Create</button></div>`)}
+function mkColl(id){const v=$("nn").value.trim();if(!v)return;const E=["▤"];const c={id:"k"+Date.now(),n:v.slice(0,40),e:E[colls.length%E.length],ids:id?[id]:[]};colls.push(c);saveC();if(id){openSave(id)}else closeS();render()}
+function rmFrom(k,id){const c=colls.find(x=>x.id===k);c.ids=c.ids.filter(x=>x!==id);saveC();render()}
+function delColl(k){colls=colls.filter(c=>c.id!==k);if(active===k)active=colls[0].id;saveC();go("home")}
+function share(k){const c=colls.find(x=>x.id===k),l=savedRows().filter(x=>c.ids.includes(x.i)).sort(soon);
+const t=c.n+" (Ventr)\n"+l.map(x=>"• "+x.n+" — "+whenTxt(x)+" — "+x.a).join("\n");
+if(navigator.share){navigator.share({title:c.n,text:t}).catch(()=>{})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>sheet(`<h3>Copied</h3><p class="mut">Your list is on the clipboard.</p>`),()=>shareBox(t))}else shareBox(t)}
+function shareBox(t){sheet(`<h3>Copy this</h3><textarea rows="8" readonly onfocus="this.select()">${esc(t)}</textarea>`)}
+/* filters & range */
+function sliderHTML(){const t=S.mode==="time";return`<input type="range" id="rng" min="${t?10:5}" max="${t?95:65}" step="5" value="${t?S.maxMin:S.maxMi}" oninput="setRange(+this.value)">`}
+function openFilters(){
+const chip=(on,fn,l)=>`<button class="chip ${on?"on":""}" onclick="${fn}">${l}</button>`;
+sheet(`<h3>Filters</h3><label>When</label><div class="chips">${[["all","Anytime"],["today","Today"],["weekend","Weekend"],["week","This week"],["month","Next 30 days"]].map(k=>chip(wh===k[0],`wh='${k[0]}';openFilters();render()`,k[1])).join("")}</div>
+<label>Sort by</label><div class="chips">${chip(sortBy==="you","sortBy='you';openFilters();render()","For you")}${chip(sortBy==="soon","sortBy='soon';openFilters();render()","Soonest")}${chip(sortBy==="near","sortBy='near';openFilters();render()","Nearest")}</div>
+<label>How far will you go?</label><div class="chips">${chip(S.mode==="time","S.mode='time';saveS();openFilters();render()","Drive time")}${chip(S.mode==="dist","S.mode='dist';saveS();openFilters();render()","Distance")}${chip(S.unit==="mi","S.unit='mi';saveS();openFilters();render()","Miles")}${chip(S.unit==="km","S.unit='km';saveS();openFilters();render()","Kilometers")}</div>
+<div id="ml" style="font-weight:700;margin:4px 0">${rangeLbl()}</div>${sliderHTML()}
+${rbar(true)}<div class="mut" id="rcnt">${enr().filter(inRange).length} places in range</div>
+<div class="chips" style="margin-top:8px">${chip(S.free,"S.free=!S.free;saveS();openFilters();render()","Free only")}${chip(S.hideDone,"S.hideDone=!S.hideDone;saveS();openFilters();render()","Hide places I’ve been")}</div>
+<label>Your location</label>${locBlock()}
+<div class="ra" style="margin-top:14px"><button class="btn" onclick="wh='all';sortBy='you';cat='All';S.maxMin=95;S.maxMi=65;S.free=false;S.hideDone=false;saveS();openFilters();render()">Reset</button><button class="btn pri" onclick="closeS()">Done</button></div>`)}
+/* location */
+function updLoc(){const b=$("locb");if(b)b.textContent=live?" Live"+(placeName?" · "+placeName:acc?" ±"+acc+" m":""):(base===HOME?" Palm Beach Gardens":" "+(placeName||"Your location"))}
+const AREAS={"Palm Beach Gardens":null,"Miami":[25.7617,-80.1918],"Orlando":[28.5383,-81.3792],"Tampa":[27.9506,-82.4572],"Atlanta":[33.749,-84.388],"New York":[40.7128,-74.006],"Chicago":[41.8781,-87.6298],"Austin":[30.2672,-97.7431],"Los Angeles":[34.0522,-118.2437],"San Francisco":[37.7749,-122.4194]};
+function setArea(n){if(!AREAS[n]){resetLoc();return}stopTrack();S.track=false;saveS();base=AREAS[n].slice();placeName=n;locMsg="Browsing near "+n+". Scanning for places…";afterLoc(true);refreshLocUI();scanNearby(true)}
+function locBlock(){return`<div class="chips"><button class="chip ${tracking?"on":""}" onclick="toggleTrack()">${tracking?" Tracking on":" Track my location"}</button><button class="chip" onclick="locOnce()">Use once</button><button class="chip" onclick="resetLoc()">Palm Beach Gardens</button></div><label style="margin-top:4px">Or browse another area</label><div class="chips">${Object.keys(AREAS).map(n=>`<button class="chip" onclick="setArea('${n}')">${n}</button>`).join("")}</div><div class="mut" id="lm">${esc(locMsg)}</div><div class="mut">Your location stays on this device while you use the app and isn’t saved. Drive times are rough estimates.</div>`}
+function openLoc(){sheet(`<h3>Your location</h3>${locBlock()}<div class="ra" style="margin-top:14px"><button class="btn pri" onclick="closeS()">Done</button></div>`)}
+function afterLoc(force){updLoc();if(live&&S.auto)scanNearby(false);const t=Date.now();if(!force&&t-lastR<8000)return;lastR=t;
+if($("ovl").firstChild){const m=$("lm");if(m)m.textContent=locMsg;const r=$("rcnt");if(r)r.textContent=enr().filter(inRange).length+" places in range";return}
+if(drag||busy)return;if(view==="swipe")sync();else if(view!=="add"&&view!=="friends")render()}
+function startTrack(){if(!navigator.geolocation){locMsg="Location isn’t available here, using Palm Beach Gardens";return}
+tracking=true;locMsg="Finding you…";
+watchId=navigator.geolocation.watchPosition(p=>{base=[p.coords.latitude,p.coords.longitude];acc=Math.round(p.coords.accuracy||0);lastLocationFix=Date.now();live=true;locMsg="Live location on"+(acc?" · accurate to about "+acc+" m":"");afterLoc()},er=>{if(er&&er.code===1){stopTrack();locMsg="Location permission was denied, so I’m using Palm Beach Gardens";S.track=false;saveS()}else locMsg="Waiting for a location fix…";afterLoc(true)},{enableHighAccuracy:true,maximumAge:15000,timeout:30000})}
+function stopTrack(){if(watchId!=null&&navigator.geolocation)navigator.geolocation.clearWatch(watchId);watchId=null;tracking=false;live=false;lastLocationFix=0;acc=null;base=HOME;placeName="";locMsg="Using Palm Beach Gardens"}
+function toggleTrack(){if(tracking){stopTrack();S.track=false}else{startTrack();S.track=tracking}saveS();afterLoc(true);refreshLocUI()}
+function refreshLocUI(){const m=$("lm");if(m)m.textContent=locMsg;document.querySelectorAll(".sh .chip").forEach(b=>{if(/Track/.test(b.textContent)){b.textContent=tracking?" Tracking on":" Track my location";b.classList.toggle("on",tracking)}})}
+function locOnce(){if(!navigator.geolocation){locMsg="Location isn’t available here";refreshLocUI();return}
+navigator.geolocation.getCurrentPosition(p=>{if(tracking)return;base=[p.coords.latitude,p.coords.longitude];acc=Math.round(p.coords.accuracy||0);lastLocationFix=Date.now();live=false;locMsg="Using your location (one time)";afterLoc(true);refreshLocUI()},er=>{locMsg=er&&er.code===1?"Location permission was denied":"Couldn’t get your location";refreshLocUI()},{timeout:15000})}
+function resetLoc(){stopTrack();S.track=false;saveS();afterLoc(true);refreshLocUI()}
+let mapSelected=null;
+function mapEntries(){const out=[],seen=new Set();for(const r of reviewStore)if(Array.isArray(r.ll)){out.push({...r,who:"You"});seen.add(r.place)}
+ for(const k of checks.filter(v=>v.v).slice().reverse()){const x=all().find(v=>v.i===k.i);if(!x||!Array.isArray(x.ll))continue;const key=k.place||placeKey(x);if(seen.has(key))continue;seen.add(key);out.push({i:x.i,n:x.n,a:x.a,ll:x.ll,who:"You"})}
+ for(const f of friends)for(const r of (f.rv||[]))out.push({...r,who:f.n});return out;}
+function selectMap(i){mapSelected=i;render()}
+function vMap(){const entries=mapEntries();if(mapSelected==null||mapSelected>=entries.length)mapSelected=0;const r=entries[mapSelected];
+ let h=`<div class="hd">Places map</div><p class="map-note">See your ratings and ratings shared by friends. Select a place to show it on the map.</p>`;
+ if(r){const [lat,lon]=r.ll,b=.012;const url=`https://www.openstreetmap.org/export/embed.html?bbox=${lon-b}%2C${lat-b}%2C${lon+b}%2C${lat+b}&amp;layer=mapnik&amp;marker=${lat}%2C${lon}`;
+ h+=`<div class="rc"><div class="rating">${esc(r.n)} · ${r.stars?r.stars+"/5":"Not reviewed"}</div><div class="mut">${esc(r.who)} · ${esc(r.a||"")}</div><p class="map-note">The map loads from OpenStreetMap when you open this view.</p><iframe class="map-frame" title="Map of selected place" src="${url}" loading="lazy"></iframe>${r.who==="You"&&r.i?`<div class="ra"><button class="btn" onclick="openDetail('${r.i}')">Place details / review</button></div>`:""}</div>`;
+ h+=entries.map((v,i)=>`<button class="rc map-place" onclick="selectMap(${i})"><b>${esc(v.n)}</b><div class="mut">${esc(v.who)} · <span class="rating">${v.stars?v.stars+"/5":"Not reviewed"}</span></div>${v.text?`<div class="mut">${esc(v.text)}</div>`:""}</button>`).join("");
+ }else h+=`<div class="rc">No ratings yet. Open a place, check in while you’re there, and leave a rating. Shared friend ratings appear here after importing their score code.</div>`;
+ return h+`<div class="ra"><button class="btn pri" onclick="go('explore')">Explore places</button><button class="btn" onclick="go('friends')">Friends</button></div>`;
+}
+function render(){document.querySelectorAll(".nb").forEach(b=>b.classList.toggle("on",b.dataset.v===(view==="coll"?"home":view)));
+$("sbox").style.display=(view==="add"||view==="coll"||view==="friends"||view==="map")?"none":"";updLoc();
+const m=$("main");
+if(view==="swipe"){m.innerHTML=vSwipe();bindSwipe();sync()}
+else m.innerHTML=view==="home"?vHome():view==="coll"?vColl():view==="explore"?vExplore():view==="friends"?vFriends():view==="map"?vMap():vAdd()}
+function tick(){if(drag||busy||$("ovl").firstChild)return;if(view==="swipe")sync();else if(view!=="add"&&view!=="friends")render()}
+setInterval(tick,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
+document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=glyph(el.dataset.icon));syncEng();render();if(S.track)startTrack();loadFeed();resched();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+<script src="photo-config.js"></script>
+<script src="updates.js"></script>
+<script src="discovery.js"></script>
+<script src="polish.js"></script>
+<script src="directory-config.js"></script>
+<script src="onboarding.js"></script>
+<script src="focus.js"></script>
+<script src="backup.js"></script>
+<link rel="stylesheet" href="controls.css">
+<script src="controls.js"></script>
+</body>
+</html>
