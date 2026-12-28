@@ -15,11 +15,16 @@
  function fields(f){return Object.fromEntries(Object.entries(f).map(([k,v])=>[k,value(v)]))}
  function eventFromDocument(doc){
   const x=fields(doc.fields||{}),id=String(doc.name||"").split("/").pop();
+  // Accept descriptive field names in addition to the original catalog format.
+  for(const [short,long] of Object.entries({n:"name",c:"category",a:"address",o:"description",ll:"coordinates",w:"dates",ts:"startTime",te:"endTime",oh:"openingHours",p:"price",f:"free"})){
+   if(x[short]===undefined&&x[long]!==undefined)x[short]=x[long];
+  }
   if(!id||typeof x.n!=="string"||!x.n.trim()||!categories.has(x.c))return null;
   const date=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s));
+  if(x.w===undefined&&date(x.date))x.w=[[x.date]];
   const result={i:"fb_"+id.replace(/[^a-zA-Z0-9_-]/g,"_"),n:x.n.trim().slice(0,120),c:x.c,a:typeof x.a==="string"?x.a:"",o:typeof x.o==="string"?x.o:"",src:"firebase"};
   if(Array.isArray(x.ll)&&x.ll.length===2&&x.ll.every(Number.isFinite)&&Math.abs(x.ll[0])<=90&&Math.abs(x.ll[1])<=180)result.ll=x.ll;
-  if(Array.isArray(x.w))result.w=x.w.filter(r=>Array.isArray(r)&&date(r[0])&&(!r[1]||date(r[1])));
+  if(Array.isArray(x.w))result.w=x.w.map(r=>typeof r==="string"?[r]:r).filter(r=>Array.isArray(r)&&date(r[0])&&(!r[1]||date(r[1])));
   if(result.w&&!result.w.length)return null;
   for(const k of ["ts","te","oh","p","t"])if(typeof x[k]==="string")result[k]=x[k];
   if(typeof x.f==="boolean")result.f=x.f;
