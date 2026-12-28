@@ -1,0 +1,29 @@
+{
+  "name": "ventr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ventr: local events, trails and hidden gems (Capacitor app)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "set-id": "node scripts/set-bundle-id.mjs",
+    "check": "node scripts/check-config.mjs",
+    "placeholders": "node scripts/check-placeholders.mjs",
+    "assets": "capacitor-assets generate --ios",
+    "ios:add": "cap add ios",
+    "ios:sync": "cap sync ios",
+    "photos:serve": "node scripts/photo-server.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/core": "8.7.2",
+    "@capacitor/haptics": "8.0.3",
+    "@capacitor/ios": "8.7.2",
+    "@capacitor/local-notifications": "8.3.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "8.7.2"
+  }
+}
