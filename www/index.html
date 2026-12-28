@@ -156,6 +156,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.
 <button class="nb" data-v="map" onclick="go('map')"><span><i data-icon="map"></i></span>Map</button>
 </nav>
 <div id="ovl"></div>
+<script src="firebase-events.js"></script>
 <script>
 const glyph=(name)=>{const paths={
 home:'<path d="m3 10 9-7 9 7v10H6V10"/><path d="M10 20v-7h4v7"/>',
@@ -309,7 +310,7 @@ const S=Object.assign({mode:"time",maxMin:95,maxMi:65,unit:"mi",free:false,hideD
 if(!colls.some(c=>c.id===active))active=colls[0].id;
 let lastLocationFix=0;
 let skipped=[],hist=[],view="home",openId=null,cat="All",wh="all",sortBy="you",Q="",busy=false,undone=null,base=HOME,locMsg="Using Palm Beach Gardens",tracking=false,live=false,acc=null,watchId=null,lastR=0,newLL=null;
-const FEED_URL=window.VENTR_FEED||"";let feed=FEED_URL?load("ventr.feed",[]):[],feedDate=FEED_URL?load("ventr.feedDate",""):"";
+const FEED_URL=window.VENTR_FEED||"";let feed=load("ventr.feed",[]),feedDate=load("ventr.feedDate","");
 function all(){const m=new Map();D.concat(feed,pins,scan.items).forEach(e=>m.set(e.i,e));return Array.from(m.values()).filter(e=>!e.gone).concat(custom)}
 const hap=s=>{try{const H=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(H)H.impact({style:s||"LIGHT"})}catch(e){}};
 const saveC=()=>{store("ventr.colls",colls);store("ventr.active",active);if(S.rem)resched()};
@@ -425,7 +426,7 @@ const an=items[0];pool.filter(x=>x.occ.any&&!used[x.i]&&["Food","Outdoors","Outd
 items.sort((a,b)=>(a.ts||"99")<(b.ts||"99")?-1:1);plan.push({d:d,items:items})});return plan}
 function openPlan(){const p=weekendPlan();sheet(`<h3>Your weekend plan</h3>`+(p.length?p.map(d=>`<div class="gh">${fw(d.d)}</div>`+(d.items.length?d.items.map(x=>`<div class="li"><span style="font-size:24px">${CATS[x.c]}</span><div style="flex:1"><b>${esc(x.n)}</b><div class="mut">${x.ts?ft(x.ts):"Anytime"} · ${esc(city(x))}${x.mi!=null?" · "+dTxt(x):""}</div></div></div>`).join(""):`<div class="mut">Nothing in range. Widen your range.</div>`)).join("")+`<div class="ra" style="margin-top:14px"><button class="btn pri" onclick="savePlan()">Save plan</button><button class="btn" onclick="closeS()">Close</button></div>`:`<div class="mut">This weekend has passed. Check back later.</div>`))}
 function savePlan(){const p=weekendPlan(),ids=[];p.forEach(d=>d.items.forEach(x=>ids.push(x.i)));let c=colls.find(k=>k.n==="Weekend plan");if(!c){c={id:"k"+Date.now(),n:"Weekend plan",e:"",ids:[]};colls.push(c)}c.ids=ids;saveC();closeS();go("coll",c.id)}
-function loadFeed(){if(!FEED_URL||typeof fetch!=="function")return;fetch(FEED_URL,{cache:"no-store"}).then(r=>r.json()).then(j=>{const arr=Array.isArray(j)?j:(j&&Array.isArray(j.items)?j.items:null);if(arr){feed=arr;store("ventr.feed",arr);if(j&&j.updated&&/^\d{4}-\d{2}-\d{2}$/.test(j.updated)){feedDate=j.updated;store("ventr.feedDate",j.updated)}if(view!=="add"&&view!=="friends"&&!$("ovl").firstChild)render()}}).catch(()=>{})}
+function loadFeed(){if(typeof fetch!=="function")return;const request=FEED_URL?fetch(FEED_URL,{cache:"no-store"}).then(r=>r.json()):window.VentrEventCatalog?window.VentrEventCatalog.load().then(items=>({items})):null;if(!request)return;request.then(j=>{const arr=Array.isArray(j)?j:(j&&Array.isArray(j.items)?j.items:null);if(arr){feed=arr;store("ventr.feed",arr);if(j&&j.updated&&/^\d{4}-\d{2}-\d{2}$/.test(j.updated)){feedDate=j.updated;store("ventr.feedDate",j.updated)}if(view!=="add"&&view!=="friends"&&!$("ovl").firstChild)render()}}).catch(()=>{})}
 /* ---- nearby scan (OpenStreetMap + optional Ticketmaster) ---- */
 const SCAN_MS=window.__scanMs||30000,withT=(p,ms)=>Promise.race([p,new Promise((_,rj)=>setTimeout(()=>rj(new Error("timeout")),ms))]);
 const slug=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]/g,""),rc2=v=>Math.round(v*100)/100;
