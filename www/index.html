@@ -99,6 +99,7 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);b
 .ex .exh{display:flex;justify-content:space-between;font-size:17px;margin-bottom:6px}
 .xpb{height:8px;margin:2px 0 6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#locb{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.header-settings{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:7px}.header-settings i{display:flex}.top .brand{flex-shrink:0}
 </style>
 
 <style id="ventr-refined-design">
@@ -144,8 +145,8 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.
 </head>
 <body class="setup-lock">
 <div class="wrap">
-<div class="top"><div class="brand"><img src="data:image/png;base64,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" alt="" width="46" height="46"><h1>Ventr</h1></div><button class="chip" id="locb" onclick="openLoc()"> …</button></div>
-<div class="sb" id="sbox"><span></span><input id="q" type="search" placeholder="Search events, food, places" oninput="onQ(this.value)"></div>
+<div class="top"><div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAARSUlEQVR42u2dX2wbx53HvzO7s7sUJUrUPysRLcdCZMm2gtqOIjjNOYfAjs9I0hpJUPShBzRpkQJF7iE4oMDdQ3APfTng7nB5KQ7ItS+H9iEJYiBOzwjaOL6e0dRh08hGJdmy0jim5ViJ/lCiRJO7s7tzD0OtKEqiyaVEUrkdGIEjU8vZD3/7md/8ZnZJlhduIGjb32iAIAAdgA5aADoAHYAOWgA6AB20AHQAOgAdtAB0ADpo5TZ1qw8otuIg5OvSjW0BLQBCoAKUgAAQvs6WgLiwKr5Odd/vvtJzV8CRJ1U/oAVAKTQBx8IcgGVnEgAU18/BHBpVHgGI36gkgJhzfu/73QE0Kn0ANLQRKC444FaOu3LQgkATME0kF0lc0CXG0pV0yuRK0kKr8k0Bq/zTEwRs3vnQ0q7rzPHdhzSuch4mblOzGGaIEOi+OrOloCl0E18tkriqT6tAcqHlk6lvALg21e7vgD944kNHTbrCJH4GauLCdNSk62o/e++b/jowEJsFcCR2M9oyncZZ2+xqFsM6OisUWkWgCZQ55/cyfG582XNupO/jiYMZHvZ9wGOD8ZCesc1mCiZg+4hoCgYgpGcAXBwd9tGHi6MAEGLpof6xpw5P7t2VmOf/rVn7WpWjAk71QQsKXVKmMH723lF5VrrKDWb5+sx4hodlNCl2lCiKgO3vs1fsKPTpgdjsxVGEWFqA+TiOK7SLo8MXR4ePDcZ/dPySpV2ft9CmPObC9OcQf6AFgWbiK0n59fNHL44O5/gKIoSffghoIZY+ErtpcqVV6fMdOwJOo9I3z68fid0MsbQrNN+ZnTwjGUCSten0aejw52t/ExbqwlwkcZ05knKIpYUgQhCfiQIRps2G+seiLQuK28EQFXB8BQ4RcBiiitsRbVkY6h8zbUZ8dUoA8oxCLH1xdPj180d15iySuAvTHzTqSxrMRkrVp2982SNjWfgNnPWjkGJHKVgFMw5BwRQ76h2w0qRKaAaz4tcO3/iyR9WnbaT8dY/6i5pFEgdwbqQPQJZrAiBEVHAyxGBWb0dS5rCVjDmePQD0diQNZvlTmXepCSDLNdNm8mQXSdzf1VauowWBamGOY9HhylOHJwdis9em2v84cSjLNV3lhIhyT4wQkeXascH4/a23bbOLodmvN/Lt0WybXfe33n6k//LKNVd2r4QgWa4ZzDo2GB+IzfZ2JE2uuFi0MKehrdykSPV1GhFD9NiY2rsrsXdX4vggbhyePDfSJ3H7C6KB2KzOHJGOUkX3PbLnZ0SKHVXDudzDRyB7iGWGJ3/OeVgTMYaIj1Dwl3Uorfgr4ZjcSS07k46a3Lsr8fKphMTtZSAl4haC6CrP88YW1IMERKPSl8bV3o6krvL1PVkV3doBXP5cXmEeYtvsUuxoo9LHECFgAq4PR/tM7wQsQNHQ1qZ0usLi2YVFEpe472+49Ub8+RI1ImMnxNJdLTOch1VEfM1T1l92tooI5+GulhlKrAwPe9eZh1K+VPZT4pYdNm323eG3n338ukTcLIYZolRhAo6A67t7vuvRBBACtgsTgI7OdnFSpPdnzNCzj19/6dQ502ZCkBJ7NNQ/FtIzqhOjYICLLWguBVOdWEjPDPWPFXyu8qM9Nhg/2PsBJZY3mEvKL5069+zj1zNmSKT3t4uTOjoB4cIUsCsp5lVY68i9q7Rqm/KYKfpmzd8eH7wC4D/fe0pXebU++Hsfyht1nzo8+XDmWu6nRy78InHo7MgpWTl46dS544NXMmaoXTypK50urJUBg2xxbyoh7iKro7NdPJkxQ8cHr3x3+O2y5gsOWdwKb6zawyGL+VN8SfnVgXdXKQMAfthz+bXv/VzG+CpldLrI5gdTnYD2ZoyrrJ99/PqxwXiWa8VYC6Kr/OOJg8mFFkGXOJIESsXrI4JA4UgKupRcaPl44qCu8gwPH+z94NWBdzf8hb3Ls6997+c/eOJDkyt5lLcSzpavGeZYG/YDpczNpBwzPPzJ1B7G0svOJIGyFdeXsuxMMpb+ZGpPhocpsQD87WN3ivxKc/tdSi3N2rcdlLE9i7NEzs1MrsjKTil5nqxfO2rSBa8863DBHTXpHdYVWoilC4xR0DJmyHW1lXkp2XIo2wW69MqOyLOHQ2cqtkfOGw6d8bxh2veulFJqMTRXUM+qAeiyKzuePXTmVG4P6Q2dOdIbpYzGU63Rrahn1QA01tuDlGGPSqbgudUs5C2nGSrP8PCNxk1X14hO87yBHQR6A3vgXvbwSpEci8RnZAkCxrEoS7jxa4dz828iAPzy40dr5Q1s506lsu1h2uzyhAFg2Zkkfs+WgMjNDpcnDG9sEIIYKr84OvzW8qM18ca2gs7Zg/Nw6fY4O3LK5IqtJRyfCRZ1kLW1hMmVsyOnCq4xXeX/9f6Tv0gcWu8NCmNbvYFt2BK2xh4a2ojbFG2ZHuofy1X1Nkn1ZO0/w8NfzHfv3ZWwnZSOzjJlLSg0E0nG0je+7CkoJHl/eSP+/NmRU0P9Y/c33AIQaQ0d16/YZpeGtu3zBrZ5k6PIrUmXs6okFzKWMeGjXiogljHhHcSTkhCEECHrR/LjvDg6/Eb8+Tfiz+fKvnZ0K2akNQNdaI97TMcBmVCnl8K2MlX+Mih1YdrKVMYMfTxxUH7QXiy/+PRfXng6IftgMCvE0rrK5bo75+Ht9sZ2gyYC9oo9Fn58elQqoghruRZuOcxFtsxl0NySMWPpDyf3SW9ghfLwwAghIAQeawHmrbsTt8nH0lR9RTRWdrSYXDly3/ixwTg2WXnxVgAe6muaXDgCIKuOlBVlAo70hpc+e5Qf6msSAkKAELz4TOLYYFz+0+p+na0osNQYtLQHhWFaS48MiOGBkfUzco/yi88kAGSdiOtqWTFvYY5ALSGoc0vGtjLlTbvl9eFRlhENQAjIblTTG1UAnbOHQVpVIwvgob6mgtqp1GiIpV94OiFBCIHphQ4X2dKn4wXlOq/G71HO+1CRsSMP9TX9+PRoQ3jJIK1V8Aaqc2sFgWLYhwEcuW+8gLWXErzwdIIQeFBmMg+WU8wrLNdtRtljLQQ6Qp8CMOzDVfBGlUDLC5PCEHTpW92NAAYfbJKDknzBi0//JZ8yIcg6kbvpptKKeYXlOgBFKMuLJqSmulpmKAyve18D0Kv2kLnE6e62kJryEgCZEhRAEQILZmRlOq6UVa4rTjm/vqE6sep4A1W7K8uzxzImAPdk127JuggUzx4OskVBEAdZR02aXPnl+b8+Nhh/ZEDck7L0RiP6q+ON6oF2wVVEKAxbmRLgHMknuhpDaqqIRj172EhtXswTZGXH5Rfz3UP9Yw/1NWWdSBHKBd5wwatDQK1SQK9stCDGxMj8//7r+4tEuILQE7t3tXUf2JC1tEdDeGkZE23oFEXKdZggwOUJYyA2C9xbGiveeLBq3kA1b+gkUBrRv/J/tiAuYL9/6/bc7XHp6PVtJvOg62q2MrV5MY86yNrKFOfh92/dPnPlc0lZFM28+1o+qbI3qgmaSHvIbVpEUADyvxuylrz+eI1ML3Qwlt5kOr467Z6ab5Of35sfXZDmKeINI2RSGCoiW7EQXH8RDbgUutymdbznPgCC5HZ/FbCWlOduj4/PXcotBWxSzPPKdfJlRFDA/t2VO/Igmw2DMt+g0Ldo+1ndgQYBkfY41J8t+Kd81oSAZ268f+s2gPOJOxkzZCtTFmYAmhfUAqAWZmS57nzijvfJTWdG/zy5tJlAWvTUijdINc+9mqA3sMdmrM9c+VxGqCCutMeyM0nX3l9FweS0e3qhw7s4ZBufu7Sh+ue/GNdppvreQNWfblBojw1Zv/nRBcD2IlRqwVGTBVM4AUdOu+UL1h/KGxgl7j9PLgFoiJjV90b1QRezhwcIa+8wPJ+4szDXIOhSXjEvV64TdGlhrkF6Y31786MLXt2OZ26Mz12Sb1p9b1Qf9D3ssUktw03a7QU787xyXdJuL/BGXsslIdJFRFBvu3uVvYFaPBjFVWAUsceGzbPHCqDVct2G3shn/bsrd6SLjvfcJ7e7KzCq7I2agIaAKG6PDX2yMNfgFfO8ct3CXINMToq06cyodJHnDbGdi7D1A3rNDSYl2gPAhbGY3JkHUIDKct2FsVgJ75ebHG3pbTI7IaL92eN84g7nYbkzT+6u4zy82TBYoHgAtfVGrUCv2uOJg1Ol/gpx0ykhbxKW5bp0Smw+DBY2+Ua18katQOfsYZtdeqM4sbu7RIFIUSw7k3J33T29QQQlgp7Y3X1id7feKGroDQCkRs/4FxT6HC5ayqcURjol/nSn708ffHGz7W5xcP/yHVulFIDtuj95S10f0UTQ4z33RVpDvR3JqDpLAFWF1kBcZDXnwTYcq/i2XJ9NRY2atMc8PrVdl4Ac3T159Pv4Ktt+ecI4n7izoRPkdDzWOgdgeqFDkLkCvof6s1F1VmM3hVAA2DYEwG1Q16W0lt6oIeicPRS3w8UiAG4DQKcx+zeHnJPfULiNpN0uc2RvxBPEvTxhxB7NZdYSrszbouosU6ckXIsr+W+jMgBQ3I4aeqOG6kD+w4LsrMGtNbHGVAAgxBFCkYEJIGm3P9AYtrWE7brmMmF5QeK9Zn1jGlGNrGbtq+RBPTs16/CqQvLBGlQrFAW3wW1YXOH26m3Bu1usWMOQ6sTMZUJWXiP/FDGCPPhW3c6/8xztPVhDcTtAZ5iq23yzzdMQgFC09HJqVHmXOhZK2/oovUGppbgdrKbeQK0fApt7sAYAULIhZQIwFULRBpu/dX/4BHGs0sNSEIAS5G6bqM08pU5AF7OH1KtMGzSFL5iLMn0uKybzvOHU9kzVmr57MXswFb8Z6X7nzFUAB3q7Xn7xvBwwRcmHzvNG87beNrEDIrqYPSjxKI9/Nt1Ae8o77hpv6KjpSFgPoHP2cF0t3x5MI7YpAJx+bv8/f/smAEdNMrVsb2z3bZo7Io9e02bJbxw6Y9/VbQ5VJ540vHb6uf2yMFTK846lN9QGU3E72sXJejjBenj0vKDQ1tjDFe+cuers+fvF8HcAnH3FPNDb9c6Zq6//Kvz6r8INEVKmN7Sae6NOQK+xBwFsDgAKWd1cIO2BHeuNOgGdu3GcoZlSSwANzQTA4sxnzem3APzD2T3ydeOfTY9/Np1OCXavXImp1bi9e+dFdP6N40wjMtNoTr91oLdL8v32a7rU9IHergtjMa3hnrtFPW+wevBGzfPoQnvMup9TzU2nyMvfT4NGNOMuEHnpJyn5mpOHbwPd75y5+syjkZ3ljfqJ6DX2YCq4DW4JK4t0SgB47dUmAC+/mnrm0dsA0qliDw+qQ2+gnr7wZtUe8sIPRwi3xCs/XTrQ29UfPSlZ//t/NEh7FMs96s8bdQW6cOby6z90v/LTJQD/9nePSe7/9I975Xj4zpmrv/5Dt7T5jvBGXYHOPXZC2gOAnLCcfm7/bX7pWup/0inRacyefm6/HCqfODhlb1TI87yx3Y+F2KkzQ6/uIddcXFdzLcot0WzsAbCYvSknhOEVY1h3Bd/oyxbqZD2lrtWRbw8A3BJMI7GGIVlHldGbTgn5Z0PKpF69UUfp3Yo9bGkPh84wVeeWGJ9/21W0EsNSVXN10XrzBurwa/a8h9YQ4jQbeyLGHuKU/MUuK/nGdj9O5msAmgg4LcrDFIYSshuVvljDUIlhyVRQzaUwWpSH680b9aYOqWlbgaFaPZZ2fUE5v2g1qaWZg2oupZZq7aPKFnyH2Nc761gjkHnnUlb9XKZ6pTTX1Qz7gQq/0er/HWgABMzCTO6rEUtojYr8fiVep6dTt6DlHUGl30Us4NR258YOc3RBtlfmd8CRuj2ZegZd1+B2fB79dW0B6AB0ADpoAegAdAA6QBCADkAHLQAdgA5ABy0AHYAOWgA6AB2ADloAOgAdtAB0nbb/A5dK8eAxSk2TAAAAAElFTkSuQmCC" alt="" width="46" height="46"><h1>Ventr</h1></div><button class="chip" id="locb" onclick="openLoc()"> …</button><button class="chip header-settings" onclick="openSettings()" aria-label="Settings" title="Settings"><i data-icon="settings"></i></button></div>
+<div class="sb" id="sbox"><span></span><input id="q" type="search" placeholder="Search events and places" oninput="onQ(this.value)"></div>
 <div id="main"></div>
 </div>
 <nav>
@@ -160,6 +161,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.
 <script src="global-events.js"></script>
 <script>
 const glyph=(name)=>{const paths={
+settings:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--card)"/><circle cx="15" cy="17" r="2.5" fill="var(--card)"/>',
 home:'<path d="m3 10 9-7 9 7v10H6V10"/><path d="M10 20v-7h4v7"/>',
 compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-3 6-5 2 3-6z"/>',
 explore:'<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -312,6 +314,7 @@ if(!colls.some(c=>c.id===active))active=colls[0].id;
 let lastLocationFix=0;
 let skipped=[],hist=[],view="home",openId=null,cat="All",wh="all",sortBy="you",Q="",busy=false,undone=null,base=HOME,locMsg="Using Palm Beach Gardens",tracking=false,live=false,acc=null,watchId=null,lastR=0,newLL=null;
 const FEED_URL=window.VENTR_FEED||"";let feed=load("ventr.feed",[]),feedDate=load("ventr.feedDate","");
+let customDateFrom="",customDateTo="",listingSearch=0,listingMatches=[];
 function all(){const m=new Map();D.concat(feed,pins,scan.items).forEach(e=>m.set(e.i,e));return Array.from(m.values()).filter(e=>!e.gone).concat(custom)}
 const hap=s=>{try{const H=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(H)H.impact({style:s||"LIGHT"})}catch(e){}};
 const saveC=()=>{store("ventr.colls",colls);store("ventr.active",active);if(S.rem)resched()};
@@ -330,7 +333,29 @@ if(!e.w)return{any:1};
 for(const r of e.w){const s=iso(r[0]),en=iso(r[1]||r[0]),ed=hm(en,e.te);if(ed>=n)return{s:s<T?T:s,e:en,sd:hm(s,e.ts||"00:00"),ed}}
 return null}
 function hav(a,b){const R=3958.8,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r;const h=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
-function enr(){const n=now();return all().map(e=>{const x=Object.assign({},e,{occ:nextOcc(e,n)});const ll=e.ll||e.cl;if(ll){x.mi=hav(base,ll);x.min=Math.round(x.mi*1.7+3)}return x}).filter(x=>x.occ)}
+function discoveryName(s){return String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9\p{L}]/gu,"")}
+function dedupeDiscovery(rows){
+ const out=[],groups=new Map();
+ const rank=x=>(inAny(x.i)?20:0)+(x.ll?4:0)+(x.ts||x.utcStart?2:0)+(x.o?1:0);
+ const dateKey=x=>x.occ&&!x.occ.any?ymd(x.occ.s):"";
+ for(const x of rows){
+  const name=discoveryName(x.n);if(!name){out.push(x);continue}
+  const indexes=groups.get(name)||[];
+  const match=indexes.find(i=>{
+   const y=out[i];
+   if(dateKey(x)!==dateKey(y))return false;
+   if(x.ts&&y.ts&&x.ts!==y.ts)return false;
+   if(x.utcStart&&y.utcStart&&x.utcStart!==y.utcStart)return false;
+   if(x.ll&&y.ll)return hav(x.ll,y.ll)<.15;
+   const a=discoveryName(x.a),b=discoveryName(y.a);
+   return !!a&&a!=="nearby"&&a===b;
+  });
+  if(match===undefined){indexes.push(out.length);groups.set(name,indexes);out.push(x)}
+  else if(rank(x)>rank(out[match]))out[match]=x;
+ }
+ return out;
+}
+function enr(){const n=now();return dedupeDiscovery(all().map(e=>{const x=Object.assign({},e,{occ:nextOcc(e,n)});const ll=e.ll||e.cl;if(ll){x.mi=hav(base,ll);x.min=Math.round(x.mi*1.7+3)}return x}).filter(x=>x.occ))}
 function savedRows(){return all().map(e=>({...e,occ:nextOcc(e,now())||{any:1},t:nextOcc(e,now())?e.t:"Past event"}))}
 function whenTxt(x){const o=x.occ,n=now(),T=sod(n);
 if(x.zone&&x.utcStart&&!o.any){try{
@@ -353,9 +378,20 @@ function pass(x){const q=Q.toLowerCase(),o=x.occ,T=sod(now());
 if(cat!=="All"&&x.c!==cat)return false;
 if(q&&!(x.n+" "+x.a+" "+x.o+" "+x.c+(x.c==="Outdoors"?" trails hiking nature ":"")).toLowerCase().includes(q))return false;
 if(wh!=="all"){if(o.any)return false;if(wh==="weekend"){const r=wkRange(T);if(o.e<r[0]||o.s>r[1])return false}else if(o.s>(wh==="today"?T:addD(T,wh==="week"?7:31)))return false}
+if(customDateFrom&&!matchesCustomDates(x,customDateFrom,customDateTo))return false;
 if(S.free&&!x.f)return false;
 if(S.hideDone&&done_(x.i))return false;
 return inRange(x)}
+function matchesCustomDates(x,from,to){
+ if(!from)return true;
+ if(x.k){
+  const first=iso(from),last=iso(to||from),today=sod(now());
+  let d=first<today?today:first;
+  for(let i=0;i<=366&&d<=last;i++,d=addD(d,1))if(occursOn(x,d,now()))return true;
+  return false;
+ }
+ return Array.isArray(x.w)&&x.w.some(r=>Array.isArray(r)&&r[0]<=(to||from)&&(r[1]||r[0])>=from);
+}
 const soon=(a,b)=>(a.occ.any?9e15:a.occ.sd.getTime())-(b.occ.any?9e15:b.occ.sd.getTime());
 function list(){const l=enr().filter(pass);if(sortBy==="you")return forYou(l);return l.sort(sortBy==="near"?(a,b)=>(a.mi==null?1e9:a.mi)-(b.mi==null?1e9:b.mi):soon)}
 const inAny=id=>colls.some(c=>c.ids.includes(id));
@@ -485,7 +521,7 @@ items.forEach(x=>{if(seen[x.i])return;seen[x.i]=1;const sl=slug(x.n);if(have.som
 scan={c:c,t:Date.now(),items:out.filter(x=>x.src==="wd").slice(0,100).concat(out.filter(x=>x.src!=="wd").slice(0,500))};store("ventr.scan",scan);
 scanSt.msg="Found "+scan.items.length+" places and events near you"+(errs?" (one source failed)":"");reverse(c);
 if(!$("ovl").firstChild&&!drag&&!busy){if(view==="swipe")sync();else if(view!=="add"&&view!=="friends")render()}refreshScanUI()}
-function refreshScanUI(){const m=$("scm");if(m)m.textContent=scanSt.msg;const b=$("scb");if(b)b.textContent=scanSt.busy?"Scanning…":"Scan here"}
+function refreshScanUI(){const m=$("scm");if(m)m.textContent=scanSt.msg;const b=$("scb");if(b)b.textContent=scanSt.busy?"Refreshing…":"Refresh nearby listings"}
 function reverse(c){if(typeof fetch!=="function")return;try{fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat="+c[0]+"&lon="+c[1]).then(r=>r.json()).then(j=>{if(hav(c,base)>.5)return;const a=j&&j.address||{};placeName=a.city||a.town||a.village||a.county||"";updLoc()}).catch(()=>{})}catch(e){}}
 function scanHTML(){return`<div class="rc hero"><div class="hero-kicker">LOCAL DISCOVERY</div><div class="hero-title">Find your next stop</div><div class="mut" id="scm">${esc(scanSt.msg||(scan.items.length?scan.items.length+" places and events from your last search":"Explore parks, markets, museums and events near "+(live?"you":"this area")+"."))}</div><div class="ra"><button class="btn pri" id="scb" onclick="scanNearby(true)">Search nearby</button><button class="btn" onclick="openSettings()">Settings</button></div></div>`}
 
@@ -579,9 +615,9 @@ function rangeLbl(){return S.mode==="time"?(S.maxMin>=95?"Any distance (up to 10
 function setRange(v){if(S.mode==="time")S.maxMin=v;else S.maxMi=v;saveS();render();if($("rng")){$("rng").value=v;$("ml").textContent=rangeLbl()}}
 function rbar(inSheet){const o=S.mode==="time"?[15,30,45,60,95]:[5,10,25,50,65],cur=S.mode==="time"?S.maxMin:S.maxMi;
 return`<div class="chips"><span class="rl"> ${rangeLbl()}</span>${o.map(v=>`<button class="chip ${v===cur?"on":""}" onclick="setRange(${v});${inSheet?"openFilters()":""}">${v>=(S.mode==="time"?95:65)?"Any":S.mode==="time"?v+" min":S.unit==="km"?Math.round(v*1.609)+" km":v+" mi"}</button>`).join("")}</div>`}
-function fbtn(){const n=(wh!=="all")+(sortBy!=="you")+S.free+S.hideDone;return`<button class="chip ${n?"on":""}" onclick="openFilters()">︎ Filters${n?" · "+n:""}</button>`}
-function sumLine(){const a=[];if(S.mode==="time"?S.maxMin<95:S.maxMi<65)a.push(rangeLbl());if(wh!=="all")a.push({today:"Today",weekend:"Weekend",week:"This week",month:"Next 30 days"}[wh]);if(S.free)a.push("Free only");if(S.hideDone)a.push("Not visited");return a.length?`<div class="sum">Showing: ${a.join(" · ")}<button class="lk" onclick="clearF()">Clear</button></div>`:""}
-function clearF(){wh="all";S.maxMin=95;S.maxMi=65;S.free=false;S.hideDone=false;saveS();render()}
+function fbtn(){const n=(wh!=="all")+!!customDateFrom+(sortBy!=="you")+S.free+S.hideDone;return`<button class="chip ${n?"on":""}" onclick="openFilters()">︎ Filters${n?" · "+n:""}</button>`}
+function sumLine(){const a=[];if(S.mode==="time"?S.maxMin<95:S.maxMi<65)a.push(rangeLbl());if(wh!=="all")a.push({today:"Today",weekend:"Weekend",week:"This week",month:"Next 30 days"}[wh]);if(customDateFrom)a.push(customDateFrom+(customDateTo!==customDateFrom?" – "+customDateTo:""));if(S.free)a.push("Free only");if(S.hideDone)a.push("Not visited");return a.length?`<div class="sum">Showing: ${a.join(" · ")}<button class="lk" onclick="clearF()">Clear</button></div>`:""}
+function clearF(){wh="all";customDateFrom="";customDateTo="";S.maxMin=95;S.maxMi=65;S.free=false;S.hideDone=false;saveS();render()}
 function bar(){return`<div class="chips category-chips">${fbtn()}${["All"].concat(Object.keys(CATS)).map(c=>`<button class="chip ${c===cat?"on":""}" onclick="selectCategory('${c}',this)">${c==="All"?"All":CATS[c]+" "+categoryLabel(c)}</button>`).join("")}</div>`+sumLine()}
 function meter(x){return x.mi==null?"":`<div class="dm"><i style="width:${Math.min(100,Math.round(x.mi/60*100))}%"></i></div>`}
 
@@ -613,7 +649,7 @@ return `<div class="row place-row" style="${sty(x.c)}">${photoHtml(x)}<div class
 
 function vHome(){const e=enr(),map={};e.forEach(x=>{map[x.i]=1});
 const up=e.filter(x=>!x.occ.any&&inRange(x)).sort(soon).slice(0,5),cnt=e.filter(inRange).length;
-let h=scanHTML()+catRow()+staleHTML();
+let h=catRow()+staleHTML();
 h+=`<div class="mut" style="margin:0 2px 4px">${cnt} places in range · ${rangeLbl()}<button class="lk" onclick="openFilters()">Change</button></div>`;
 h+=exHTML()+pickHTML()+`<div class="hd">Collections<small>${colls.length}</small></div><div class="grid"><button class="fc new" onclick="openNew()"><span>＋</span>New collection</button>`;
 colls.forEach((c,i)=>{const p=PAL[i%PAL.length],n=c.ids.filter(id=>map[id]).length;h+=`<button class="fc" style="--g1:${p[0]};--g2:${p[1]}" onclick="go('coll','${c.id}')"><span>▤</span><div><b>${esc(c.n)}</b><br><i>${n} item${n===1?"":"s"}</i></div></button>`});
@@ -622,7 +658,7 @@ h+=up.length?up.map(x=>rowH(x)).join(""):`<div class="empty s">Nothing coming up
  return h}
 const DATA_DATE="2026-12-21";
 const dataDate=()=>feedDate&&feedDate>DATA_DATE?feedDate:DATA_DATE;
-function staleHTML(){const d=Math.floor((now()-iso(dataDate()))/864e5);return d>30?`<div class="warn"> The built-in listings were last updated ${fd(iso(dataDate()))}, ${iso(dataDate()).getFullYear()}, so some events may have changed. Tap “Scan here” for fresh places.</div>`:""}
+function staleHTML(){const d=Math.floor((now()-iso(dataDate()))/864e5);return d>30?`<div class="warn"> The built-in listings were last updated ${fd(iso(dataDate()))}, ${iso(dataDate()).getFullYear()}, so some events may have changed. Use Refresh nearby listings in the location menu for fresh places.</div>`:""}
 function catRow(){return`<div class="cats">${Object.keys(CATS).map(c=>`<button class="cat" onclick="selectCategory('${c}',this,true)"><span style="background:${COL[c][0]};color:${COL[c][1]}">${CATS[c]}</span>${categoryLabel(c)}</button>`).join("")}</div>`}
 function vColl(){const c=colls.find(k=>k.id===openId);if(!c)return vHome();const l=savedRows().filter(x=>c.ids.includes(x.i)).sort(soon);
 return`<div class="ra" style="margin:0 0 6px"><button class="btn" onclick="go('home')">‹ Back</button><button class="btn" onclick="share('${c.id}')">Share</button>${colls.length>1?`<button class="btn" onclick="delColl('${c.id}')">Delete</button>`:""}</div><div class="hd">▤ ${esc(c.n)}<small>${l.length}</small></div>`+(l.length?l.map(x=>rowH(x,c.id)).join(""):`<div class="empty s">Nothing here yet. Save things from Discover or Explore.</div>`)}
@@ -630,10 +666,11 @@ function vExplore(){const l=list();let h=`<div class="ra"><button class="btn" on
 h+=`<div class="mut" style="margin:0 2px 4px">${l.length} match${l.length===1?"":"es"}${sortBy==="you"?" · sorted for you":""}</div>`;let g="";l.forEach(x=>{if(sortBy==="soon"){const b=bucket(x);if(b!==g){g=b;h+=`<div class="gh">${b}</div>`}}h+=rowH(x)});return h}
 
 function vAdd(){return `<div class="row" style="--g2:var(--acc);display:block">
-<h3>Add a place or event</h3><p class="mut">This saves to this device. Public publishing is not connected yet.</p>
+<h3>Add a place or event</h3><p class="mut">Private to this device. This listing won’t appear for other Ventr users. You can choose to share its details with a friend after saving.</p>
 <label for="fn">Name</label><input type="text" id="fn" maxlength="120" placeholder="Event or place name">
 <label for="fc">Category</label><select id="fc">${Object.keys(CATS).map(c=>`<option value="${c}">${categoryLabel(c)}</option>`).join("")}</select>
-<label for="fa">Location</label><input type="text" id="fa" maxlength="240" placeholder="Venue, city, country">
+<label for="fa">Venue or address</label><div class="ra"><input type="text" id="fa" maxlength="240" placeholder="Venue, city, country" oninput="clearListingLocation()"><button class="btn" onclick="searchListingLocation()">Find location</button></div>
+<div id="listing-locations" aria-live="polite" class="mut"></div>
 <label for="fd">Event date (optional for places)</label><input type="date" id="fd">
 <label for="ft">Start time (optional)</label><input type="time" id="ft">
 <label for="fe">End time (optional)</label><input type="time" id="fe">
@@ -644,7 +681,24 @@ function vAdd(){return `<div class="row" style="--g2:var(--acc);display:block">
 <div class="ra"><button class="btn" onclick="useLL()" id="llb">Attach my current location</button></div>
 <div class="mut">Only attach your location if you are at the venue.</div>
 <div class="ra"><button class="btn pri" onclick="addS()">Save on this device</button><span id="err" class="mut" role="status"></span></div></div>`}
-function useLL(){const b=$("llb"),msg=$("err");if(!navigator.geolocation){msg.textContent="Location is unavailable on this device.";return}b.disabled=true;b.textContent="Getting location…";navigator.geolocation.getCurrentPosition(p=>{newLL=[p.coords.latitude,p.coords.longitude];if(b.isConnected){b.textContent="Location attached";b.disabled=false;msg.textContent=""}},()=>{if(b.isConnected){b.disabled=false;b.textContent="Attach my current location";msg.textContent="Couldn’t get your location. You can still save with an address."}},{timeout:15000,maximumAge:30000})}
+function clearListingLocation(){newLL=null;listingMatches=[];listingSearch++;const box=$("listing-locations");if(box)box.textContent="";const b=$("llb");if(b){b.disabled=false;b.textContent="Attach my current location"}}
+async function searchListingLocation(){
+ const input=$("fa"),box=$("listing-locations"),q=input.value.trim(),ticket=++listingSearch;
+ if(q.length<2){box.textContent="Enter a venue or address first.";return}
+ box.textContent="Finding locations…";
+ try{
+  const matches=await window.findVentrLocations(q,true);
+  if(ticket!==listingSearch||!box.isConnected||input.value.trim()!==q)return;
+  listingMatches=matches;
+  box.innerHTML=matches.length?matches.map((a,i)=>'<button class="li" onclick="pickListingLocation('+i+')">'+esc(a.label)+'</button>').join(""):"No matches. Try the full address and city.";
+ }catch(e){if(ticket===listingSearch&&box.isConnected)box.textContent="Location search couldn’t connect. Try again or save with the typed address."}
+}
+function pickListingLocation(i){
+ const a=listingMatches[i];if(!a)return;
+ $("fa").value=a.label;newLL=[a.lat,a.lon];listingSearch++;listingMatches=[];
+ $("listing-locations").textContent="Location matched.";
+}
+function useLL(){const b=$("llb"),msg=$("err");if(!navigator.geolocation){msg.textContent="Location is unavailable on this device.";return}b.disabled=true;b.textContent="Getting location…";navigator.geolocation.getCurrentPosition(p=>{if(b.isConnected){newLL=[p.coords.latitude,p.coords.longitude];b.textContent="Location attached";b.disabled=false;msg.textContent=""}},()=>{if(b.isConnected){b.disabled=false;b.textContent="Attach my current location";msg.textContent="Couldn’t get your location. You can still save with an address."}},{timeout:15000,maximumAge:30000})}
 function addS(){
  const v=id=>$(id)?.value.trim()||"",error=t=>{$("err").textContent=t};
  if(!v("fn"))return error("Enter a name first.");
@@ -707,7 +761,7 @@ function showPlaceMap(id){const x=all().find(v=>v.i===id),box=$("inline-map");if
 function openDetail(id){const x=enr().find(e=>e.i===id)||all().find(e=>e.i===id);if(!x)return;const ci=checks.some(k=>k.i===id&&k.d===ymd(sod(now()))&&k.v),photo=photoFor(x);
 sheet(`<div class="detail-photo">${photoHtml(x,"detail-image")}</div><div class="detail-head"><div class="wh2">${esc(categoryLabel(x.c))}</div><h3>${esc(x.n)}${priceBadge(x)}</h3><div class="mut">${esc(x.a)}</div></div>
 ${hoursLine(x)}${x.occ?`<div class="mut">${wTxt(x)}</div>`:""}${x.p?`<div class="bt">${esc(x.p)}</div>`:""}<p>${esc(eventDescription(x))}</p>
-<div class="ra"><button class="btn pri" onclick="openSave('${id}')">${inAny(id)?"Saved":"Save"}</button><button class="btn" onclick="checkIn('${id}')">${ci?"Checked in":"Check in"}</button>${x.ll?`<button class="btn" onclick="showPlaceMap('${id}')">Show map</button>`:""}</div>
+<div class="ra"><button class="btn pri" onclick="openSave('${id}')">${inAny(id)?"Saved":"Save"}</button><button class="btn" onclick="checkIn('${id}')">${ci?"Checked in":"Check in"}</button>${x.ll?`<button class="btn" onclick="showPlaceMap('${id}')">Show map</button>`:""}${custom.some(e=>e.i===id)?`<button class="btn" onclick="shareOne('${id}')">Share with a friend</button>`:""}</div>
 <div class="mut" id="cim">${esc(ciMsg)}</div><div id="inline-map"></div>
 <div class="ra"><button class="btn" onclick="chooseDirections('${id}')">Directions</button><button class="btn" onclick="photoForm('${id}')">${photo&&!photo.shared?"Replace photo":"Add a photo"}</button>${photo&&!photo.shared?`<button class="btn" onclick="removePhoto('${id}')">Remove photo</button>`:""}<button class="btn" onclick="openMore('${id}')">More actions</button></div>${reviewUI(x)}`);ciMsg="";
 }
@@ -717,7 +771,7 @@ function openMore(id){const x=all().find(v=>v.i===id);if(!x)return;const cu=calU
 }
 
 function toggleDone(id){const was=done_(id);done=was?done.filter(x=>x!==id):done.concat(id);if(!was){const it=enr().find(e=>e.i===id);if(it)learn(it,1,.4);}store("ventr.done",done);openDetail(id);render()}
-function shareOne(id){const x=enr().find(e=>e.i===id);if(!x)return;const t=[x.n,whenTxt(x),x.a,x.o,x.u].filter(Boolean).join(" — ");if(navigator.share){navigator.share({title:x.n,text:t}).catch(()=>{})}else shareBox(t)}
+function shareOne(id){const x=enr().find(e=>e.i===id)||all().find(e=>e.i===id);if(!x)return;const t=[x.n,x.occ?whenTxt(x):x.w?.[0]?.[0],x.a,x.o,x.u].filter(Boolean).join(" — ");if(navigator.share){navigator.share({title:x.n,text:t}).catch(()=>{})}else shareBox(t)}
 function openSave(id){const pick=id===null;
 sheet(`<h3>${pick?"Save swipes to":"Save to"}</h3>`+colls.map(c=>`<button class="li" onclick="${pick?`setActive('${c.id}')`:`toggleIn('${c.id}','${id}')`}"><span style="font-size:24px">▤</span><b style="flex:1">${esc(c.n)}</b>${pick?(c.id===active?"✓":""):(c.ids.includes(id)?"✓":"")}</button>`).join("")+`<div class="ra"><input type="text" id="nn" placeholder="New collection name" style="flex:1"><button class="btn pri" onclick="mkColl('${id||""}')">Create</button></div>`)}
 function setActive(k){active=k;saveC();closeS();render()}
@@ -732,16 +786,26 @@ if(navigator.share){navigator.share({title:c.n,text:t}).catch(()=>{})}else if(na
 function shareBox(t){sheet(`<h3>Copy this</h3><textarea rows="8" readonly onfocus="this.select()">${esc(t)}</textarea>`)}
 /* filters & range */
 function sliderHTML(){const t=S.mode==="time";return`<input type="range" id="rng" min="${t?10:5}" max="${t?95:65}" step="5" value="${t?S.maxMin:S.maxMi}" oninput="setRange(+this.value)">`}
+function applyCustomDates(){
+ const from=$("date-from").value,to=$("date-to").value||from,msg=$("date-error");
+ if(!from){msg.textContent="Choose a start date.";return}
+ if(to<from){msg.textContent="The end date must be on or after the start date.";return}
+ if((iso(to)-iso(from))/86400000>366){msg.textContent="Choose a range of up to one year.";return}
+ customDateFrom=from;customDateTo=to;wh="all";openFilters();render();
+}
+function clearCustomDates(){customDateFrom="";customDateTo="";openFilters();render()}
 function openFilters(){
 const chip=(on,fn,l)=>`<button class="chip ${on?"on":""}" onclick="${fn}">${l}</button>`;
-sheet(`<h3>Filters</h3><label>When</label><div class="chips">${[["all","Anytime"],["today","Today"],["weekend","Weekend"],["week","This week"],["month","Next 30 days"]].map(k=>chip(wh===k[0],`wh='${k[0]}';openFilters();render()`,k[1])).join("")}</div>
+sheet(`<h3>Filters</h3><label>When</label><div class="chips">${[["all","Anytime"],["today","Today"],["weekend","Weekend"],["week","This week"],["month","Next 30 days"]].map(k=>chip(!customDateFrom&&wh===k[0],`wh='${k[0]}';customDateFrom='';customDateTo='';openFilters();render()`,k[1])).join("")}</div>
+<label for="date-from">Specific date or range</label><div class="ra"><input type="date" id="date-from" value="${customDateFrom}"><input type="date" id="date-to" value="${customDateTo}" aria-label="End date (optional)"></div>
+<div class="ra"><button class="btn" onclick="applyCustomDates()">Apply dates</button>${customDateFrom?'<button class="btn" onclick="clearCustomDates()">Clear dates</button>':""}</div><div class="mut" id="date-error" role="status">Choose the same day or leave the end blank for one day.</div>
 <label>Sort by</label><div class="chips">${chip(sortBy==="you","sortBy='you';openFilters();render()","For you")}${chip(sortBy==="soon","sortBy='soon';openFilters();render()","Soonest")}${chip(sortBy==="near","sortBy='near';openFilters();render()","Nearest")}</div>
 <label>How far will you go?</label><div class="chips">${chip(S.mode==="time","S.mode='time';saveS();openFilters();render()","Drive time")}${chip(S.mode==="dist","S.mode='dist';saveS();openFilters();render()","Distance")}${chip(S.unit==="mi","S.unit='mi';saveS();openFilters();render()","Miles")}${chip(S.unit==="km","S.unit='km';saveS();openFilters();render()","Kilometers")}</div>
 <div id="ml" style="font-weight:700;margin:4px 0">${rangeLbl()}</div>${sliderHTML()}
-${rbar(true)}<div class="mut" id="rcnt">${enr().filter(inRange).length} places in range</div>
+<div class="mut" id="rcnt">${enr().filter(inRange).length} places in range</div>
 <div class="chips" style="margin-top:8px">${chip(S.free,"S.free=!S.free;saveS();openFilters();render()","Free only")}${chip(S.hideDone,"S.hideDone=!S.hideDone;saveS();openFilters();render()","Hide places I’ve been")}</div>
 <label>Your location</label>${locBlock()}
-<div class="ra" style="margin-top:14px"><button class="btn" onclick="wh='all';sortBy='you';cat='All';S.maxMin=95;S.maxMi=65;S.free=false;S.hideDone=false;saveS();openFilters();render()">Reset</button><button class="btn pri" onclick="closeS()">Done</button></div>`)}
+<div class="ra" style="margin-top:14px"><button class="btn" onclick="wh='all';customDateFrom='';customDateTo='';sortBy='you';cat='All';S.maxMin=95;S.maxMi=65;S.free=false;S.hideDone=false;saveS();openFilters();render()">Reset</button><button class="btn pri" onclick="closeS()">Done</button></div>`)}
 /* location */
 function updLoc(){const b=$("locb");if(b)b.textContent=live?" Live"+(placeName?" · "+placeName:acc?" ±"+acc+" m":""):(base===HOME?" Palm Beach Gardens":" "+(placeName||"Your location"))}
 const AREAS={"Palm Beach Gardens":null,"Miami":[25.7617,-80.1918],"Orlando":[28.5383,-81.3792],"Tampa":[27.9506,-82.4572],"Atlanta":[33.749,-84.388],"New York":[40.7128,-74.006],"Chicago":[41.8781,-87.6298],"Austin":[30.2672,-97.7431],"Los Angeles":[34.0522,-118.2437],"San Francisco":[37.7749,-122.4194]};

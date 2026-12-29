@@ -6,13 +6,15 @@
  const icons={...CATS};Object.keys(CATS).forEach(k=>delete CATS[k]);order.forEach(k=>CATS[k]=icons[k]);
  const specialty=/antique|vintage|thrift|record|vinyl|comic|collectib|hobby|game|art supply|art gallery|craft|pottery|specialty book|rare book|costume|museum|historic|lighthouse|sculpture|bookshop|bookstore/i;
  const nature=/trail|preserve|natural area|wetland|nature center|boardwalk|botanic|dune|mangrove|marsh|snorkel|paddl|forest|sanctuary|birdwatch|bird hide|skate park|climb|amphitheat/i;
+ const golfPath=/(?:golf[\s_-]*(?:(?:cart|car|buggy|course)[\s_-]*)?(?:path|trail|track)|(?:cart|buggy)[\s_-]*path)/i;
  function distinctive(x){
   if(!x||!x.n)return false;
+  if(golfPath.test(String(x.n).replace(/[-_]+/g," ")))return false;
   if(x.w||x.k)return true;
   const text=x.n+" "+(x.o||"");
   if(x.c==="Food"||x.c==="Coffee")return false;
   if(x.c==="Shops")return specialty.test(text)&&!(/grocery|supermarket|home goods|imported snacks/i.test(text));
-  if(x.c==="Outdoors"||x.c==="Trails")return nature.test(text)||/nature_reserve|garden|bird_hide|highway|path/i.test(x.o||"");
+  if(x.c==="Outdoors"||x.c==="Trails")return nature.test(text)||/nature_reserve|garden|bird_hide/i.test(x.o||"");
   if(x.c==="Sports"||x.c==="Wellness")return /climb|skate|paddle|archery|trampoline|adventure|workshop|class|guided|tournament/i.test(text);
   if(x.c==="Family")return /zoo|safari|aquarium|sanctuary|science|discovery|historic|museum|theme park|wildlife|village|experience/i.test(text);
   return order.includes(x.c);
@@ -52,7 +54,7 @@
   }
   const x=priorOsm(el);return x&&distinctive(x)?x:null;
  };
- scanHTML=function(){const count=scan.items.filter(distinctive).length;return '<div class="rc hero"><div class="hero-kicker">LOCAL DISCOVERY</div><div class="hero-title">Find the unusual</div><div class="mut" id="scm">'+esc(scanSt.msg||(count?count+" recent specialty listings":"Explore hidden gems, special events and distinctive places."))+'</div><div class="ra"><button class="btn pri" id="scb" onclick="scanNearby(true)">Search nearby</button><button class="btn" onclick="openLoc()">Change area</button><button class="btn" onclick="openSettings()">Settings</button></div></div>'};
+ scanHTML=function(){return ""};
  let areaResults=[],request=0,chosen=load("ventr.area",null);
  const oldUpd=updLoc;
  updLoc=function(){oldUpd();const b=$("locb");if(b&&chosen&&!live&&!tracking)b.textContent=" "+chosen.label};
@@ -68,16 +70,23 @@
  window.pickArea=function(i){const a=areaResults[i];if(!a)return;request++;closeS();applyArea(a,true)};
  locBlock=function(){return '<div class="chips"><button class="chip '+(tracking?"on":"")+'" onclick="toggleTrack()">'+(tracking?"Tracking on":"Track my location")+'</button><button class="chip" onclick="locOnce()">Use once</button></div>'+
  '<form class="area-search" onsubmit="searchArea(event)"><label for="area-query">City, neighborhood or ZIP code</label><div class="ra"><input id="area-query" placeholder="e.g. San Francisco or 94103" maxlength="100" required><button class="btn pri" type="submit">Search</button></div></form>'+
- '<div id="area-results" aria-live="polite"></div><div class="mut" id="lm">'+esc(locMsg)+'</div><div class="mut">Your search text is sent to OpenStreetMap to find matching areas.</div><button class="lk" onclick="resetLoc();closeS()">Return to Palm Beach Gardens</button>'};
+ '<div id="area-results" aria-live="polite"></div><div class="mut" id="lm">'+esc(locMsg)+'</div><div class="mut">Your search text is sent to OpenStreetMap to find matching areas.</div>'+
+ '<div class="ra"><button class="btn" id="scb" onclick="scanNearby(true)">Refresh nearby listings</button></div><div class="mut" id="scm" role="status">'+esc(scanSt.msg||"")+'</div>'};
+ window.findVentrLocations=async function(q,venues=false){
+  const params=new URLSearchParams({q,format:"jsonv2",limit:"6",addressdetails:"1"});
+  const r=await withT(fetch("https://nominatim.openstreetmap.org/search?"+params),SCAN_MS);
+  if(!r.ok)throw Error("Location search unavailable");
+  const data=await r.json();
+  return data.filter(v=>Number.isFinite(+v.lat)&&Number.isFinite(+v.lon)&&
+   (venues||/^(city|town|village|suburb|neighbourhood|quarter|borough|city_district|municipality|county|state|postcode|administrative)$/.test(v.addresstype||v.type||"")))
+   .map(v=>({lat:+v.lat,lon:+v.lon,label:venues?String(v.display_name||q):String(v.display_name||q).split(",").slice(0,3).join(", ")}));
+ };
  window.searchArea=async function(e){
   e.preventDefault();const q=$("area-query").value.trim(),box=$("area-results");if(q.length<2){box.textContent="Enter a city or ZIP code.";return}
   const ticket=++request;box.textContent="Searching areas…";
   try{
-   const params=new URLSearchParams({q,format:"jsonv2",limit:"6",addressdetails:"1"});
-   if(/^\d{5}(-\d{4})?$/.test(q))params.set("countrycodes","us");
-   const r=await withT(fetch("https://nominatim.openstreetmap.org/search?"+params),SCAN_MS);if(!r.ok)throw Error();
-   const data=await r.json();if(ticket!==request||$("area-results")!==box)return;
-   areaResults=data.filter(v=>Number.isFinite(+v.lat)&&Number.isFinite(+v.lon)&&/^(city|town|village|suburb|neighbourhood|quarter|borough|city_district|municipality|county|state|postcode|administrative)$/.test(v.addresstype||v.type||"")).map(v=>({lat:+v.lat,lon:+v.lon,label:String(v.display_name||q).split(",").slice(0,3).join(", ")}));
+   const matches=await window.findVentrLocations(q);if(ticket!==request||$("area-results")!==box)return;
+   areaResults=matches;
    box.innerHTML=areaResults.length?areaResults.map((a,i)=>'<button class="li" onclick="pickArea('+i+')">'+esc(a.label)+'</button>').join(""):"No matching areas. Try a city and state.";
   }catch(e){if(ticket===request)box.textContent="Area search couldn’t connect. Please try again."}
  };
