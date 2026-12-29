@@ -157,6 +157,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.
 </nav>
 <div id="ovl"></div>
 <script src="firebase-events.js"></script>
+<script src="global-events.js"></script>
 <script>
 const glyph=(name)=>{const paths={
 home:'<path d="m3 10 9-7 9 7v10H6V10"/><path d="M10 20v-7h4v7"/>',
@@ -426,7 +427,7 @@ const an=items[0];pool.filter(x=>x.occ.any&&!used[x.i]&&["Food","Outdoors","Outd
 items.sort((a,b)=>(a.ts||"99")<(b.ts||"99")?-1:1);plan.push({d:d,items:items})});return plan}
 function openPlan(){const p=weekendPlan();sheet(`<h3>Your weekend plan</h3>`+(p.length?p.map(d=>`<div class="gh">${fw(d.d)}</div>`+(d.items.length?d.items.map(x=>`<div class="li"><span style="font-size:24px">${CATS[x.c]}</span><div style="flex:1"><b>${esc(x.n)}</b><div class="mut">${x.ts?ft(x.ts):"Anytime"} · ${esc(city(x))}${x.mi!=null?" · "+dTxt(x):""}</div></div></div>`).join(""):`<div class="mut">Nothing in range. Widen your range.</div>`)).join("")+`<div class="ra" style="margin-top:14px"><button class="btn pri" onclick="savePlan()">Save plan</button><button class="btn" onclick="closeS()">Close</button></div>`:`<div class="mut">This weekend has passed. Check back later.</div>`))}
 function savePlan(){const p=weekendPlan(),ids=[];p.forEach(d=>d.items.forEach(x=>ids.push(x.i)));let c=colls.find(k=>k.n==="Weekend plan");if(!c){c={id:"k"+Date.now(),n:"Weekend plan",e:"",ids:[]};colls.push(c)}c.ids=ids;saveC();closeS();go("coll",c.id)}
-function loadFeed(){if(typeof fetch!=="function")return;const request=FEED_URL?fetch(FEED_URL,{cache:"no-store"}).then(r=>r.json()):window.VentrEventCatalog?window.VentrEventCatalog.load().then(items=>({items})):null;if(!request)return;request.then(j=>{const arr=Array.isArray(j)?j:(j&&Array.isArray(j.items)?j.items:null);if(arr){feed=arr;store("ventr.feed",arr);if(j&&j.updated&&/^\d{4}-\d{2}-\d{2}$/.test(j.updated)){feedDate=j.updated;store("ventr.feedDate",j.updated)}if(view!=="add"&&view!=="friends"&&!$("ovl").firstChild)render()}}).catch(()=>{})}
+function loadFeed(){if(typeof fetch!=="function")return;const last=load("ventr.catalogFetchedAt",0);if(!FEED_URL&&last>0&&Date.now()-last<300000&&Array.isArray(feed))return;const request=FEED_URL?fetch(FEED_URL,{cache:"no-store"}).then(r=>r.json()):window.VentrEventCatalog?window.VentrEventCatalog.load().then(items=>({items})):null;if(!request)return;request.then(j=>{const arr=Array.isArray(j)?j:(j&&Array.isArray(j.items)?j.items:null);if(arr){feed=arr;store("ventr.feed",arr);if(!FEED_URL)store("ventr.catalogFetchedAt",Date.now());if(j&&j.updated&&/^\d{4}-\d{2}-\d{2}$/.test(j.updated)){feedDate=j.updated;store("ventr.feedDate",j.updated)}if(view!=="add"&&view!=="friends"&&!$("ovl").firstChild)render()}}).catch(()=>{})}
 /* ---- nearby scan (OpenStreetMap + optional Ticketmaster) ---- */
 const SCAN_MS=window.__scanMs||30000,withT=(p,ms)=>Promise.race([p,new Promise((_,rj)=>setTimeout(()=>rj(new Error("timeout")),ms))]);
 const slug=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]/g,""),rc2=v=>Math.round(v*100)/100;
@@ -470,23 +471,25 @@ if(typeof fetch!=="function"){scanSt.msg="Scanning needs the installed app or a 
 if(!manual){if(scan.c&&hav(scan.c,base)<5&&Date.now()-scan.t<216e5)return;if(Date.now()-lastAuto<6e5)return;lastAuto=Date.now()}
 scanSt.busy=true;scanSt.msg="Scanning near you…";refreshScanUI();
 const c=[rc2(base[0]),rc2(base[1])],R=S.scanKm*1000;let items=[],tried=0,errs=0;
+const wdRequest=window.VentrGlobalEvents?withT(window.VentrGlobalEvents.load(c[0],c[1],S.scanKm),SCAN_MS).then(items=>({items}),()=>({error:true})):null;
 tried++;try{const r=await withT(fetch("https://overpass-api.de/api/interpreter",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"data="+encodeURIComponent(OSMQ(R,c[0],c[1]))}),SCAN_MS);if(!r.ok)throw new Error("osm "+r.status);const j=await withT(r.json(),SCAN_MS);items=items.concat((j.elements||[]).map(osmItem).filter(Boolean))}catch(e){errs++}
 tried++;try{const r=await withT(fetch("https://overpass-api.de/api/interpreter",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"data="+encodeURIComponent(OSMQ(R,c[0],c[1],false))}),SCAN_MS);if(!r.ok)throw new Error("osm "+r.status);const j=await withT(r.json(),SCAN_MS);items=items.concat((j.elements||[]).map(osmItem).filter(Boolean))}catch(e){errs++}
  if(S.tm){tried++;try{const r=await withT(fetch("https://app.ticketmaster.com/discovery/v2/events.json?apikey="+encodeURIComponent(S.tm)+"&latlong="+c[0]+","+c[1]+"&radius="+Math.round(S.scanKm*.621)+"&unit=miles&size=60&sort=date,asc"),SCAN_MS);if(!r.ok)throw new Error("tm "+r.status);const j=await withT(r.json(),SCAN_MS);items=items.concat(((j._embedded&&j._embedded.events)||[]).map(tmItem).filter(Boolean))}catch(e){errs++}}
+if(wdRequest){tried++;const wd=await wdRequest;if(wd.error)errs++;else items=items.concat(wd.items)}
 scanSt.busy=false;
 if(scanQueued||hav(c,base)>.5){scanQueued=false;scanSt.msg="Searching the selected area…";scanNearby(true);return}
 if(errs>=tried){scanSt.msg="Couldn’t scan right now. Check your connection and try again.";refreshScanUI();return}
-const have=all().filter(e=>e.src!=="osm"&&e.src!=="tm"),seen={},per={},out=[];
+const have=all().filter(e=>e.src!=="osm"&&e.src!=="tm"&&e.src!=="wd"),seen={},per={},out=[];
 items.sort((a,b)=>hav(c,a.ll)-hav(c,b.ll));
 items.forEach(x=>{if(seen[x.i])return;seen[x.i]=1;const sl=slug(x.n);if(have.some(h=>h.ll&&slug(h.n)===sl&&hav(h.ll,x.ll)<.2))return;if(x.src==="osm"){per[x.c]=(per[x.c]||0)+1;if(per[x.c]>100)return}out.push(x)});
-scan={c:c,t:Date.now(),items:out.slice(0,600)};store("ventr.scan",scan);
+scan={c:c,t:Date.now(),items:out.filter(x=>x.src==="wd").slice(0,100).concat(out.filter(x=>x.src!=="wd").slice(0,500))};store("ventr.scan",scan);
 scanSt.msg="Found "+scan.items.length+" places and events near you"+(errs?" (one source failed)":"");reverse(c);
 if(!$("ovl").firstChild&&!drag&&!busy){if(view==="swipe")sync();else if(view!=="add"&&view!=="friends")render()}refreshScanUI()}
 function refreshScanUI(){const m=$("scm");if(m)m.textContent=scanSt.msg;const b=$("scb");if(b)b.textContent=scanSt.busy?"Scanning…":"Scan here"}
 function reverse(c){if(typeof fetch!=="function")return;try{fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat="+c[0]+"&lon="+c[1]).then(r=>r.json()).then(j=>{if(hav(c,base)>.5)return;const a=j&&j.address||{};placeName=a.city||a.town||a.village||a.county||"";updLoc()}).catch(()=>{})}catch(e){}}
 function scanHTML(){return`<div class="rc hero"><div class="hero-kicker">LOCAL DISCOVERY</div><div class="hero-title">Find your next stop</div><div class="mut" id="scm">${esc(scanSt.msg||(scan.items.length?scan.items.length+" places and events from your last search":"Explore parks, markets, museums and events near "+(live?"you":"this area")+"."))}</div><div class="ra"><button class="btn pri" id="scb" onclick="scanNearby(true)">Search nearby</button><button class="btn" onclick="openSettings()">Settings</button></div></div>`}
 
-function pin(x){if(!x||!/^(osm|tm)/.test(x.i)||pins.some(p=>p.i===x.i))return;const e={};["i","n","c","a","ll","ts","te","w","p","o","u","src","f","oh","zone","utcStart","utcEnd","hasEnd"].forEach(k=>{if(x[k]!==undefined)e[k]=x[k]});pins.push(e);store("ventr.pins",pins)}
+function pin(x){if(!x||!/^(osm|tm|wd)/.test(x.i)||pins.some(p=>p.i===x.i))return;const e={};["i","n","c","a","ll","ts","te","w","p","o","u","src","f","oh","zone","utcStart","utcEnd","hasEnd"].forEach(k=>{if(x[k]!==undefined)e[k]=x[k]});pins.push(e);store("ventr.pins",pins)}
 /* ---- reminders (installed app) ---- */
 const RN=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
 const nid=t=>{let h=7;for(const ch of t)h=(h*31+ch.charCodeAt(0))>>>0;return h%2147483000};
@@ -570,7 +573,7 @@ sheet(`<h3>Settings</h3><div class="ra"><button class="btn" onclick="openWalkthr
 <label>Reminders for saved events</label><div class="chips">${chip(S.rem,"toggleRem()",S.rem?"Reminders on":"Reminders off")}${[30,60,180,1440].map(m=>chip(S.lead===m,`S.lead=${m};saveS();resched();openSettings()`,m<120?m+" min before":m<1440?m/60+" hr before":"1 day before")).join("")}</div><div class="mut" id="rm">${esc(remMsg)}</div>
 <div class="ra" style="margin-top:14px"><button class="btn pri" onclick="closeS()">Done</button></div>`)}
 function welcome(){if($("ovl").firstChild)return;sheet(`<h3>Find adventures wherever you are</h3><p>Turn on location and Ventr scans for parks, markets, museums and shops around you, and shows how far everything is. Your exact location stays on your device. Scans send only an approximate area (about 1 km) to OpenStreetMap${S.tm?" and Ticketmaster":""}.</p><div class="ra"><button class="btn pri" onclick="S.welcomed=true;saveS();closeS();toggleTrack()">Turn on location</button><button class="btn" onclick="S.welcomed=true;saveS();closeS()">Not now</button></div>`)}
-function go(v,id){view=v;openId=id||null;render();scrollTo(0,0)}
+function go(v,id){if(v==="add")newLL=null;view=v;openId=id||null;render();scrollTo(0,0)}
 function onQ(v){Q=v;if(view==="home"||view==="add"||view==="coll")view="explore";render()}
 function rangeLbl(){return S.mode==="time"?(S.maxMin>=95?"Any distance (up to 100 mi)":"Up to "+S.maxMin+" min drive"):(S.maxMi>=65?"Any distance (up to 100 mi)":"Up to "+mkm(S.maxMi))}
 function setRange(v){if(S.mode==="time")S.maxMin=v;else S.maxMi=v;saveS();render();if($("rng")){$("rng").value=v;$("ml").textContent=rangeLbl()}}
@@ -625,11 +628,38 @@ function vColl(){const c=colls.find(k=>k.id===openId);if(!c)return vHome();const
 return`<div class="ra" style="margin:0 0 6px"><button class="btn" onclick="go('home')">‹ Back</button><button class="btn" onclick="share('${c.id}')">Share</button>${colls.length>1?`<button class="btn" onclick="delColl('${c.id}')">Delete</button>`:""}</div><div class="hd">▤ ${esc(c.n)}<small>${l.length}</small></div>`+(l.length?l.map(x=>rowH(x,c.id)).join(""):`<div class="empty s">Nothing here yet. Save things from Discover or Explore.</div>`)}
 function vExplore(){const l=list();let h=`<div class="ra"><button class="btn" onclick="go('add')">Add a place or event</button></div>`+bar()+staleHTML();if(!l.length)return h+`<div class="empty s">Nothing matches. Try loosening filters or widening your range.</div>`;
 h+=`<div class="mut" style="margin:0 2px 4px">${l.length} match${l.length===1?"":"es"}${sortBy==="you"?" · sorted for you":""}</div>`;let g="";l.forEach(x=>{if(sortBy==="soon"){const b=bucket(x);if(b!==g){g=b;h+=`<div class="gh">${b}</div>`}}h+=rowH(x)});return h}
-function vAdd(){return`<div class="row" style="--g2:var(--acc);display:block"><label>Name</label><input type="text" id="fn"><label>Category</label><select id="fc">${Object.keys(CATS).map(c=>`<option value="${c}">${categoryLabel(c)}</option>`).join("")}</select><label>Place</label><input type="text" id="fa" placeholder="e.g. Lake Park"><label>Date (optional)</label><input type="date" id="fd"><label>Start time (optional, needed for reminders)</label><input type="time" id="ft"><label>Opening hours (optional)</label><input type="text" id="fh" placeholder="e.g. Mon–Fri 9 AM–5 PM"><label>Why it’s worth going</label><textarea id="fo" rows="3"></textarea><div class="ra"><button class="btn" onclick="useLL()" id="llb"> Use my location for this spot</button></div><div class="ra"><button class="btn pri" onclick="addS()">Add</button><span id="err" class="mut"></span></div></div>`}
-function useLL(){newLL=base.slice();$("llb").textContent=" Location attached ✓"}
-function addS(){const v=id=>$(id).value.trim();if(!v("fn")){$("err").textContent="Add a name first.";return}
-const e={i:"u"+Date.now(),n:v("fn"),c:v("fc"),a:v("fa")||"Palm Beach County",o:v("fo"),oh:v("fh")};if(v("fd")){e.w=[[v("fd")]];if(v("ft"))e.ts=v("ft")}if(newLL)e.ll=newLL;newLL=null;
-custom.push(e);store("ventr.custom",custom);cat="All";view="explore";render()}
+
+function vAdd(){return `<div class="row" style="--g2:var(--acc);display:block">
+<h3>Add a place or event</h3><p class="mut">This saves to this device. Public publishing is not connected yet.</p>
+<label for="fn">Name</label><input type="text" id="fn" maxlength="120" placeholder="Event or place name">
+<label for="fc">Category</label><select id="fc">${Object.keys(CATS).map(c=>`<option value="${c}">${categoryLabel(c)}</option>`).join("")}</select>
+<label for="fa">Location</label><input type="text" id="fa" maxlength="240" placeholder="Venue, city, country">
+<label for="fd">Event date (optional for places)</label><input type="date" id="fd">
+<label for="ft">Start time (optional)</label><input type="time" id="ft">
+<label for="fe">End time (optional)</label><input type="time" id="fe">
+<label for="fp">Entry price</label><select id="fp"><option value="">Unknown</option><option value="Free">Free</option><option value="Paid">Paid</option></select>
+<label for="fh">Opening hours (optional)</label><input type="text" id="fh" maxlength="120" placeholder="e.g. Mon–Fri 9 AM–5 PM">
+<label for="fo">Description</label><textarea id="fo" rows="3" maxlength="700" placeholder="What can people do there?"></textarea>
+<label for="fu">Official listing link (optional)</label><input type="url" id="fu" placeholder="https://">
+<div class="ra"><button class="btn" onclick="useLL()" id="llb">Attach my current location</button></div>
+<div class="mut">Only attach your location if you are at the venue.</div>
+<div class="ra"><button class="btn pri" onclick="addS()">Save on this device</button><span id="err" class="mut" role="status"></span></div></div>`}
+function useLL(){const b=$("llb"),msg=$("err");if(!navigator.geolocation){msg.textContent="Location is unavailable on this device.";return}b.disabled=true;b.textContent="Getting location…";navigator.geolocation.getCurrentPosition(p=>{newLL=[p.coords.latitude,p.coords.longitude];if(b.isConnected){b.textContent="Location attached";b.disabled=false;msg.textContent=""}},()=>{if(b.isConnected){b.disabled=false;b.textContent="Attach my current location";msg.textContent="Couldn’t get your location. You can still save with an address."}},{timeout:15000,maximumAge:30000})}
+function addS(){
+ const v=id=>$(id)?.value.trim()||"",error=t=>{$("err").textContent=t};
+ if(!v("fn"))return error("Enter a name first.");
+ if(!v("fa"))return error("Enter the venue and city.");
+ if((v("ft")||v("fe"))&&!v("fd"))return error("Choose a date for the event time.");
+ if(v("fe")&&(!v("ft")||v("fe")<v("ft")))return error("End time must follow the start time on the same day.");
+ let link="";
+ if(v("fu")){try{const u=new URL(v("fu"));if(!["https:","http:"].includes(u.protocol))throw Error();link=u.href}catch(e){return error("Enter a full website link starting with https://.")}}
+ const e={i:"u"+Date.now(),n:v("fn"),c:v("fc"),a:v("fa"),o:v("fo"),oh:v("fh")};
+ if(v("fd")){e.w=[[v("fd")]];if(v("ft"))e.ts=v("ft");if(v("fe"))e.te=v("fe")}
+ if(v("fp")){e.p=v("fp");e.f=v("fp")==="Free"}
+ if(link)e.u=link;
+ if(newLL)e.ll=newLL;newLL=null;
+ custom.push(e);store("ventr.custom",custom);cat="All";view="explore";render();openDetail(e.i);
+}
 function del(id){custom=custom.filter(x=>x.i!==id);colls.forEach(c=>{c.ids=c.ids.filter(k=>k!==id)});store("ventr.custom",custom);saveC();render()}
 function cardH(x,cls){return`<div class="sc ${cls}" data-id="${x.i}" style="${sty(x.c)}"><div class="stamp like">SAVE</div><div class="stamp nope">SKIP</div>${photoHtml(x,"deck-photo")}<div class="wh">${wTxt(x)}</div><h2>${esc(x.n)}${priceBadge(x)}</h2><div class="wr">${esc(x.a)}</div>${hoursLine(x)}<p>${esc(eventDescription(x))}</p><div class="why"> ${esc(why(x))}</div><div class="dist">${dTxt(x)}</div>${meter(x)}</div>`}
 function actC(){return colls.find(c=>c.id===active)||colls[0]}
@@ -683,11 +713,11 @@ ${hoursLine(x)}${x.occ?`<div class="mut">${wTxt(x)}</div>`:""}${x.p?`<div class=
 }
 function openMore(id){const x=all().find(v=>v.i===id);if(!x)return;const cu=calU({...x,occ:nextOcc(x,now())||{any:1}});
  const venue=VENUE_HOURS[String(x.n||"").toLowerCase()];
- sheet(`<h3>More actions</h3><div class="ra">${venue?`<a class="btn" href="${venue.source}" target="_blank" rel="noopener">Official hours source</a>`:""}<button class="btn" onclick="chooseDirections('${id}')">Directions</button>${x.src==="curated"&&x.u?`<a class="btn" href="${esc(x.u)}" target="_blank" rel="noopener">Listing source</a>`:""}${cu?`<a class="btn" href="${cu}" target="_blank" rel="noopener">Open calendar</a>`:""}<button class="btn" onclick="shareOne('${id}')">Share place</button><button class="btn" onclick="openDetail('${id}')">Back</button></div>`);
+ sheet(`<h3>More actions</h3><div class="ra">${venue?`<a class="btn" href="${venue.source}" target="_blank" rel="noopener">Official hours source</a>`:""}<button class="btn" onclick="chooseDirections('${id}')">Directions</button>${(x.src==="curated"||x.src==="wd"||x.i.startsWith("u"))&&x.u?`<a class="btn" href="${esc(x.u)}" target="_blank" rel="noopener">Listing source</a>`:""}${cu?`<a class="btn" href="${cu}" target="_blank" rel="noopener">Open calendar</a>`:""}<button class="btn" onclick="shareOne('${id}')">Share place</button><button class="btn" onclick="openDetail('${id}')">Back</button></div>`);
 }
 
 function toggleDone(id){const was=done_(id);done=was?done.filter(x=>x!==id):done.concat(id);if(!was){const it=enr().find(e=>e.i===id);if(it)learn(it,1,.4);}store("ventr.done",done);openDetail(id);render()}
-function shareOne(id){const x=enr().find(e=>e.i===id);if(!x)return;const t=x.n+" — "+whenTxt(x)+" — "+x.a;if(navigator.share){navigator.share({title:x.n,text:t}).catch(()=>{})}else shareBox(t)}
+function shareOne(id){const x=enr().find(e=>e.i===id);if(!x)return;const t=[x.n,whenTxt(x),x.a,x.o,x.u].filter(Boolean).join(" — ");if(navigator.share){navigator.share({title:x.n,text:t}).catch(()=>{})}else shareBox(t)}
 function openSave(id){const pick=id===null;
 sheet(`<h3>${pick?"Save swipes to":"Save to"}</h3>`+colls.map(c=>`<button class="li" onclick="${pick?`setActive('${c.id}')`:`toggleIn('${c.id}','${id}')`}"><span style="font-size:24px">▤</span><b style="flex:1">${esc(c.n)}</b>${pick?(c.id===active?"✓":""):(c.ids.includes(id)?"✓":"")}</button>`).join("")+`<div class="ra"><input type="text" id="nn" placeholder="New collection name" style="flex:1"><button class="btn pri" onclick="mkColl('${id||""}')">Create</button></div>`)}
 function setActive(k){active=k;saveC();closeS();render()}
