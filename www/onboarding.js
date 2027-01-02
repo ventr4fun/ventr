@@ -15,7 +15,7 @@
  ];
  let step=0,mode="",provider="",replay=false,shell=null,returnFocus=null;
  const validName=n=>typeof n==="string"&&n.length>=3&&n.length<=20&&/^[a-zA-Z0-9._]+$/.test(n)&&!n.startsWith(".")&&!n.endsWith(".")&&!n.includes("..");
- const complete=()=>{const s=load("ventr.onboarding",null);return !!s?.complete&&s.version>=2&&validName(me.username)&&(!window.VENTR_DIRECTORY_API||me.usernameClaimed)};
+ const complete=()=>{const s=load("ventr.onboarding",null);return !!s?.complete&&s.version>=2};
  function makeShell(){
   if(shell)return;
   shell=document.createElement("section");shell.className="setup-shell";shell.id="setup-shell";
@@ -41,12 +41,8 @@
    else if(step===2)content+='<div class="setup-xp-demo"><b id="demo-xp">Level 1 · 0 XP</b><div class="setup-xp-track"><i id="demo-xp-bar"></i></div><button class="btn" onclick="setupDemo(\'visit\')">Try a check-in</button><div class="mut" id="setup-demo-msg" aria-live="polite"></div></div>';
    content+='<ul class="setup-list">'+g.items.map(t=>'<li>'+t+'</li>').join("")+'</ul>';
    content+='<div class="setup-actions">'+(step?'<button class="btn" onclick="setupBack()">Back</button>':"")+'<button class="btn pri" onclick="setupNext()">Next</button></div>';
-  }else if(mode==="local"){
-   content='<div class="setup-art">'+glyph("people")+'</div><h2 id="setup-title" tabindex="-1">Choose your username</h2><p>Choose a username. Use 3–20 letters, numbers, periods or underscores. No spaces, leading or trailing periods, or consecutive periods. You cannot change it after setup.</p><label for="setup-name">Username</label><input id="setup-name" minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. city.explorer" value="'+esc(me.username||"")+'" oninput="showUsernameHint(this.value)"><div class="mut" id="username-hint">'+(window.VENTR_DIRECTORY_API?"A period cannot be first or last. Availability is checked when you finish.":"Local preview only. Global username availability is not connected.")+'</div><div class="setup-error" id="setup-error" aria-live="polite"></div><div class="setup-actions"><button class="btn" onclick="setupBack()">Back</button><button class="btn pri" id="setup-save" onclick="setupSave()">Finish setup</button></div>';
-  }else if(mode==="provider"){
-   content='<div class="setup-art">'+glyph("people")+'</div><h2 id="setup-title" tabindex="-1">'+esc(provider)+' sign-in</h2><p>'+esc(provider)+' sign-in is not connected in this version of Ventr.</p><div class="setup-note">You can create a local profile to explore the app on this device.</div><div class="setup-actions"><button class="btn" onclick="setupBack()">Back</button><button class="btn pri" onclick="setupLocal()">Create local profile</button></div>';
   }else{
-   content='<div class="setup-art">'+glyph("people")+'</div><h2 id="setup-title" tabindex="-1">Set up your profile</h2><p>Choose how you want to use Ventr.</p><div class="setup-providers">'+["Google","Apple","Phone number"].map(p=>'<button class="btn" onclick="setupProvider(\''+p+'\')">Continue with '+p+'</button>').join("")+'</div><div class="setup-note">Online sign-in is not connected yet. A local profile is available now.</div><div class="setup-actions"><button class="btn" onclick="setupBack()">Back</button><button class="btn pri" onclick="setupLocal()">Create local profile</button></div>';
+   content='<div class="setup-art">'+glyph("people")+'</div><h2 id="setup-title" tabindex="-1">Set up your account</h2><p>An account gives you a username, profile photo and friend code.</p><div class="setup-actions"><button class="btn pri" onclick="setupFinish(\'signup\')">Create account</button><button class="btn" onclick="setupFinish(\'login\')">Log in</button></div><div class="setup-actions"><button class="btn" onclick="setupBack()">Back</button><button class="btn" onclick="setupFinish()">Continue without account</button></div>';
   }
   shell.innerHTML='<div class="setup-card"><div class="setup-brand"><strong>Ventr</strong>'+(replay?'<button class="lk" onclick="setupExit()">Exit guide</button>':'<span class="setup-step">Step '+(step+1)+' of 4</span>')+'</div><div class="setup-progress" aria-hidden="true">'+progress+'</div>'+content+'</div>';
   const card=shell.querySelector("#setup-demo-card");
@@ -65,26 +61,20 @@
  window.setupNext=function(){if(replay&&step>=2&&complete()){setupExit();return}step=Math.min(3,step+1);mode="";show()};
  window.setupBack=function(){if(mode){mode="";show();return}step=Math.max(0,step-1);show()};
  window.setupProvider=function(p){provider=p;mode="provider";show()};
- window.setupLocal=function(){if(replay&&complete()){setupExit();return}mode="local";show()};
+ window.setupLocal=function(){if(replay&&complete()){setupExit();return}mode="";show()};
  function unlock(){
   document.body.classList.remove("setup-lock");shell?.remove();shell=null;
   render();returnFocus?.focus?.();returnFocus=null;
  }
- window.setupSave=async function(){
-  const input=$("setup-name"),error=$("setup-error"),button=$("setup-save");
-  button.disabled=true;const result=await saveVentrUsername(input.value);button.disabled=false;
-  if(!result.ok){error.textContent=result.message;return}
-  try{
-   const next={...me,name:result.username,username:result.username,usernameClaimed:result.claimed};
-   localStorage.setItem("ventr.me",JSON.stringify(next));
-   localStorage.setItem("ventr.onboarding",JSON.stringify({complete:true,version:2}));
-   me=next;S.welcomed=true;saveS();replay=false;unlock();
-  }catch(e){error.textContent="This device could not save your profile. Please try again."}
+ window.setupFinish=function(next){
+  localStorage.setItem("ventr.onboarding",JSON.stringify({complete:true,version:2}));
+  S.welcomed=true;saveS();replay=false;unlock();
+  if(next&&!load("ventr.auth",null))openAccount(next);
  };
  window.setupExit=function(){if(!replay||!complete())return;replay=false;unlock()};
  window.openWalkthrough=function(){returnFocus=document.activeElement;closeS();step=0;mode="";replay=complete();show()};
- window.openUsernameSetup=function(){if(complete())return;returnFocus=document.activeElement;closeS();step=3;mode="local";replay=complete();show()};
+ window.openUsernameSetup=function(){if(complete())return;returnFocus=document.activeElement;closeS();step=3;mode="";replay=complete();show()};
  if(complete()){document.body.classList.remove("setup-lock")}
- else if(load("ventr.onboarding",null)?.complete){step=3;mode="local";show()}
+ else if(load("ventr.onboarding",null)?.complete){step=3;show()}
  else show();
 })();

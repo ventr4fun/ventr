@@ -569,14 +569,14 @@ function champ(){const cur=curM(),ms=new Set();friends.forEach(f=>Object.keys(f.
 function rankLine(){if(!friends.length)return"";const b=board(curM());return`<div class="mut"> #${b.findIndex(r=>r.me)+1} of ${b.length} on this month’s leaderboard</div>`}
 function fnv(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(16)}
 const b64=t=>btoa(unescape(encodeURIComponent(t))),ub64=t=>decodeURIComponent(escape(atob(t)));
-function makeCode(m,includeReviews=false){const r=myPts(m),b=b64(JSON.stringify({u:me.id,n:me.name.slice(0,30),m:m,p:r.p,c:r.n,t:now().getTime(),history:scoreShareHistory(),rv:(includeReviews?reviewStore.slice(-25):[]).map(v=>({n:v.n,a:v.a,ll:v.ll,stars:v.stars,text:v.text}))}));return"VENTR1."+b+"."+fnv(b)}
+function makeCode(m,includeReviews=false){const r=myPts(m),b=b64(JSON.stringify({u:me.id,a:load("ventr.auth",null)?.uid,n:me.name.slice(0,30),m:m,p:r.p,c:r.n,t:now().getTime(),history:scoreShareHistory(),rv:(includeReviews?reviewStore.slice(-25):[]).map(v=>({n:v.n,a:v.a,ll:v.ll,stars:v.stars,text:v.text}))}));return"VENTR1."+b+"."+fnv(b)}
 function parseCode(t){try{t=String(t).trim().split(/\s+/).find(q=>q.indexOf("VENTR1.")===0)||"";const a=t.split(".");if(a.length!==3||fnv(a[1])!==a[2])return null;const j=JSON.parse(ub64(a[1]));
 if(!j||typeof j.u!=="string"||!/^[a-z0-9]{4,24}$/i.test(j.u)||typeof j.n!=="string"||!/^\d{4}-\d{2}$/.test(j.m)||!Number.isInteger(j.p)||j.p<0||j.p>20000||!Number.isInteger(j.c)||j.c<0||j.c>5000)return null;
-return{u:j.u,n:j.n.slice(0,30)||"Friend",m:j.m,p:j.p,c:j.c,t:+j.t||0,history:readScoreHistory(j.history),rv:Array.isArray(j.rv)?j.rv.slice(0,25).filter(v=>v&&typeof v.n==="string"&&Array.isArray(v.ll)&&v.ll.length===2&&v.ll.every(Number.isFinite)&&v.ll[0]>=-90&&v.ll[0]<=90&&v.ll[1]>=-180&&v.ll[1]<=180&&Number.isInteger(v.stars)&&v.stars>=1&&v.stars<=5):[] }}catch(e){return null}}
+return{a:/^[A-Za-z0-9]{1,128}$/.test(j.a||"")?j.a:"",u:j.u,n:j.n.slice(0,30)||"Friend",m:j.m,p:j.p,c:j.c,t:+j.t||0,history:readScoreHistory(j.history),rv:Array.isArray(j.rv)?j.rv.slice(0,25).filter(v=>v&&typeof v.n==="string"&&Array.isArray(v.ll)&&v.ll.length===2&&v.ll.every(Number.isFinite)&&v.ll[0]>=-90&&v.ll[0]<=90&&v.ll[1]>=-180&&v.ll[1]<=180&&Number.isInteger(v.stars)&&v.stars>=1&&v.stars<=5):[] }}catch(e){return null}}
 function addFriend(){const r=parseCode($("fcode").value);const msg=t=>{$("fmsg").textContent=t};
 if(!r){msg("That code doesn’t look right. Ask your friend to share it again.");return}
 if(r.u===me.id){msg("That’s your own code.");return}
-let f=friends.find(x=>x.u===r.u);if(!f){f={u:r.u,n:r.n,ms:{}};friends.push(f)}f.n=r.n;const old=f.ms[r.m];if((!old||r.t>=old.t)&&(r.rv.length||!f.rv))f.rv=r.rv;if(!old||r.t>=old.t)f.ms[r.m]={p:r.p,c:r.c,t:r.t};if(r.history&&(!f.history||r.t>=f.history.t))f.history={...r.history,t:r.t};
+let f=friends.find(x=>x.u===r.u);if(!f){f={u:r.u,n:r.n,ms:{}};friends.push(f)}f.n=r.n;if(r.a)f.a=r.a;const old=f.ms[r.m];if((!old||r.t>=old.t)&&(r.rv.length||!f.rv))f.rv=r.rv;if(!old||r.t>=old.t)f.ms[r.m]={p:r.p,c:r.c,t:r.t};if(r.history&&(!f.history||r.t>=f.history.t))f.history={...r.history,t:r.t};
 store("ventr.friends",friends);fMsg=(old?"Updated ":"Added ")+r.n+" for "+MN(r.m)+".";render()}
 function rmFriend(u){if(!confirm("Remove this friend from this device? Their imported scores and ratings will also be removed here."))return;friends=friends.filter(f=>f.u!==u);store("ventr.friends",friends);render()}
 function setName(){me.name=($("fname").value.trim()||"You").slice(0,24);store("ventr.me",me);render()}
@@ -594,13 +594,13 @@ function shareInvite(){
 function vFriends(){const b=leaderboardRows(lbPeriod);
 
  let h=`<div class="hd">Friends</div>${mapTabs()}<div class="friend-panel"><div class="friend-icon">${glyph("people")}</div><div><h3>Add a friend</h3><p>Paste a friend’s invite code to add them to your leaderboard. Codes include monthly XP totals and daily totals for the last week.</p></div>
- <label for="fcode">Friend invite code</label><textarea id="fcode" rows="3" placeholder="Paste your friend’s code here"></textarea>
+ <label for="fcode">Friend invite code</label><textarea id="fcode" rows="1" style="min-height:0;resize:none" placeholder="Paste your friend’s code here"></textarea>
  <div class="ra"><button class="btn pri" onclick="addFriend()">Add friend</button><button class="btn" onclick="shareInvite()">Share invite</button><button class="btn" onclick="copyInvite()">Copy code</button></div><div class="mut" id="fmsg">${esc(fMsg)}</div></div>
  <div class="rc"><label for="fname">Your display name</label><div class="ra"><input type="text" id="fname" value="${esc(me.name)}" maxlength="24" style="flex:1"><button class="btn" onclick="setName()">Save name</button></div></div>
  <div class="hd">Your friends<small>${friends.length}</small></div>`;
  h+=friends.length?friends.map(f=>`<div class="friend-row"><span class="avatar">${esc(f.n.slice(0,1).toUpperCase())}</span><b>${esc(f.n)}</b><button class="btn" onclick="rmFriend('${f.u}')">Remove</button></div>`).join(""):`<div class="rc mut">No friends added yet.</div>`;
  h+=`<div class="hd">Leaderboard</div><div class="period-tabs" role="group" aria-label="Leaderboard period">${[["week","This week"],["month","This month"],["year","This year"],["all","All time"]].map(([k,label])=>`<button class="chip ${lbPeriod===k?"on":""}" aria-pressed="${lbPeriod===k}" onclick="setLeaderboardPeriod('${k}')">${label}</button>`).join("")}</div>`;
- h+=b.map((r,i)=>`<div class="friend-row"><span class="rank-num">${i+1}</span><div class="rb"><b>${esc(r.n)}${r.me?" (you)":""}</b><div class="mut">${r.c} visits</div></div><b>${r.p} XP</b></div>`).join("");
+ h+=b.map((r,i)=>`<div class="friend-row"><span class="rank-num">${i+1}</span>${boardAvatar(r)}<div class="rb"><b>${esc(r.n)}${r.me?" (you)":""}</b><div class="mut">${r.c} visits</div></div><b>${r.p} XP</b></div>`).join("");
  if(friends.some(f=>!f.history))h+='<div class="mut">Older friend codes may have incomplete history. Ask friends to share a new code for accurate weekly scores.</div>';
  h+=`<div class="rc"><b>How XP works</b><div class="mut">New place +10 XP · repeat +3 XP · second place in a day +3 XP · continued weekly streak +5 XP · first written review +1 XP. Your lifetime XP raises your level.</div></div>
  <div class="rc"><b>Share scores and reviews</b><div class="mut">Invite codes include your monthly scores and daily totals for the last week. Share scores alone, or choose to include up to 25 rated places, their coordinates and review text.</div><div class="ra"><button class="btn" onclick="shareMine()">Share score only</button><button class="btn" onclick="shareMine(true)">Share score &amp; ratings</button></div></div>`;

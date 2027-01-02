@@ -133,7 +133,7 @@
  vFriends=function(){
   const h=oldFriends(),start=h.indexOf('<div class="rc"><label for="fname">'),end=h.indexOf('<div class="hd">Your friends',start);
   if(start<0||end<0)return h;
-  return h.slice(0,start)+'<div class="rc"><b>@'+esc(me.username||me.name)+'</b><div class="mut">Change it in the Account tab. '+'</div></div>'+h.slice(end);
+  return h.slice(0,start)+(me.username?'<div class="rc"><b>@'+esc(me.username)+'</b><div class="mut">Change it in the Account tab.</div></div>':'<div class="rc"><div class="mut">Create an account to get a username and friend code.</div></div>')+h.slice(end);
  };
  setName=function(){};
  const oldAdd=addFriend;
