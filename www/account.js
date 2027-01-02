@@ -229,7 +229,7 @@
     if(!confirm("Delete your account and all Ventr data on this device? This cannot be undone."))return say("");
     const user=await verify();
     const p=await profile(user);
-    if(p)await commit([{delete:root+"/usernames/"+p.username},{delete:root+"/photos/"+user.localId},{delete:root+"/users/"+user.localId}],user.idToken);
+    if(p)await commit([{delete:root+"/usernames/"+p.username},{delete:root+"/photos/"+user.localId},{delete:root+"/scores/"+user.localId},{delete:root+"/users/"+user.localId}],user.idToken);
     await auth("delete",{idToken:user.idToken});
     Object.keys(localStorage).filter(k=>k.startsWith("ventr.")).forEach(k=>localStorage.removeItem(k));
     try{indexedDB.deleteDatabase("ventr-community-photos")}catch(e){}
@@ -238,6 +238,47 @@
   }catch(e){say(e.message)}
   finally{b.disabled=false}
  }
+ // Live scores: publish yours when it changes, and read friends' latest.
+ let cached=null,sent="",pulled=0,timer=null,busy=false;
+ async function liveToken(){
+  const uid=session().uid;
+  if(!cached||cached.uid!==uid||Date.now()-cached.at>3e6)cached={uid,at:Date.now(),value:await token()};
+  return cached.value;
+ }
+ async function publish(){
+  const s=session();if(!s)return;
+  const mark=JSON.stringify([s.uid,me.name,curM(),myPts(curM()),scoreShareHistory()]);
+  if(mark===sent)return;
+  await commit([{update:{name:root+"/scores/"+s.uid,fields:{code:{stringValue:makeCode(curM(),false)}}}}],await liveToken());
+  sent=mark;
+ }
+ async function pull(force){
+  if(!session()||(!force&&Date.now()-pulled<60000))return;
+  pulled=Date.now();let changed=false;
+  const t=await liveToken();
+  await Promise.all(friends.filter(f=>f.a).map(async f=>{
+   try{
+    const r=parseCode((await get("scores/"+f.a,t)).fields.code.stringValue);
+    if(!r||r.u!==f.u||r.a!==f.a)return;
+    const before=JSON.stringify([f.n,f.ms[r.m]?.p,f.ms[r.m]?.c,f.history?.days,f.history?.months]);
+    f.n=r.n;f.ms[r.m]={p:r.p,c:r.c,t:r.t};if(r.history)f.history={...r.history,t:r.t};
+    if(before!==JSON.stringify([f.n,r.p,r.c,f.history?.days,f.history?.months]))changed=true;
+   }catch(e){} // friend has not updated their app yet, or is offline
+  }));
+  if(!changed)return;
+  store("ventr.friends",friends);
+  if(view==="friends"){const typed=$("fcode")?.value;render();if(typed)$("fcode").value=typed}
+ }
+ async function sync(force){
+  if(busy)return;busy=true;
+  try{await publish();if(view==="friends"||force)await pull(force)}catch(e){}
+  finally{busy=false}
+ }
+ const plainRender=window.render;
+ window.render=function(...a){plainRender(...a);clearTimeout(timer);timer=setTimeout(sync,1500)};
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync(true)});
+ setInterval(()=>{if(!document.hidden)sync()},60000);
+
  if(!session()&&(me.username||me.photo))signedOut();
  // Share an earlier photo with friends.
  if(session()&&me.photo)token().then(t=>setPhoto(session().uid,me.photo,t)).catch(()=>{});

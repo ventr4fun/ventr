@@ -43,6 +43,16 @@ service cloud.firestore {
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
 
+    // XP totals shown on friends' leaderboards.
+    match /scores/{uid} {
+      allow get: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['code'])
+        && request.resource.data.code is string
+        && request.resource.data.code.size() < 20000;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
     match /usernames/{name} {
       allow get: if request.auth != null;
       allow create: if request.auth != null
