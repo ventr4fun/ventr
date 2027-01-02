@@ -609,7 +609,7 @@ function vFriends(){const b=leaderboardRows(lbPeriod);
 
 /* ---- settings & welcome ---- */
 function openSettings(){const chip=(on,fn,l)=>`<button class="chip ${on?"on":""}" onclick="${fn}">${l}</button>`;
-sheet(`<h3>Settings</h3><div class="ra"><button class="btn" onclick="openWalkthrough()">Account &amp; walkthrough</button><button class="btn" onclick="openBackup()">Back up or restore progress</button></div><label>Scan nearby</label><div class="chips">${chip(S.auto,"S.auto=!S.auto;saveS();openSettings()","Auto-scan as I move")}${[10,25,40].map(k=>chip(S.scanKm===k,`S.scanKm=${k};saveS();openSettings()`,k+" km")).join("")}</div>
+sheet(`<h3>Settings</h3><div class="ra"><button class="btn" onclick="openAccount()">Account</button><button class="btn" onclick="openWalkthrough()">Walkthrough</button><button class="btn" onclick="openBackup()">Back up or restore progress</button></div><label>Scan nearby</label><div class="chips">${chip(S.auto,"S.auto=!S.auto;saveS();openSettings()","Auto-scan as I move")}${[10,25,40].map(k=>chip(S.scanKm===k,`S.scanKm=${k};saveS();openSettings()`,k+" km")).join("")}</div>
 <label>Ticketmaster API key (optional, adds concerts, sports and theater anywhere)</label><input type="text" id="tmk" value="${esc(S.tm)}" placeholder="Paste key"><div class="ra"><button class="btn" onclick="S.tm=$('tmk').value.trim();saveS();openSettings()">Save key</button></div>
 <label>Reminders for saved events</label><div class="chips">${chip(S.rem,"toggleRem()",S.rem?"Reminders on":"Reminders off")}${[30,60,180,1440].map(m=>chip(S.lead===m,`S.lead=${m};saveS();resched();openSettings()`,m<120?m+" min before":m<1440?m/60+" hr before":"1 day before")).join("")}</div><div class="mut" id="rm">${esc(remMsg)}</div>
 <div class="ra" style="margin-top:14px"><button class="btn pri" onclick="closeS()">Done</button></div>`)}
@@ -860,6 +860,8 @@ document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=glyph(el.datas
 <script src="onboarding.js"></script>
 <script src="focus.js"></script>
 <script src="backup.js"></script>
+<script src="account-config.js"></script>
+<script src="account.js"></script>
 <link rel="stylesheet" href="controls.css">
 <script src="controls.js"></script>
 </body>
