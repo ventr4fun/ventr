@@ -154,7 +154,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.
 <button class="nb" data-v="swipe" onclick="go('swipe')"><span><i data-icon="compass"></i></span>Discover</button>
 <button class="nb" data-v="explore" onclick="go('explore')"><span><i data-icon="explore"></i></span>Explore</button>
 <button class="nb" data-v="friends" onclick="go('friends')"><span><i data-icon="people"></i></span>Friends</button>
-<button class="nb" data-v="map" onclick="go('map')"><span><i data-icon="map"></i></span>Map</button>
+<button class="nb" data-v="account" onclick="go('account')"><span id="nav-photo"><i data-icon="people"></i></span>Account</button>
 </nav>
 <div id="ovl"></div>
 <script src="firebase-events.js"></script>
@@ -593,7 +593,7 @@ function shareInvite(){
 }
 function vFriends(){const b=leaderboardRows(lbPeriod);
 
- let h=`<div class="hd">Friends</div><div class="friend-panel"><div class="friend-icon">${glyph("people")}</div><div><h3>Add a friend</h3><p>Paste a friend’s invite code to add them to your leaderboard. Codes include monthly XP totals and daily totals for the last week.</p></div>
+ let h=`<div class="hd">Friends</div>${mapTabs()}<div class="friend-panel"><div class="friend-icon">${glyph("people")}</div><div><h3>Add a friend</h3><p>Paste a friend’s invite code to add them to your leaderboard. Codes include monthly XP totals and daily totals for the last week.</p></div>
  <label for="fcode">Friend invite code</label><textarea id="fcode" rows="3" placeholder="Paste your friend’s code here"></textarea>
  <div class="ra"><button class="btn pri" onclick="addFriend()">Add friend</button><button class="btn" onclick="shareInvite()">Share invite</button><button class="btn" onclick="copyInvite()">Copy code</button></div><div class="mut" id="fmsg">${esc(fMsg)}</div></div>
  <div class="rc"><label for="fname">Your display name</label><div class="ra"><input type="text" id="fname" value="${esc(me.name)}" maxlength="24" style="flex:1"><button class="btn" onclick="setName()">Save name</button></div></div>
@@ -609,7 +609,7 @@ function vFriends(){const b=leaderboardRows(lbPeriod);
 
 /* ---- settings & welcome ---- */
 function openSettings(){const chip=(on,fn,l)=>`<button class="chip ${on?"on":""}" onclick="${fn}">${l}</button>`;
-sheet(`<h3>Settings</h3><div class="ra"><button class="btn" onclick="openAccount()">Account</button><button class="btn" onclick="openWalkthrough()">Walkthrough</button><button class="btn" onclick="openBackup()">Back up or restore progress</button></div><label>Scan nearby</label><div class="chips">${chip(S.auto,"S.auto=!S.auto;saveS();openSettings()","Auto-scan as I move")}${[10,25,40].map(k=>chip(S.scanKm===k,`S.scanKm=${k};saveS();openSettings()`,k+" km")).join("")}</div>
+sheet(`<h3>Settings</h3><div class="ra"><button class="btn" onclick="openWalkthrough()">Walkthrough</button><button class="btn" onclick="openBackup()">Back up or restore progress</button></div><label>Scan nearby</label><div class="chips">${chip(S.auto,"S.auto=!S.auto;saveS();openSettings()","Auto-scan as I move")}${[10,25,40].map(k=>chip(S.scanKm===k,`S.scanKm=${k};saveS();openSettings()`,k+" km")).join("")}</div>
 <label>Ticketmaster API key (optional, adds concerts, sports and theater anywhere)</label><input type="text" id="tmk" value="${esc(S.tm)}" placeholder="Paste key"><div class="ra"><button class="btn" onclick="S.tm=$('tmk').value.trim();saveS();openSettings()">Save key</button></div>
 <label>Reminders for saved events</label><div class="chips">${chip(S.rem,"toggleRem()",S.rem?"Reminders on":"Reminders off")}${[30,60,180,1440].map(m=>chip(S.lead===m,`S.lead=${m};saveS();resched();openSettings()`,m<120?m+" min before":m<1440?m/60+" hr before":"1 day before")).join("")}</div><div class="mut" id="rm">${esc(remMsg)}</div>
 <div class="ra" style="margin-top:14px"><button class="btn pri" onclick="closeS()">Done</button></div>`)}
@@ -842,11 +842,12 @@ function vMap(){const entries=mapEntries();if(mapSelected==null||mapSelected>=en
  }else h+=`<div class="rc">No ratings yet. Open a place, check in while you’re there, and leave a rating. Shared friend ratings appear here after importing their score code.</div>`;
  return h+`<div class="ra"><button class="btn pri" onclick="go('explore')">Explore places</button><button class="btn" onclick="go('friends')">Friends</button></div>`;
 }
-function render(){document.querySelectorAll(".nb").forEach(b=>b.classList.toggle("on",b.dataset.v===(view==="coll"?"home":view)));
-$("sbox").style.display=(view==="add"||view==="coll"||view==="friends"||view==="map")?"none":"";updLoc();
+function mapTabs(){return`<div class="period-tabs" role="group" aria-label="Friends sections">${[["friends","Friends"],["map","Map"]].map(([k,l])=>`<button class="chip ${view===k?"on":""}" aria-pressed="${view===k}" onclick="go('${k}')">${l}</button>`).join("")}</div>`}
+function render(){document.querySelectorAll(".nb").forEach(b=>b.classList.toggle("on",b.dataset.v===(view==="coll"?"home":view==="map"?"friends":view)));
+$("sbox").style.display=(view==="add"||view==="coll"||view==="friends"||view==="map"||view==="account")?"none":"";updLoc();
 const m=$("main");
 if(view==="swipe"){m.innerHTML=vSwipe();bindSwipe();sync()}
-else m.innerHTML=view==="home"?vHome():view==="coll"?vColl():view==="explore"?vExplore():view==="friends"?vFriends():view==="map"?vMap():vAdd()}
+else m.innerHTML=view==="home"?vHome():view==="coll"?vColl():view==="explore"?vExplore():view==="friends"?vFriends():view==="map"?mapTabs()+vMap():view==="account"?vAccount():vAdd()}
 function tick(){if(drag||busy||$("ovl").firstChild)return;if(view==="swipe")sync();else if(view!=="add"&&view!=="friends")render()}
 setInterval(tick,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
 document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=glyph(el.dataset.icon));syncEng();render();if(S.track)startTrack();loadFeed();resched();

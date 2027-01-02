@@ -13,6 +13,22 @@ service cloud.firestore {
       allow create: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['username'])
         && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username)).data.uid == uid;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['username', 'changedAt', 'photo'])
+        && request.resource.data.get('photo', '').size() < 60000
+        && (
+          // photo change only
+          (request.resource.data.username == resource.data.username
+            && request.resource.data.get('changedAt', null) == resource.data.get('changedAt', null))
+          ||
+          // username change, once every 30 days
+          (request.resource.data.username != resource.data.username
+            && request.resource.data.changedAt == request.time
+            && (!('changedAt' in resource.data)
+              || request.time > resource.data.changedAt + duration.value(30, 'd'))
+            && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username)).data.uid == uid
+            && !existsAfter(/databases/$(database)/documents/usernames/$(resource.data.username)))
+        );
       allow delete: if request.auth != null && request.auth.uid == uid
         && !existsAfter(/databases/$(database)/documents/usernames/$(resource.data.username));
     }
@@ -25,7 +41,8 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid
         && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.username == name;
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid
-        && !existsAfter(/databases/$(database)/documents/users/$(request.auth.uid));
+        && (!existsAfter(/databases/$(database)/documents/users/$(request.auth.uid))
+          || getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.username != name);
     }
   }
 }

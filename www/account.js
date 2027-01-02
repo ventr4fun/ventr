@@ -44,38 +44,101 @@
   try{return (await get("users/"+user.localId,user.idToken)).fields.username.stringValue}
   catch(e){if(e.status===404)return "";throw e}
  }
- function signedIn(user,username){
-  store(SESSION,{uid:user.localId,email:user.email,username,refreshToken:user.refreshToken});
-  me={...me,name:username,username};store("ventr.me",me);render();
+ async function profile(user){
+  try{
+   const f=(await get("users/"+user.localId,user.idToken)).fields;
+   return {username:f.username.stringValue,photo:f.photo?.stringValue||"",changedAt:f.changedAt?.timestampValue||""};
+  }catch(e){if(e.status===404)return null;throw e}
  }
+ function saveMe(changes){me={...me,...changes};store("ventr.me",me);paintNav();render()}
+ function signedIn(user,p){
+  store(SESSION,{uid:user.localId,email:user.email,username:p.username,changedAt:p.changedAt,refreshToken:user.refreshToken});
+  saveMe({name:p.username,username:p.username,photo:p.photo});
+ }
+ // A fresh login token for changes made after sign-in.
+ async function token(){
+  const t=await call("https://securetoken.googleapis.com/v1/token?key="+encodeURIComponent(key()),{method:"POST",body:new URLSearchParams({grant_type:"refresh_token",refresh_token:session().refreshToken})});
+  return t.id_token;
+ }
+ const setPhoto=(uid,photo,t)=>commit([{update:{name:root+"/users/"+uid,fields:{photo:{stringValue:photo}}},updateMask:{fieldPaths:["photo"]},currentDocument:{exists:true}}],t);
  function cleanName(raw){
   const n=String(raw).trim().toLowerCase();
   if(!/^[a-z0-9._]{3,20}$/.test(n)||n.startsWith(".")||n.endsWith(".")||n.includes(".."))throw Error("Username: 3–20 letters, numbers, periods or underscores. No period at either end or two in a row.");
   return n;
  }
 
+ const closeButton='<button class="btn" onclick="closeS()">Close</button>';
  const field=(id,label,type,auto,value)=>'<label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" autocomplete="'+auto+'" autocapitalize="none" value="'+esc(value||"")+'">';
  const button=(label,action,main)=>'<button class="btn'+(main?" pri":"")+'" data-account="'+action+'">'+label+'</button>';
  function show(title,body){
-  sheet('<h3>'+title+'</h3>'+body+'<div class="mut" id="acc-msg" aria-live="polite"></div><button class="btn" onclick="openSettings()">Back to settings</button>');
+  sheet('<h3>'+title+'</h3>'+body+'<div class="mut" id="acc-msg" aria-live="polite"></div>'+closeButton);
   document.querySelectorAll("[data-account]").forEach(b=>b.onclick=()=>run(b));
  }
  const say=t=>{const m=$("acc-msg");if(m)m.textContent=t};
 
+ const photoTag=size=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(me.photo||"")?'<img src="'+me.photo+'" alt="" style="width:'+size+'px;height:'+size+'px;border-radius:50%;object-fit:cover;display:block">':"";
+ function paintNav(){const el=$("nav-photo");if(el)el.innerHTML=photoTag(26)||glyph("people")}
+ const row=(label,action)=>'<button class="btn" style="width:100%;margin-top:8px;text-align:left" onclick="'+action+'">'+label+'</button>';
+
+ window.vAccount=function(){
+  const s=session();
+  let h='<div class="hd">Account</div><div class="rc" style="display:flex;gap:14px;align-items:center">'+(photoTag(72)||'<span class="avatar" style="width:72px;height:72px;font-size:28px">'+esc(String(me.username||"V").slice(0,1).toUpperCase())+'</span>')+'<div><b>@'+esc(s?s.username:me.username||"you")+'</b><div class="mut">'+esc(s?s.email:"Profile on this device only")+'</div></div></div>';
+  h+='<div class="rc"><b>Profile photo</b><div class="ra"><label class="btn" for="acc-photo">'+(me.photo?"Change photo":"Add photo")+'</label>'+(me.photo?'<button class="btn" onclick="removeAccountPhoto()">Remove</button>':"")+'</div><input type="file" id="acc-photo" accept="image/*" style="display:none" onchange="pickAccountPhoto(this)"><div class="mut" id="photo-status" aria-live="polite"></div></div>';
+  if(s)h+='<div class="rc"><b>Account settings</b>'+row("Change username","openAccount('username')")+row("Change email","openAccount('email')")+row("Change password","openAccount('password')")+row("Log out","accountLogOut()")+row("Delete account","openAccount('delete')")+'</div>';
+  else h+='<div class="rc"><b>Sign in</b><div class="mut">Save your login, username and photo to your account.</div><div class="ra"><button class="btn pri" onclick="openAccount(\'signup\')">Create account</button><button class="btn" onclick="openAccount()">Log in</button></div></div>';
+  return h+'<div class="rc"><b>App</b>'+row("App settings","openSettings()")+row("Walkthrough","openWalkthrough()")+row("Back up or restore progress","openBackup()")+'</div>';
+ };
+
+ const status=t=>{const m=$("photo-status");if(m)m.textContent=t};
+ async function savePhotoValue(photo){
+  const s=session();
+  try{
+   status("Saving…");
+   if(s)await setPhoto(s.uid,photo,await token());
+   saveMe({photo});
+  }catch(e){status(e.message)}
+ }
+ window.removeAccountPhoto=()=>savePhotoValue("");
+ // Crops to a small square. Redrawing also removes location data from the picture.
+ window.pickAccountPhoto=function(input){
+  const file=input.files[0];if(!file)return;
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{
+   const c=document.createElement("canvas"),side=Math.min(img.width,img.height);c.width=c.height=160;
+   c.getContext("2d").drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,160,160);
+   URL.revokeObjectURL(url);savePhotoValue(c.toDataURL("image/jpeg",.8));
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);status("That picture couldn’t be opened. Try a JPG or PNG.")};
+  img.src=url;
+ };
+ window.accountLogOut=function(){localStorage.removeItem(SESSION);saveMe({photo:""})};
+
  window.openAccount=function(mode){
   if(!key())return show("Account","<p>Accounts aren’t set up yet.</p>");
   const s=session();
-  if(s)return show("Account",'<p><b>@'+esc(s.username)+'</b><br>'+esc(s.email)+'</p><div class="ra">'+button("Log out","logout")+'</div><h3>Delete account</h3><p>This permanently removes your login, username and Ventr data on this device. Enter your password to confirm.</p>'+field("acc-pass","Password","password","current-password")+button("Delete Account","delete"));
-  if(mode==="signup")return show("Create account",field("acc-name","Username (permanent)","text","username",me.username)+field("acc-email","Email","email","email")+field("acc-pass","Password","password","new-password")+'<div class="ra">'+button("Sign up","signup",true)+button("I have an account","showlogin")+'</div>');
-  show("Log in",field("acc-email","Email","email","email")+field("acc-pass","Password","password","current-password")+'<div class="ra">'+button("Log in","login",true)+button("Create account","showsignup")+button("Forgot password","reset")+'</div>');
+  if(!s){
+   if(mode==="signup")return show("Create account",field("acc-name","Username","text","username",me.username)+field("acc-email","Email","email","email")+field("acc-pass","Password","password","new-password")+'<div class="ra">'+button("Sign up","signup",true)+button("I have an account","showlogin")+'</div>');
+   return show("Log in",field("acc-email","Email","email","email")+field("acc-pass","Password","password","current-password")+'<div class="ra">'+button("Log in","login",true)+button("Create account","showsignup")+button("Forgot password","reset")+'</div>');
+  }
+  const current=field("acc-pass","Current password","password","current-password");
+  if(mode==="username"){
+   const next=s.changedAt?new Date(Date.parse(s.changedAt)+30*864e5):null;
+   if(next&&next>new Date())return show("Change username","<p>You can change it again on "+next.toLocaleDateString()+".</p>");
+   return show("Change username","<p>You can change your username once every 30 days.</p>"+field("acc-name","New username","text","username")+button("Save username","username",true));
+  }
+  if(mode==="email")return show("Change email","<p>We’ll email a confirmation link to the new address. After you open it, log in again.</p>"+field("acc-email","New email","email","email")+current+button("Send link","email",true));
+  if(mode==="password")return show("Change password",current+field("acc-new","New password","password","new-password")+button("Save password","password",true));
+  if(mode==="delete")return show("Delete account","<p>This permanently removes your login, username, photo and Ventr data on this device.</p>"+current+button("Delete Account","delete"));
+  closeS();go("account");
  };
 
  async function run(b){
   const action=b.dataset.account;
   if(action==="showlogin")return openAccount();
   if(action==="showsignup")return openAccount("signup");
-  if(action==="logout"){localStorage.removeItem(SESSION);return openAccount()}
   const email=$("acc-email")?.value.trim(),password=$("acc-pass")?.value;
+  const verify=()=>{if(!password)throw Error("Enter your password.");return auth("signInWithPassword",{email:session().email,password,returnSecureToken:true})};
+  const done=()=>{closeS();go("account")};
   b.disabled=true;say("Working…");
   try{
    if(action==="reset"){
@@ -83,28 +146,53 @@
     await auth("sendOobCode",{requestType:"PASSWORD_RESET",email});
     say("If that email has an account, a reset link is on its way. Check spam too.");
    }else if(action==="signup"){
-    const username=cleanName($("acc-name").value);
+    const username=cleanName($("acc-name").value),photo=me.photo||"";
     const user=await auth("signUp",{email,password,returnSecureToken:true});
     try{await claim(user,username)}
     catch(e){await auth("delete",{idToken:user.idToken}).catch(()=>{});throw e}
-    signedIn(user,username);openAccount();
+    if(photo)await setPhoto(user.localId,photo,user.idToken).catch(()=>{});
+    signedIn(user,{username,photo,changedAt:""});done();
    }else if(action==="login"){
     const user=await auth("signInWithPassword",{email,password,returnSecureToken:true});
-    const username=await profileName(user);
-    if(username){signedIn(user,username);openAccount()}
+    const p=await profile(user);
+    if(p){signedIn(user,p);done()}
     else{ // signed up earlier but never got a username
-     show("Choose a username",field("acc-name","Username (permanent)","text","username",me.username)+button("Save","claim",true));
+     show("Choose a username",field("acc-name","Username","text","username",me.username)+button("Save","claim",true));
      document.querySelector('[data-account="claim"]').onclick=async()=>{
-      try{const n=cleanName($("acc-name").value);await claim(user,n);signedIn(user,n);openAccount()}catch(e){say(e.message)}
+      try{const n=cleanName($("acc-name").value);await claim(user,n);signedIn(user,{username:n,photo:"",changedAt:""});done()}catch(e){say(e.message)}
      };
     }
+   }else if(action==="username"){
+    const s=session(),name=cleanName($("acc-name").value);
+    if(name===s.username)throw Error("That’s already your username.");
+    const t=await token();
+    try{
+     await commit([doc("usernames/"+name,{uid:{stringValue:s.uid}}),{delete:root+"/usernames/"+s.username},
+      {update:{name:root+"/users/"+s.uid,fields:{username:{stringValue:name}}},updateMask:{fieldPaths:["username"]},updateTransforms:[{fieldPath:"changedAt",setToServerValue:"REQUEST_TIME"}],currentDocument:{exists:true}}],t);
+    }catch(e){
+     let taken=false;try{await get("usernames/"+name,t);taken=true}catch(_){}
+     throw Error(taken?"That username is taken. Try another.":"Couldn’t change it. Usernames can change once every 30 days.");
+    }
+    store(SESSION,{...s,username:name,changedAt:new Date().toISOString()});
+    saveMe({name,username:name});done();
+   }else if(action==="password"){
+    const next=$("acc-new").value;
+    if(next.length<6)throw Error("Use a password with at least 6 characters.");
+    const user=await verify();
+    const updated=await auth("update",{idToken:user.idToken,password:next,returnSecureToken:true});
+    store(SESSION,{...session(),refreshToken:updated.refreshToken});
+    say("Password changed.");
+   }else if(action==="email"){
+    if(!email)throw Error("Enter the new email.");
+    const user=await verify();
+    await auth("sendOobCode",{requestType:"VERIFY_AND_CHANGE_EMAIL",idToken:user.idToken,newEmail:email});
+    say("Check the new inbox for the link. Then log out and log in with the new email.");
    }else if(action==="delete"){
     if(!password)throw Error("Enter your password.");
     if(!confirm("Delete your account and all Ventr data on this device? This cannot be undone."))return say("");
-    const s=session();
-    const user=await auth("signInWithPassword",{email:s.email,password,returnSecureToken:true});
-    const username=await profileName(user);
-    if(username)await commit([{delete:root+"/usernames/"+username},{delete:root+"/users/"+user.localId}],user.idToken);
+    const user=await verify();
+    const p=await profile(user);
+    if(p)await commit([{delete:root+"/usernames/"+p.username},{delete:root+"/users/"+user.localId}],user.idToken);
     await auth("delete",{idToken:user.idToken});
     Object.keys(localStorage).filter(k=>k.startsWith("ventr.")).forEach(k=>localStorage.removeItem(k));
     try{indexedDB.deleteDatabase("ventr-community-photos")}catch(e){}
@@ -113,4 +201,5 @@
   }catch(e){say(e.message)}
   finally{b.disabled=false}
  }
+ paintNav();render();
 })();

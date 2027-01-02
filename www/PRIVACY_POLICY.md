@@ -28,7 +28,7 @@ When you tap Directions, Photos, Info or Calendar, the app opens Apple Maps, Goo
 When you tap "Share score & ratings," the app creates a code containing your display name, month, points, a random ID and up to 25 rated places, including their coordinates and review text. It is shared only when you choose to send it. It does not include a live location trail.
 
 ## Optional accounts
-If you create an account, Google Firebase stores your email address, login credentials and username. You can delete the account in the app under **Settings > Account**.
+If you create an account, Google Firebase stores your email address, login credentials, username and optional profile photo. You can delete the account in the app under **Settings > Account**.
 
 ## What we don't do
 Ventr has no advertising, no analytics, and no third-party tracking. We don't sell your data.
